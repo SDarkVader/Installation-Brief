@@ -1133,9 +1133,9 @@ async function loadSceneGlb() {
     applyLightingState();
     populateCells('E');
     updateWater(1);
-    initPanoramaCompositor();
-    state.loaded = true;
     updateTrustBeat(0,0);
+    await initPanoramaCompositor();
+    state.loaded = true;
     applyArticulationState();
     loadingOverlay.classList.add('hidden');
     setStatus('ready', 'Room ready · ' + ice.addresses(BAY_LETTERS).length + ' ice nodes');

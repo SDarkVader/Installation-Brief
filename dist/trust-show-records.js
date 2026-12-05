@@ -141,6 +141,12 @@ export const TRUST_SHOW_OPENING = Object.freeze([
   'pine-island-before', 'adelie-observation', 'ronne-darlington',
 ]);
 
+function withOpeningContext(featured) {
+  const featuredBays = new Set(featured.map(id => TRUST_SHOW_RECORDS[id].bay));
+  const remaining = TRUST_SHOW_OPENING.filter(id => !featuredBays.has(TRUST_SHOW_RECORDS[id].bay));
+  return [...featured, ...remaining];
+}
+
 export const TRUST_SHOW_BEATS = Object.freeze([
   {
     phase: 'Orientation', start: 0, kind: 'ARCHIVE AND DATA',
@@ -150,17 +156,17 @@ export const TRUST_SHOW_BEATS = Object.freeze([
   {
     phase: 'Exploration', start: 180, kind: 'ARCHIVE AND FIELD OBSERVATION',
     caption: 'A survey map traces a route. A field camera records one animal at the ice edge.',
-    recordIds: ['nimrod-survey-map', 'adelie-observation'],
+    recordIds: withOpeningContext(['nimrod-survey-map', 'adelie-observation']),
   },
   {
     phase: 'Interconnection', start: 540, kind: 'MEASURED COMPARISON',
     caption: 'Compare seasonal sea-ice area with two observations of a single glacier edge.',
-    recordIds: ['annual-sea-ice-extent', 'pine-island-before', 'pine-island-after'],
+    recordIds: withOpeningContext(['annual-sea-ice-extent', 'pine-island-before', 'pine-island-after']),
   },
   {
     phase: 'Reflection', start: 960, kind: 'FUTURE REFLECTION',
     caption: 'What should the next observers record to understand how Antarctica is changing?',
-    recordIds: ['ronne-darlington', 'marsden-oral-history'],
+    recordIds: withOpeningContext(['ronne-darlington', 'pine-island-after']),
   },
 ]);
 
