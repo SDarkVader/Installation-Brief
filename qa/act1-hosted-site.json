@@ -1,0 +1,53 @@
+{
+  "scope": "Read-only HTTP dispatch with the Sites owner-authorized credential; owner browser interaction is separate",
+  "site": "https://ant-021-complete-room.tawnyzinnia4.chatgpt.site",
+  "checkedUtc": "2026-12-05T20:33:11.316189+00:00",
+  "siteVersion": 2,
+  "sourceCommit": "8cb1815443b0da630d0779b57961eb611b8933f3",
+  "unauthenticatedStatus": 401,
+  "checks": [
+    {
+      "route": "/",
+      "httpStatus": 200,
+      "contentSha256": "1e118551ff6ec30b39a54fa7eacb89eb2e453436670babda321ab6367c329183",
+      "matchesV2Source": true
+    },
+    {
+      "route": "/app.js?v=room-console-1",
+      "httpStatus": 403,
+      "contentSha256": null,
+      "matchesV2Source": false
+    },
+    {
+      "route": "/app.js",
+      "httpStatus": 200,
+      "contentSha256": "297b84441bd7b646d536045368e01127008f417900f587353cc3743a14af7409",
+      "matchesV2Source": true
+    },
+    {
+      "route": "/style.css?v=room-console-1",
+      "httpStatus": 403,
+      "contentSha256": null,
+      "matchesV2Source": false
+    },
+    {
+      "route": "/style.css",
+      "httpStatus": 200,
+      "contentSha256": "0660b4e5303c75713a3b7a8bf7fb837c4ded67d3912de964f6fe7a2d1b6f90b9",
+      "matchesV2Source": true
+    },
+    {
+      "route": "/ice-performance.js",
+      "httpStatus": 200,
+      "contentSha256": "7affd6dfbea08fa365a722ca215d924b37cbc31acec5dcd6b44d779eac0712be",
+      "matchesV2Source": true
+    }
+  ],
+  "frontFilmRange": {
+    "httpStatus": 200,
+    "range": null,
+    "receivedBytes": 4096,
+    "matchesFirst4096Bytes": true
+  },
+  "browserCheck": "Shared Chrome sandbox refused to initialize; device behavior verified separately on the matching/local browser bundles."
+}

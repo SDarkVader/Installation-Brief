@@ -1,5 +1,7 @@
 # Review evidence
 
+[Integrated Act 1 evidence and status](ACT1-INTEGRATED-REVIEW.md) covers the current candidate. Earlier receipts below retain their revision-specific scope.
+
 ## Automated regression
 
 Use Node 24 and run `node qa/run-regressions.mjs` from the repository root. The suite reads the bundled assets and writes its logs and `summary.json` to a temporary directory. Pass an output directory as the first argument to keep the receipts in a chosen location.
@@ -10,7 +12,8 @@ GitHub Actions runs the same command for pull requests to `main` and pushes to `
 | --- | --- |
 | Room and show | Four phases, roaming, eight contiguous scene windows, A–H archive assignments, caption values and bundled archive media. |
 | Dimensions | The approved picture and film aspect, fitted entrance, and West and Perspex clearances against the reviewed limits. |
-| Motion mathematics | Full 30 fps sweep, footage cue alignment, signed vertical travel, exact returns and per-node isolation. The sea and vessel checks cover basin fit and digital registration. [Actuator logic and math](ACTUATOR-TESTS.md) |
+| Motion mathematics | Full 30 fps sweep, footage cue alignment, signed vertical travel, exact returns and per-node isolation. The water-entry, sea and vessel checks cover real mesh contact, basin fit and digital registration. [Actuator logic and math](ACTUATOR-TESTS.md) |
+| Approval-film timing | Production clock under simulated ideal and offset presentation callbacks, one launch seek, trim boundaries, late callbacks and an explicit pause/seek. [Clock regression](verify-act1-film-clock.mjs) |
 | Automation and lighting | Saved-run decoding, cue editing and replay logic, and the RGBW lighting patch in a dry run. |
 
 To add a check, add its command to `checks` in [run-regressions.mjs](run-regressions.mjs). Use temporary paths for generated data and keep the check independent of live devices and credentials. Browser rendering, physical dimensions and bench measurements have their own evidence below.
@@ -27,7 +30,7 @@ To add a check, add its command to `checks` in [run-regressions.mjs](run-regress
 | Approved front film | [Playback receipt](previous-room-mainline/complete-room-front-browser.json) | Passed native playback, seek, wrap and local replacement on the preceding version. The approved film and model hashes match. |
 | Local launcher and video seeking | [HTTP smoke test](local-server-smoke.json) | Passed the room, manifest, records, GLB parts and MP4 byte-range responses. |
 | Editable master and assets | [Blender open and hash receipt](native-blender.json) | Blender 5.2.3 LTS opened 612 objects at 30 fps with the approved screen object and packed assets. |
-| Integrated Act 1 and physical acceptance | [Installation brief](../INSTALLATION_BRIEF.md) | Pending the uninterrupted synchronized run, installed sightlines, venue clearances, loaded motion, guarding, acoustic routing and fabrication checks. |
+| Integrated Act 1 and physical acceptance | [Current acceptance table](ACT1-INTEGRATED-REVIEW.md) | Installed sightlines, venue clearances, loaded motion, guarding, acoustic routing and fabrication checks remain open. |
 
 ## Reproduce the geometry checks
 

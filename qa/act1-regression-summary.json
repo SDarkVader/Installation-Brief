@@ -1,0 +1,72 @@
+{
+  "node": "v24.22.3",
+  "passed": true,
+  "results": [
+    {
+      "id": "room-cohesion",
+      "passed": true,
+      "elapsedSeconds": 0.08,
+      "log": "room-cohesion.log"
+    },
+    {
+      "id": "room-dimensions",
+      "passed": true,
+      "elapsedSeconds": 1.11,
+      "log": "room-dimensions.log"
+    },
+    {
+      "id": "ice-scene-math",
+      "passed": true,
+      "elapsedSeconds": 2.61,
+      "log": "ice-scene-math.log"
+    },
+    {
+      "id": "actuator-show-clock",
+      "passed": true,
+      "elapsedSeconds": 14.74,
+      "log": "actuator-show-clock.log"
+    },
+    {
+      "id": "act1-water-entry",
+      "passed": true,
+      "elapsedSeconds": 3.15,
+      "log": "act1-water-entry.log"
+    },
+    {
+      "id": "act1-film-clock",
+      "passed": true,
+      "elapsedSeconds": 0.05,
+      "log": "act1-film-clock.log"
+    },
+    {
+      "id": "ice-mesh-isolation",
+      "passed": true,
+      "elapsedSeconds": 3.4,
+      "log": "ice-mesh-isolation.log"
+    },
+    {
+      "id": "rear-sea-geometry",
+      "passed": true,
+      "elapsedSeconds": 0.62,
+      "log": "rear-sea-geometry.log"
+    },
+    {
+      "id": "vessel-registration",
+      "passed": true,
+      "elapsedSeconds": 0.2,
+      "log": "vessel-registration.log"
+    },
+    {
+      "id": "saved-automation",
+      "passed": true,
+      "elapsedSeconds": 0.1,
+      "log": "saved-automation.log"
+    },
+    {
+      "id": "lighting-patch-dry-run",
+      "passed": true,
+      "elapsedSeconds": 0.14,
+      "log": "lighting-patch-dry-run.log"
+    }
+  ]
+}

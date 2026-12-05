@@ -101,11 +101,17 @@ async function main() {
       const delay = (score.footageSecond - score.start % duration + duration) % duration;
       const peak = Math.round(score.start + delay + score.motionPeak);
       await setSlider(page, '#show-time', peak);
-      await waitFor(finish => {
-        const state = window.ant021Review.snapshot();
-        return state.water.emphasis === finish && state.frontFilm.applied &&
-          Math.abs(state.frontFilm.time - state.show.seconds % state.frontFilm.duration) < .15;
-      }, score.wall.finish);
+      try {
+        await waitFor(finish => {
+          const state = window.ant021Review.snapshot();
+          return state.water.emphasis === finish && state.frontFilm.applied &&
+            Math.abs(state.frontFilm.time - state.show.seconds % state.frontFilm.duration) < .15;
+        }, score.wall.finish);
+      } catch (error) {
+        const state = await snapshot();
+        throw Error(`${score.id} at ${peak}s: wall ${state.water.emphasis}, film ${state.frontFilm.time}s ` +
+          `of ${state.frontFilm.duration}s, show ${state.show.seconds}s`, { cause: error });
+      }
       for (const difference of [0, -2, 2]) {
         if (difference) await setSlider(page, '#show-time', peak + difference);
         const state = await snapshot();

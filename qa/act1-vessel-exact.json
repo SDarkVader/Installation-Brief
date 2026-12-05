@@ -17,36 +17,105 @@
       -6.8050001338124275
     ]
   ],
+  "rearPictureBoundsM": [
+    [
+      3.109999895095825,
+      1.2450000047683716,
+      -7.216000080108643
+    ],
+    [
+      5.650000095367432,
+      1.7350000143051147,
+      -7.216000080108643
+    ]
+  ],
+  "rearSeam": [
+    4.47,
+    0.865,
+    -6.86
+  ],
+  "rearSeamAtSeconds": 66,
+  "rearSeamSpeedMperS": 0.22,
+  "berth": [
+    4.86,
+    0.865,
+    -6.86
+  ],
+  "minimumDynamicFloeBeamGapM": 0.008000000000000007,
+  "displacedOriginalBrash": [
+    "Act1_Brash_Ice_06",
+    "Act1_Brash_Ice_07",
+    "Act1_Brash_Ice_08",
+    "Act1_Brash_Ice_09",
+    "Act1_Brash_Ice_10"
+  ],
   "originalNativeGeometryAndMaterialsRestored": true,
   "originalFrontGeometryAndMaterialReferencesUntouched": true,
   "loaderRawAndSanitizedIdentityVerified": true,
   "missingOptionalVesselHandled": true,
   "totalClockSamples": 4561,
-  "verifiedRearWorldPoses": 3740,
+  "verifiedRearWorldPoses": 3746,
   "samples": [
     {
-      "frame": 1921,
-      "t": 64,
-      "stage": "illustrative approach",
+      "frame": 1741,
+      "t": 58,
+      "stage": "rear picture approach",
       "fractions": [
         1,
         0
       ],
       "rearPosition": [
-        2.678,
+        3.8048148148148146,
         0.865,
         -6.86
       ],
-      "chart": {
-        "u": 0.9408105282406084,
-        "v": 0.7249190938511327,
-        "point": [
-          0.9276734049680653,
-          0.865,
-          -1.900533517654619
-        ],
-        "drawInNormalRoom": false
+      "picture": {
+        "u": 0.2735491396908719,
+        "v": 0.724,
+        "scale": 0.8656494854315389,
+        "weight": 1
       },
+      "extension": {
+        "position": [
+          3.8048148148148146,
+          1.3802400000000001,
+          -7.216
+        ],
+        "weight": 0,
+        "depthScale": 0.025
+      },
+      "brashDisplaced": 0,
+      "rearVisible": false
+    },
+    {
+      "frame": 1921,
+      "t": 64,
+      "stage": "picture extension",
+      "fractions": [
+        1,
+        0
+      ],
+      "rearPosition": [
+        4.18,
+        0.865,
+        -6.86
+      ],
+      "picture": {
+        "u": 0.4212598425196849,
+        "v": 0.724,
+        "scale": 0.9982117661300686,
+        "weight": 0
+      },
+      "extension": {
+        "position": [
+          4.18,
+          0.9128958210787703,
+          -6.86
+        ],
+        "weight": 1,
+        "depthScale": 0.9093656828821499
+      },
+      "brashDisplaced": 2,
       "rearVisible": false
     },
     {
@@ -58,20 +127,26 @@
         0.5
       ],
       "rearPosition": [
-        3.118,
+        4.47,
         0.865,
         -6.86
       ],
-      "chart": {
-        "u": 1,
-        "v": 0.7249190938511327,
-        "point": [
-          0.5800000000000001,
-          0.865,
-          -2.1700000000000004
-        ],
-        "drawInNormalRoom": false
+      "picture": {
+        "u": 0.5354330708661416,
+        "v": 0.724,
+        "scale": 1,
+        "weight": 0
       },
+      "extension": {
+        "position": [
+          4.47,
+          0.865,
+          -6.86
+        ],
+        "weight": 1,
+        "depthScale": 1
+      },
+      "brashDisplaced": 1,
       "rearVisible": true
     },
     {
@@ -83,20 +158,26 @@
         1
       ],
       "rearPosition": [
-        3.558,
+        4.73140524781341,
         0.865,
         -6.86
       ],
-      "chart": {
-        "u": 1.0591894717593915,
-        "v": 0.7249190938511327,
-        "point": [
-          0.25585255599142664,
-          0.865,
-          -2.4673506619672985
-        ],
-        "drawInNormalRoom": false
+      "picture": {
+        "u": 0.6383485227611851,
+        "v": 0.724,
+        "scale": 1,
+        "weight": 0
       },
+      "extension": {
+        "position": [
+          4.73140524781341,
+          0.865,
+          -6.86
+        ],
+        "weight": 1,
+        "depthScale": 1
+      },
+      "brashDisplaced": 2,
       "rearVisible": true
     },
     {
@@ -112,16 +193,22 @@
         0.865,
         -6.86
       ],
-      "chart": {
-        "u": 1.2343364995565005,
-        "v": 0.7249190938511327,
-        "point": [
-          -0.5447845259398569,
-          0.865,
-          -3.489939271665942
-        ],
-        "drawInNormalRoom": false
+      "picture": {
+        "u": 0.6889763779527559,
+        "v": 0.724,
+        "scale": 1,
+        "weight": 0
       },
+      "extension": {
+        "position": [
+          4.86,
+          0.865,
+          -6.86
+        ],
+        "weight": 1,
+        "depthScale": 1
+      },
+      "brashDisplaced": 3,
       "rearVisible": true
     },
     {
@@ -137,16 +224,22 @@
         0.865,
         -6.86
       ],
-      "chart": {
-        "u": 1.2343364995565005,
-        "v": 0.7249190938511327,
-        "point": [
-          -0.5447845259398569,
-          0.865,
-          -3.489939271665942
-        ],
-        "drawInNormalRoom": false
+      "picture": {
+        "u": 0.6889763779527559,
+        "v": 0.724,
+        "scale": 1,
+        "weight": 0
       },
+      "extension": {
+        "position": [
+          4.86,
+          0.865,
+          -6.86
+        ],
+        "weight": 1,
+        "depthScale": 1
+      },
+      "brashDisplaced": 3,
       "rearVisible": true
     },
     {
@@ -162,18 +255,24 @@
         0.865,
         -6.86
       ],
-      "chart": {
-        "u": 1.2343364995565005,
-        "v": 0.7249190938511327,
-        "point": [
-          -0.5447845259398569,
-          0.865,
-          -3.489939271665942
-        ],
-        "drawInNormalRoom": false
+      "picture": {
+        "u": 0.6889763779527559,
+        "v": 0.724,
+        "scale": 1,
+        "weight": 0
       },
+      "extension": {
+        "position": [
+          4.86,
+          0.865,
+          -6.86
+        ],
+        "weight": 1,
+        "depthScale": 1
+      },
+      "brashDisplaced": 3,
       "rearVisible": false
     }
   ],
-  "scope": "Exact GLB positions, split aperture geometry, cue state and static ice Z separation. Dynamic sea, brash, fabrication clearance and front film playback are separate evidence."
+  "scope": "Exact GLB positions, rear picture bounds, native handoff, static cliff clearance and conservative moving brash envelope. The separate archived witness and physical fabrication have different scopes."
 }

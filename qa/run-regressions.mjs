@@ -16,6 +16,8 @@ const checks = [
   ['room-dimensions', 'qa/verify-room-dimensions.mjs'],
   ['ice-scene-math', 'qa/verify-eight-ice-scenes.mjs'],
   ['actuator-show-clock', 'qa/verify-actuator-field.mjs'],
+  ['act1-water-entry', 'qa/verify-act1-water-entry.mjs'],
+  ['act1-film-clock', 'qa/verify-act1-film-clock.mjs'],
   ['ice-mesh-isolation', 'qa/verify-complete-room-ice.mjs', '', receipt('ice-mesh.json')],
   ['rear-sea-geometry', 'qa/verify-articulated-sea.mjs', receipt('rear-sea.json')],
   ['vessel-registration', 'qa/verify-act1-vessel.mjs', receipt('vessel.json')],
