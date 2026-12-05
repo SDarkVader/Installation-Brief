@@ -515,6 +515,14 @@ function onFrontPresentation(now, metadata) {
     const {target,rate,time} = frontLaunch;
     const delta = wrappedError(metadata.mediaTime,target,approvedFront.duration);
     if (Math.abs(delta) < 1 / 12) {
+      // Three's asynchronous video upload can otherwise leave the pre-launch
+      // texture on the first show draw, even after the decoder presents zero.
+      const texture = sceneHandles.frontPicture?.material?.map;
+      if (texture?.image === approvedFrontVideo) {
+        frontDrawn = null;
+        texture.needsUpdate = true;
+        renderer.initTexture(texture);
+      }
       const at = metadata.expectedDisplayTime - delta * 1000 / rate;
       showAnchor = {time,at};
       showJournal.startEpochMs = performance.timeOrigin + at;
