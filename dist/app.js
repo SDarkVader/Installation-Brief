@@ -853,6 +853,27 @@ function mountCaptionRail(root) {
   captionRail = {face,context,texture,text:null};
 }
 
+function warmVesselDraws() {
+  if (!act1Vessel?.status().available) return;
+  const camera = perspCamera.clone();
+  camera.position.set(4.47,1.6,-4.9);
+  camera.lookAt(4.47,1.12,-6.98);
+  // Compile prepares programs but the first clipped draw can also stall while
+  // the driver builds the draw state. Submit the actual poses behind loading.
+  try {
+    for (const second of [60.20,63.7,66,83.1]) {
+      act1Vessel.update(second);
+      scene.updateMatrixWorld(true);
+      renderer.render(scene,camera);
+    }
+    renderer.getContext().finish();
+  } finally {
+    act1Vessel.update(ACT1_VESSEL_SCORE.rear.berthSecond);
+    scene.updateMatrixWorld(true);
+    renderer.render(scene,activeCamera);
+  }
+}
+
 function updateCaptionRail(text) {
   if (!captionRail || captionRail.text === text) return;
   const {context,face,texture} = captionRail;
@@ -1431,6 +1452,7 @@ async function loadSceneGlb() {
     updateTrustBeat(0,0);
     await initPanoramaCompositor();
     await act1Vessel.prepareShaders?.(renderer,perspCamera,scene);
+    warmVesselDraws();
     state.loaded = true;
     applyArticulationState();
     loadingOverlay.classList.add('hidden');
