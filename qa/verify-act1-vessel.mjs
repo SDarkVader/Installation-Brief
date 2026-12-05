@@ -147,5 +147,5 @@ const receipt={
   totalClockSamples:4561,verifiedRearWorldPoses:measuredOffsets,samples,
   scope:'Exact GLB positions, split aperture geometry, cue state and static ice Z separation. Dynamic sea, brash, fabrication clearance and front film playback are separate evidence.',
 };
-await writeFile(new URL('act1-vessel-exact.json',import.meta.url),JSON.stringify(receipt,null,2)+'\n');
+await writeFile(process.argv[2] || new URL('act1-vessel-exact.json',import.meta.url),JSON.stringify(receipt,null,2)+'\n');
 console.log('Passed exact Act 1 rear vessel, shared handoff, GLTFLoader aliases and frozen approved input.');

@@ -124,5 +124,6 @@ const actual = {
   cpuUpdateMs, cpuWithMeasurementMs,
   limitation: 'Digital mesh and material input checks on exact Antigravity source. Browser frame time and physical clearance are separate checks.',
 };
-await writeFile(fileURLToPath(new URL('articulated-sea-exact.json', import.meta.url)), JSON.stringify(actual,null,2) + '\n');
+const receipt = process.argv[2] || fileURLToPath(new URL('articulated-sea-exact.json', import.meta.url));
+await writeFile(receipt, JSON.stringify(actual,null,2) + '\n');
 console.log(JSON.stringify(actual));
