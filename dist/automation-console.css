@@ -1,0 +1,84 @@
+.automation-console {
+  display: grid;
+  gap: .65rem;
+}
+
+.automation-console .panel-head {
+  margin-bottom: 0;
+}
+
+.automation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+}
+
+.automation-field {
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+  min-width: 0;
+}
+
+.automation-console input:not([type='file']),
+.automation-console select {
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 6px;
+  color: var(--text-primary);
+  background: var(--bg-panel-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+
+.automation-console .automation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.automation-console button:disabled {
+  opacity: .48;
+  cursor: default;
+}
+
+.automation-console button[aria-pressed='true'] {
+  color: #ffd0c1;
+  border-color: #d46c59;
+}
+
+.automation-console .automation-editor {
+  padding: .55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+
+.automation-editor summary {
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: .74rem;
+}
+
+.automation-editor[open] > * + * {
+  margin-top: .55rem;
+}
+
+.automation-console .automation-cue-time {
+  align-self: end;
+  padding-bottom: .42rem;
+  color: var(--accent-ice);
+  font-size: .72rem;
+}
+
+.automation-console .automation-cues {
+  font-size: .68rem;
+}
+
+.automation-console .automation-message {
+  min-height: 1em;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .72rem;
+  line-height: 1.4;
+}

@@ -63,6 +63,7 @@ export function createReviewSound(container) {
   const events = new Set();
   let context, output, air, detail, master;
   let enabled = false, take = 0, sceneMood = 'Orientation', previousFrame;
+  let sceneMix = null;
   let soloSource = null;
   let listenerPosition, listenerDirection, listenerAt = -1;
   const target = (param, value, fade = .12) => param.setTargetAtTime(value, context.currentTime, fade);
@@ -105,7 +106,7 @@ export function createReviewSound(container) {
     target(air.gain, Number(airLevel.value) / 100);
     target(master.gain, Number(masterLevel.value) / 100);
     target(detail.gain, soloSource === null || soloSource === detailIndex ? Number(eventLevel.value) / 100 * sourceSettings[detailIndex].trim : 0);
-    const mix = mixes[mode.value || sceneMood];
+    const mix = mode.value ? mixes[mode.value] : sceneMix ?? mixes[sceneMood];
     for (const voice of ambient) {
       const i = voice.index;
       const share = soloSource === null ? mix[i] : Number(i === soloSource);
@@ -188,7 +189,7 @@ export function createReviewSound(container) {
       await context.resume();
       const buffers = await Promise.all(beds.map(bed => fetchClip(bed.clip)));
       if (take !== request) return;
-      const mix = mixes[mode.value || sceneMood];
+      const mix = mode.value ? mixes[mode.value] : sceneMix ?? mixes[sceneMood];
       beds.forEach(({level}, index) => {
         const share = soloSource === null ? mix[index] : Number(index === soloSource);
         const spec = sourceSettings[index];
@@ -241,6 +242,35 @@ export function createReviewSound(container) {
   }
 
   return {
+    getMix() {
+      return { master:Number(masterLevel.value), air:Number(airLevel.value), events:Number(eventLevel.value), mode:mode.value,
+        solo:soloSource, sources:sourceSettings.map(({position,trim})=>({position:[...position],trim})) };
+    },
+    setMix(value) {
+      if (!value || typeof value !== 'object') return;
+      for (const [name,input] of [['master',masterLevel],['air',airLevel],['events',eventLevel]]) {
+        if (Number.isFinite(value[name])) {
+          input.value = String(Math.max(0,Math.min(100,value[name])));
+          showValue(input);
+        }
+      }
+      if (value.mode === '' || Object.hasOwn(mixes,value.mode)) mode.value = value.mode;
+      soloSource = Number.isInteger(value.solo) && sourceSettings[value.solo] ? value.solo : null;
+      for (const [index,source] of sourceSettings.entries()) {
+        const next = value.sources?.[index];
+        if (!Array.isArray(next?.position) || next.position.length !== 3 || !next.position.every(Number.isFinite) || !Number.isFinite(next.trim)) continue;
+        const [x,y,z] = next.position;
+        source.position = [Math.max(.2,Math.min(7.8,x)),Math.max(.1,Math.min(3.1,y)),Math.max(-7.8,Math.min(-.2,z))];
+        source.trim = Math.max(0,Math.min(1.5,next.trim));
+        moveSource(index);
+      }
+      showSource();
+      applyMix();
+    },
+    setSceneMix(levels) {
+      sceneMix = levels;
+      applyMix();
+    },
     setMood(phase) {
       if (Object.hasOwn(mixes, phase)) {
         sceneMood = phase;

@@ -1,0 +1,22 @@
+[
+  {
+    "role": "console-integration",
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "http_status": 201,
+    "request_id": "req_cf66c590e7474259a86b5eb6549ed280",
+    "turn_id": "turn_0252f4498735cfc3806b146250c1d08192a138c2100402eec1",
+    "completed": true,
+    "usage": null
+  },
+  {
+    "role": "mobile-test",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "http_status": 201,
+    "request_id": "req_7f388863999948b3a02a9fc66de2d4bb",
+    "turn_id": "turn_071bfd2d3d61e29b806b146250c6a0819c879c93f3b5e12832",
+    "completed": true,
+    "usage": null
+  }
+]

@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import * as THREE from '../dist/vendor/three.module.min.js';
 import { connectAgyVerticalCells } from '../dist/vertical-cells.js';
+import { ACT1_CALVING_START, ACT1_CALVING_CUES, ACT1_RELEASES, act1CalvingAt } from '../dist/act1-calving.js';
 
 const sourceFile = process.argv[2];
 const receiptFile = process.argv[3] ?? fileURLToPath(new URL('complete-room-ice-exact.json', import.meta.url));
@@ -249,6 +250,27 @@ grid.setOverride(null);
 assert.deepEqual(grid.proof(), beforeOverride, 'Releasing the manual override changed the paused cue pose');
 grid.update({ elapsed: 24, epoch: 0 }, timed);
 assert.ok(grid.proof().every(row => row.slice(1).every(value => value === 0)));
+const releases = ACT1_RELEASES.map(release => {
+  const seconds = release.second + release.rise + .1;
+  const active = act1CalvingAt(seconds);
+  grid.update({elapsed:seconds - ACT1_CALVING_START,epoch:0},ACT1_CALVING_CUES);
+  grid.setCueLights(active.lights);
+  assertDelta(release.id,release.height);
+  const otherBayState = grid.status().cells.filter(cell => cell.bay !== 'E');
+  assert.ok(otherBayState.every(cell => cell.offset === 0));
+  const target = ranges.get(release.id);
+  const start = target.start * 12;
+  const end = target.stop * 12;
+  assert.notEqual(target.record.glow.subarray(start,end).compare(target.record.glowRest.subarray(start,end)),0);
+  assert.ok(meshes.filter(record=>record!==target.record).every(record=>record.glow.compare(record.glowRest)===0));
+  assert.ok(active.waterPulse > 0);
+  return {id:release.id,second:release.second,showFrame:1 + release.second * 30,travelM:release.height,
+    colour:release.colour,caption:active.caption,otherBaysStill:true};
+});
+grid.update({elapsed:24,epoch:0},ACT1_CALVING_CUES);
+grid.setCueLights([]);
+assert.ok(grid.proof().every(row=>row.slice(1).every(value=>value===0)));
+assert.ok(meshes.every(record=>record.glow.compare(record.glowRest)===0));
 const receipt = {
   scope: 'Exact native cliff POSITION, NORMAL and index buffers from the AGY GLB, processed through the production fracture adapter.',
   sourceSha256: hash(sourceBytes), adapterSha256: hash(adapterBytes),
@@ -262,6 +284,7 @@ const receipt = {
     heldOverrideRetainsTimedPositionsOn799OtherCells: true, releaseRestoresOriginalPausedCuePose: true },
   timed: { sampledFps: 30, durationSeconds: 24, largestOneFrameOffsetM: maxStep, cellsWithPositiveTravel: up.size, cellsWithNegativeTravel: down.size,
     displacementConfirmedOnPositionBuffersAtFrames: [174, 498], exactRestAtEnd: true },
+  act1Releases: releases,
   limitation: 'Scene-local analysis of live-rendered geometry. The browser renderer is checked separately. Physical actuation is outside this receipt.',
 };
 await writeFile(receiptFile, JSON.stringify(receipt, null, 2) + '\n');

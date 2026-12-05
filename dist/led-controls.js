@@ -311,11 +311,11 @@ export function createLedControls({ THREE, scene, container, wallWater, fixtures
     return true;
   }
 
-  function importCues(value) {
+  function importCues(value, persist=true) {
     const next = normalizeLedCues(value);
     if (!next) return false;
     cue = next;
-    save();
+    if (persist) save();
     update(0.016);
     draw();
     return true;

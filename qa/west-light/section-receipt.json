@@ -1,0 +1,30 @@
+{
+  "reviewCommit": "805f2de",
+  "exactCurrentGeometry": {
+    "assembledGlbSha256": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1",
+    "mesh": "West • enclosed folded mountain cassettes",
+    "triangles": 63492,
+    "triangleOrderMatchedToLivingCoastSource": true,
+    "maximumCoordinateDeltaMicrometres": 0.119199283,
+    "method": "Intersect the actual GLB triangle edges with each horizontal elevation. Use triangle order to recover the source visible-face and closed-rear classifications. Measure radial offsets from the fitted room datum against bearing arc; exclude closed rear faces from the lip-to-throat readings.",
+    "cuts": [
+      { "heightM": 1.536, "visibleTriangleIntersections": 154, "lipRoomwardMm": 89.989033, "throatOffsetMm": -109.000007, "lipToThroatMm": 198.989040 },
+      { "heightM": 1.540, "visibleTriangleIntersections": 156, "lipRoomwardMm": 89.992794, "throatOffsetMm": -109.000007, "lipToThroatMm": 198.992801 }
+    ],
+    "roomwardAllowanceMm": 95,
+    "figure": "west-section-1p536m.png"
+  },
+  "comparison": {
+    "handoverProjectReportedLipToThroatMm": 198.46,
+    "currentDifferenceAt1p536mMm": 0.529040,
+    "handoverProjectReportedRoomwardProjectionMm": 90,
+    "historicalAgyBlenderSection": {
+      "figure": "../../dist/renders/02_west_throat_section.png",
+      "heightM": 1.540,
+      "minimumBackingGapMm": 21.4,
+      "exampleGapAtRoomY3p25mMm": 24.8,
+      "definition": "Clearance from the rear of the cassette in the V-cut to the fitted backing, a different pair of faces from the visible lip and throat."
+    }
+  },
+  "scope": "Digital horizontal section of the current GLB and versioned historical references. No fabrication tolerance, new native f3811 render, physical fit or fresh fitted-wide sightline verification is implied."
+}

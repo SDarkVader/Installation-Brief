@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="445" viewBox="0 0 640 445" role="img" aria-labelledby="name desc">
+  <title id="name">A ship held by the pack</title>
+  <desc id="desc">Original illustrative diagram of a three-masted ship between plates of pack ice, linked to Frank Hurley's 1915 Endurance catalogue record.</desc>
+  <defs>
+    <radialGradient id="ink" cx="50%" cy="52%" r="78%">
+      <stop stop-color="#251d19" stop-opacity=".99"/>
+      <stop offset=".72" stop-color="#221812" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#221812" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ice" x1="0" x2=".9" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#eece9f"/>
+      <stop offset="1" stop-color="#977b61"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="445" fill="url(#ink)"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="62" y="75" fill="#fbebd4" font-size="49" font-weight="750">Endurance</text>
+    <text x="64" y="116" fill="#ffc78d" font-size="24" font-weight="700" letter-spacing="1">WEDDELL SEA · 1915</text>
+    <g aria-hidden="true">
+      <path d="M 82 319 158 296 210 301 195 320 151 327 132 345 52 350 Z M 458 304 513 289 563 298 591 323 554 336 507 330 488 348 422 342 Z M 174 354 213 335 270 340 268 356 223 369 164 366 Z M 284 356 324 338 370 340 408 355 372 368 301 376 Z" fill="url(#ice)" opacity=".92"/>
+      <path d="M 136 319 159 315 180 318 M 445 332 477 319 521 317 551 322 M 283 360 323 349 347 350 M 130 350 155 347" fill="none" stroke="#f5ddba" stroke-width="3" opacity=".8"/>
+      <path d="M 180 289 208 279 241 278 259 269 372 268 389 285 453 286 423 311 402 321 225 322 205 315 Z" fill="#30261e" stroke="#f1d1a8" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M 181 289 431 289 M 209 308 426 309 M 288 274 288 252 318 252 318 274 M 338 269 338 247 350 244 358 269" fill="none" stroke="#ceaa78" stroke-linejoin="round" stroke-width="3"/>
+      <path d="M 241 281 238 166 M 327 267 326 147 M 392 281 393 184 M 211 196 271 196 M 213 225 270 225 M 289 176 359 176 M 288 202 363 202 M 368 214 418 214 M 369 234 422 234 M 206 279 238 166 284 269 M 252 268 326 149 372 267 M 343 267 393 185 438 284 M 238 166 326 148 393 185 452 280" fill="none" stroke="#f0c38d" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="63" y="403" fill="#fbebd4" font-size="22" font-weight="700">ILLUSTRATIVE DIAGRAM · NLA CATALOGUE LINK</text>
+  </g>
+</svg>

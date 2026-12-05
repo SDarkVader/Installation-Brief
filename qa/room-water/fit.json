@@ -1,0 +1,155 @@
+{
+  "source": {
+    "name": "ant021_r08_agy_review.glb",
+    "sha256": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1",
+    "nativeShell": "Fitted section • oblique glacial cuts in mineral till"
+  },
+  "method": {
+    "originXZ": [
+      4,
+      -4
+    ],
+    "radialMeasurement": "Each finished sheet triangle sampled on an eight-division barycentric grid. At each point the radius was checked against a native fitted-shell ray intersection and the inherited review profile.",
+    "surveyedDatumLimitMm": 95,
+    "shellSamples": 1774440,
+    "shellRayMisses": 0
+  },
+  "maximumRoomwardFromNativeShellMm": 60.476,
+  "maximumRoomwardFromReviewDatumMm": 90.077,
+  "panels": {
+    "West": {
+      "maximumRoomwardFromNativeShellMm": 59.667,
+      "maximumRoomwardFromReviewDatumMm": 90.077,
+      "nativeReliefOverlapInLayerSamples": {
+        "blue": {
+          "overlapped": 13,
+          "sampled": 125
+        },
+        "clouded": {
+          "overlapped": 0,
+          "sampled": 125
+        },
+        "clear": {
+          "overlapped": 0,
+          "sampled": 125
+        }
+      }
+    },
+    "E01": {
+      "maximumRoomwardFromNativeShellMm": 60.476,
+      "maximumRoomwardFromReviewDatumMm": 90.01,
+      "nativeReliefOverlapInLayerSamples": {
+        "blue": {
+          "overlapped": 0,
+          "sampled": 115
+        },
+        "clouded": {
+          "overlapped": 0,
+          "sampled": 115
+        },
+        "clear": {
+          "overlapped": 0,
+          "sampled": 115
+        }
+      }
+    },
+    "E02": {
+      "maximumRoomwardFromNativeShellMm": 42.167,
+      "maximumRoomwardFromReviewDatumMm": 90.027,
+      "nativeReliefOverlapInLayerSamples": {
+        "blue": {
+          "overlapped": 11,
+          "sampled": 115
+        },
+        "clouded": {
+          "overlapped": 3,
+          "sampled": 115
+        },
+        "clear": {
+          "overlapped": 0,
+          "sampled": 115
+        }
+      }
+    },
+    "W01": {
+      "maximumRoomwardFromNativeShellMm": 58.429,
+      "maximumRoomwardFromReviewDatumMm": 90.004,
+      "nativeReliefOverlapInLayerSamples": {
+        "blue": {
+          "overlapped": 7,
+          "sampled": 115
+        },
+        "clouded": {
+          "overlapped": 3,
+          "sampled": 115
+        },
+        "clear": {
+          "overlapped": 1,
+          "sampled": 115
+        }
+      }
+    }
+  },
+  "sightChecks": {
+    "WestClear": {
+      "open": 125,
+      "sampled": 125,
+      "origin": [
+        2.4,
+        1.48,
+        -4.25
+      ]
+    }
+  },
+  "matchedViews": {
+    "cameraPreset": "Perspex Water Wall",
+    "position": [
+      2.4,
+      1.48,
+      -4.25
+    ],
+    "target": [
+      0.72,
+      1.18,
+      -3.73
+    ],
+    "verticalFovDegrees": 53,
+    "fixtureView": "Fixed GLB lighting with the West concealed reveal lights on. All Perspex finishes at standard intensity.",
+    "exposure": 1.05,
+    "toneMapping": "ACESFilmic",
+    "finishes": "all",
+    "surge": 0.12,
+    "sceneTimeS": 0,
+    "waterlineM": {
+      "west-water-low.jpg": 0.7856,
+      "west-water-high.jpg": 1.3008
+    }
+  },
+  "controlChecks": {
+    "emphasisKeepsAllThreeLayersVisible": true,
+    "manualFinishIsolatesSelectedLayer": true,
+    "fixtureGroupCanDimIndependently": true
+  },
+  "neutralRoomViews": {
+    "cameraPreset": "Perspex Water Wall",
+    "position": [
+      2.4,
+      1.48,
+      -4.25
+    ],
+    "target": [
+      0.72,
+      1.18,
+      -3.73
+    ],
+    "verticalFovDegrees": 53,
+    "fixtureView": "Full room app in Neutral, concealed fissure lights on, default fixture outputs, all Perspex finishes visible, manual water control",
+    "exposure": 1.05,
+    "toneMapping": "ACESFilmic",
+    "surge": 0.08,
+    "waterlineM": {
+      "neutral-room-low.jpg": 0.7856,
+      "neutral-room-high.jpg": 1.3007
+    }
+  }
+}

@@ -4,7 +4,7 @@ Private source and evidence for the Antarctic installation review.
 
 ## Open the room
 
-Run `node server.mjs` from this folder, then open `http://127.0.0.1:4174/`. The room, film and controls are bundled locally. The walkthrough needs a WebGL2 browser and uses the graphics hardware when available. [Room controls](dist/REVIEW_V03.md)
+Run `node server.mjs` from this folder, then open `http://127.0.0.1:4174/`. The room, film and controls are bundled locally. The walkthrough needs a WebGL2 browser and uses the graphics hardware when available. [Room console and verification](qa/ROOM-CONSOLE.md)
 
 - **View** opens the entrance route, visitor viewpoints and walking controls.
 - **Ice** shows the whole relief from above or at an angle. A–H contain 800 irregular pieces with independent vertical motion and colour.
