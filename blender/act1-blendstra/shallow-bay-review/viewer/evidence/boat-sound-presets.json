@@ -1,0 +1,221 @@
+{
+  "scope": "Actual rendered UI and Web Audio graph mounted against local Boat Landing server. Authored world poses are sampled without starting a second 3D renderer. Browser device output muted for the automated check.",
+  "chromium": "156.0.8078.79",
+  "hashes": {
+    "landing-rig.mjs": "153a61fc6977a63c48e90d8598ac7f3a85b0e3b3863f193e9366fac454cf409a",
+    "landing-rig.css": "972b6d8a3d32079f0a8ab7e19f2d053ec1e2a3c1f6c2eb2d4194d0cf6a23007a",
+    "cell-sound-map.mjs": "88a71ee25605759ec8887991a59456fb7a0732f3ab3d000437b622883527d76b",
+    "review-sound.js": "3ef65ee8dc82f81f964001f19ba66ae9d1ce736e81fd3c8bfe02df8f9c6f3cd0"
+  },
+  "mixes": {
+    "Quiet Landing": [
+      0.17639999999999997,
+      0.13319999999999999,
+      0.7826
+    ],
+    "Exposed Bay": [
+      0.8063999999999999,
+      0.6512,
+      0.0819
+    ],
+    "Ice Pressure": [
+      0.6132,
+      0.37,
+      0.1183
+    ],
+    "Working Crew": [
+      0.2856,
+      0.17759999999999998,
+      0.8372
+    ],
+    "Penguin Shore": [
+      0.294,
+      0.4588,
+      0.1092
+    ]
+  },
+  "actualApproachAndBerthStarts": {
+    "Quiet Landing": [
+      {
+        "event": "approach",
+        "clip": "brash-ice",
+        "position": [
+          4.8003715051407205,
+          0.8610586136850195,
+          -6.820620059967041
+        ],
+        "progress": 0.4,
+        "startRequested": true
+      },
+      {
+        "event": "landing",
+        "clip": "landing-rope",
+        "position": [
+          4.74,
+          0.872,
+          -6.918
+        ],
+        "progress": 0.99,
+        "startRequested": true
+      }
+    ],
+    "Exposed Bay": [
+      {
+        "event": "approach",
+        "clip": "timber-rigging",
+        "position": [
+          4.8003715051407205,
+          0.8610586136850195,
+          -6.820620059967041
+        ],
+        "progress": 0.4,
+        "startRequested": true
+      },
+      {
+        "event": "landing",
+        "clip": "landing-rope",
+        "position": [
+          4.74,
+          0.872,
+          -6.918
+        ],
+        "progress": 0.99,
+        "startRequested": true
+      }
+    ],
+    "Ice Pressure": [
+      {
+        "event": "approach",
+        "clip": "ice-fracture",
+        "position": [
+          4.8003715051407205,
+          0.8610586136850195,
+          -6.820620059967041
+        ],
+        "progress": 0.4,
+        "startRequested": true
+      },
+      {
+        "event": "landing",
+        "clip": "brash-ice",
+        "position": [
+          4.74,
+          0.872,
+          -6.918
+        ],
+        "progress": 0.99,
+        "startRequested": true
+      }
+    ],
+    "Working Crew": [
+      {
+        "event": "approach",
+        "clip": "timber-rigging",
+        "position": [
+          4.8003715051407205,
+          0.8610586136850195,
+          -6.820620059967041
+        ],
+        "progress": 0.4,
+        "startRequested": true
+      },
+      {
+        "event": "landing",
+        "clip": "boots-on-snow",
+        "position": [
+          4.74,
+          0.872,
+          -6.918
+        ],
+        "progress": 0.99,
+        "startRequested": true
+      }
+    ],
+    "Penguin Shore": [
+      {
+        "event": "approach",
+        "clip": "penguin-colony",
+        "position": [
+          4.8003715051407205,
+          0.8610586136850195,
+          -6.820620059967041
+        ],
+        "progress": 0.4,
+        "startRequested": true
+      },
+      {
+        "event": "landing",
+        "clip": "field-pencil",
+        "position": [
+          4.74,
+          0.872,
+          -6.918
+        ],
+        "progress": 0.99,
+        "startRequested": true
+      }
+    ]
+  },
+  "ambientBedStarts": [
+    "coastal-wind",
+    "open-bay",
+    "sheltered-camp"
+  ],
+  "namedAssetsHTTPStatus": {
+    "coastal-wind.mp3": 200,
+    "sheltered-camp.mp3": 200,
+    "open-bay.mp3": 200,
+    "ice-fracture.mp3": 200,
+    "brash-ice.mp3": 200,
+    "boots-on-snow.mp3": 200,
+    "field-pencil.mp3": 200,
+    "timber-rigging.mp3": 200,
+    "landing-rope.mp3": 200,
+    "penguin-colony.mp3": 200
+  },
+  "initialMuteAndNoAssetRequests": true,
+  "selectionOnlyLeftStorageIntact": true,
+  "sectorApplied": {
+    "bay": "F",
+    "count": 100,
+    "otherBayAssignmentRetained": true,
+    "freshMapReadsCount": 100
+  },
+  "cellCues": [
+    {
+      "event": "cell:F-09-00",
+      "clip": "landing-rope",
+      "position": [
+        4.716308355331421,
+        0.86,
+        -6.947042226791382
+      ],
+      "progress": 0.7,
+      "startRequested": true
+    },
+    {
+      "event": "cell:F-09-01",
+      "clip": "boots-on-snow",
+      "position": [
+        4.715668439865112,
+        0.86,
+        -6.9312903881073
+      ],
+      "progress": 0.725,
+      "startRequested": true
+    },
+    {
+      "event": "cell:F-09-02",
+      "clip": "timber-rigging",
+      "position": [
+        4.7415056228637695,
+        0.86,
+        -6.933380842208862
+      ],
+      "progress": 0.8,
+      "startRequested": true
+    }
+  ],
+  "heldAndReverseAvoidRetriggers": true,
+  "mutedAfterTest": true
+}

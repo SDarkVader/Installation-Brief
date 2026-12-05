@@ -1,4 +1,5 @@
 import { icePlanPosition } from './ice-performance.js';
+import { ACT1_WATER_CAP, ACT1_WATER_RELEASES } from './act1-water-entry.js';
 
 /** Deterministic vertical translation on the existing relief's independent cells. */
 
@@ -325,6 +326,31 @@ function addSubmergedIce(cell,waterline,thickness){
   cell.crown=y;
 }
 
+function addWaterEntryCap(cell) {
+  const { bottom, top, inset } = ACT1_WATER_CAP;
+  const [x, z] = cell.planCenter;
+  const rim = cell.footprint.slice().reverse().map(([px, pz], index) => {
+    const rimHeight = top - .001 - .003 * (index % 3) / 2;
+    return [x + (px - x) * inset, rimHeight, z + (pz - z) * inset];
+  });
+  const upper = [x, top, z, 0, 1, 0];
+  const lower = [x, bottom, z, 0, -1, 0];
+  const iceTop = [.91, .96, 1];
+  const iceSide = [.67, .80, .89];
+  for (const [index, a] of rim.entries()) {
+    const b = rim[(index + 1) % rim.length];
+    const aBase = [a[0], bottom, a[2]];
+    const bBase = [b[0], bottom, b[2]];
+    const slope = [-(b[2] - a[2]), 0, b[0] - a[0]];
+    writeTriangle(cell, upper, [...a, 0, 1, 0], [...b, 0, 1, 0], iceTop);
+    writeTriangle(cell, lower, [...bBase, 0, -1, 0], [...aBase, 0, -1, 0], iceSide);
+    writeTriangle(cell, [...a, ...slope], [...bBase, ...slope], [...b, ...slope], iceSide);
+    writeTriangle(cell, [...a, ...slope], [...aBase, ...slope], [...bBase, ...slope], iceSide);
+  }
+  cell.crown = top;
+  cell.waterEntryCap = true;
+}
+
 function reconstructCells(geometry, shift) {
   geometry.computeBoundingBox();
   const { min, max } = geometry.boundingBox;
@@ -401,7 +427,9 @@ function iceCellMaterial(source, seamStrength, bayLight) {
 }
 
 /** Replace only the stationary cliff's render mesh with pieces cut from its source triangles. */
-export function connectAgyVerticalCells(THREE, root, {up=AGY_ICE_TRAVEL.up,down=AGY_ICE_TRAVEL.down,waterline=AGY_ICE_TRAVEL.waterline}={}) {
+export function connectAgyVerticalCells(THREE, root, {
+  up=AGY_ICE_TRAVEL.up,down=AGY_ICE_TRAVEL.down,waterline=AGY_ICE_TRAVEL.waterline,waterEntryCaps=false,
+}={}) {
   const coast=root.getObjectByName(COAST_NAME);
   if (!coast?.isMesh || !coast.parent) throw Error(`Exact AGY source mesh ${COAST_NAME} is unavailable.`);
   if (coast.userData.verticalCellSurface) throw Error('The AGY cliff is already connected.');
@@ -416,10 +444,16 @@ export function connectAgyVerticalCells(THREE, root, {up=AGY_ICE_TRAVEL.up,down=
   const byId=new Map();
   const bayMeshes=new Map();
   const cells=prepared.cells;
+  const capIds = new Set(waterEntryCaps ? ACT1_WATER_RELEASES.map(release => release.id) : []);
+  if (waterEntryCaps && (Math.abs(ACT1_WATER_CAP.datum - waterline) > EPSILON ||
+      cells.filter(cell => capIds.has(cell.id) && cell.sourceArea === 0).length !== capIds.size)) {
+    throw Error('Bay E water-entry caps require the reviewed native waterline and native-free footprints.');
+  }
   const seamStrength={value:.34};
   for (const cell of cells) {
     cell.fromOriginal=cell.sourceArea>0;
-    if (!cell.fromOriginal) addSubmergedIce(cell,waterline,up+down);
+    if (capIds.has(cell.id)) addWaterEntryCap(cell);
+    else if (!cell.fromOriginal) addSubmergedIce(cell,waterline,up+down);
   }
   for (const bay of BAYS) {
     const members=cells.filter(cell=>cell.bay===bay);
@@ -551,6 +585,7 @@ export function connectAgyVerticalCells(THREE, root, {up=AGY_ICE_TRAVEL.up,down=
     const position=new THREE.Vector3(x,cell.crown,z).applyMatrix4(group.matrixWorld);
     position.y+=activeOffsets.get(id)??0;
     return { id,bay:cell.bay,row:cell.row,column:cell.column,center:position.toArray(),fromOriginal:cell.fromOriginal,
+      waterEntryCap:Boolean(cell.waterEntryCap),
       planAreaM2:cell.planArea,footprint:cell.footprint };
   }
   function setSolo(id){
@@ -569,7 +604,8 @@ export function connectAgyVerticalCells(THREE, root, {up=AGY_ICE_TRAVEL.up,down=
       clippedSourceArea:cells.reduce((area,cell)=>area+cell.sourceArea,0),
       cueLights:[...cueLighting.values()],
       originalSurfaceCells:cells.filter(cell=>cell.fromOriginal).length,
-      submergedInfillCells:cells.filter(cell=>!cell.fromOriginal).length,
+      submergedInfillCells:cells.filter(cell=>!cell.fromOriginal&&!cell.waterEntryCap).length,
+      waterEntryCapIds:[...capIds],
       travelM:{up,down},waterlineM:waterline,bounds:prepared.bounds,solo,override:held?.cell.id??null,
       movedCount:cells.filter(cell=>Math.abs(activeOffsets.get(cell.id)??0)>EPSILON).length,
       cells:cells.map(cell=>({...focus(cell.id),offset:activeOffsets.get(cell.id)??0})),

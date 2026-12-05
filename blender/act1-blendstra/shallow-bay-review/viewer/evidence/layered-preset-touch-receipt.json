@@ -1,0 +1,64 @@
+{
+  "pass": true,
+  "viewport": [
+    390,
+    664
+  ],
+  "pageOffset": [
+    0,
+    0
+  ],
+  "boatStayedFixed": true,
+  "results": [
+    {
+      "mode": "Quiet Landing",
+      "air": [
+        0.17639999999999997,
+        0.13319999999999999,
+        0.7826
+      ],
+      "assignedBayNodes": 100,
+      "internalScroll": 263
+    },
+    {
+      "mode": "Exposed Bay",
+      "air": [
+        0.8063999999999999,
+        0.6512,
+        0.0819
+      ],
+      "assignedBayNodes": 100,
+      "internalScroll": 263
+    },
+    {
+      "mode": "Ice Pressure",
+      "air": [
+        0.6132,
+        0.37,
+        0.1183
+      ],
+      "assignedBayNodes": 100,
+      "internalScroll": 263
+    },
+    {
+      "mode": "Working Crew",
+      "air": [
+        0.2856,
+        0.17759999999999998,
+        0.8372
+      ],
+      "assignedBayNodes": 100,
+      "internalScroll": 263
+    },
+    {
+      "mode": "Penguin Shore",
+      "air": [
+        0.294,
+        0.4588,
+        0.1092
+      ],
+      "assignedBayNodes": 100,
+      "internalScroll": 263
+    }
+  ]
+}

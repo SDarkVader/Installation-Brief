@@ -13,6 +13,7 @@ const bayEffects = {
   A: 'ice-fracture', B: 'brash-ice', C: 'boots-on-snow', D: 'field-pencil',
   E: 'timber-rigging', F: 'landing-rope', G: 'penguin-colony', H: 'coastal-wind',
 };
+export const REVIEW_SOUND_CLIPS = Object.freeze([...new Set([...beds.map(bed => bed.clip), ...Object.values(bayEffects)])]);
 const eventTrim = {'ice-fracture': .52, 'brash-ice': 1.5, 'landing-rope': 3.7, 'penguin-colony': 1.65};
 const calving = [[3938, 'ice-fracture'], [4060, 'brash-ice'], [4182, 'ice-fracture']];
 const bayX = bay => 3.10 + ('ABCDEFGH'.indexOf(bay) + .5) * .32;
@@ -61,6 +62,7 @@ export function createReviewSound(container) {
   const files = new Map();
   const ambient = new Set();
   const events = new Set();
+  const mappedVoices = new Set();
   let context, output, air, detail, master;
   let enabled = false, take = 0, sceneMood = 'Orientation', previousFrame;
   let sceneMix = null;
@@ -126,6 +128,7 @@ export function createReviewSound(container) {
   function moveSource(index) {
     const group = index === detailIndex ? events : ambient;
     for (const voice of group) {
+      if (voice.fixedPosition) continue;
       if (index !== detailIndex && voice.index !== index) continue;
       const pos = index === detailIndex ? localPosition(voice.basePosition) : sourceSettings[index].position;
       const {positionX, positionY, positionZ} = voice.panner;
@@ -156,6 +159,7 @@ export function createReviewSound(container) {
     }
     ambient.clear();
     events.clear();
+    mappedVoices.clear();
   }
 
   function syncButton(message) {
@@ -241,6 +245,34 @@ export function createReviewSound(container) {
     }).catch(() => { if (request === take) status.textContent = 'Local clip unavailable'; });
   }
 
+  async function playCell(clip, position, { preview = false } = {}) {
+    if (!enabled || !context) return 'muted';
+    if (!REVIEW_SOUND_CLIPS.includes(clip) || !Array.isArray(position) || position.length !== 3 ||
+        !Array.from(position).every(Number.isFinite)) return 'unavailable';
+    const voices = [...mappedVoices].filter(voice => voice.preview === preview).length;
+    if (voices >= (preview ? 1 : 3)) return 'busy';
+    const cue = { preview };
+    mappedVoices.add(cue);
+    const requestedAt = context.currentTime;
+    const request = take;
+    try {
+      const buffer = await fetchClip(clip);
+      if (request !== take || (!preview && context.currentTime - requestedAt > .3)) {
+        mappedVoices.delete(cue);
+        return 'skipped';
+      }
+      const level = Math.min(.7, .35 * (eventTrim[clip] ?? 1));
+      const voice = play(buffer, position, level, detail, events);
+      voice.fixedPosition = true;
+      const cleanup = voice.source.onended;
+      voice.source.onended = () => { cleanup(); mappedVoices.delete(cue); };
+      return 'playing';
+    } catch {
+      mappedVoices.delete(cue);
+      return 'unavailable';
+    }
+  }
+
   return {
     getMix() {
       return { master:Number(masterLevel.value), air:Number(airLevel.value), events:Number(eventLevel.value), mode:mode.value,
@@ -278,6 +310,8 @@ export function createReviewSound(container) {
       }
     },
     audition(bay) { if (Object.hasOwn(bayEffects, bay)) spot(bayEffects[bay], [bayX(bay), 1.05, -6.9]); },
+    impact(clip,position) { spot(clip,position,.65); },
+    playCell,
     update(camera, {cueFrame, cuePlaying, isolateEf02} = {}) {
       if (enabled && cuePlaying && !isolateEf02 && cueFrame - previousFrame < 45) {
         calving.forEach(([frame, clip], i) => {

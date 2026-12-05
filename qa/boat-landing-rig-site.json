@@ -1,0 +1,233 @@
+{
+  "scope": "Owner-authorized Site v5 readback against the source bundle. Chromium receipts separately verify the controls and movement.",
+  "siteVersion": 5,
+  "siteSourceCommit": "27bca806f3c333e33c2a80dcbe086cd8896dc695",
+  "deploymentId": "appgdep_6b148b5984b081919319b8360c588cc5",
+  "versionId": "appgprj_6b1449cdbe948191a71e2c87070e6b82~appgver_21850afbd6588191b0dd9e0b2c66e8fa",
+  "publishedUtc": "2026-12-05T22:08:36.549421Z",
+  "sha256": {
+    "boat-landing/shallow-bay.glb": "d66b096bf735a0fb674b69d279bdab56a0f751ffaa461a82c9ab66b93e375063",
+    "boat-landing/viewer.mjs": "0c9b08aabe9d828ee24c5c0ac68128ce8698e7bdc749b847bdbeaf562415c43e",
+    "boat-landing/landing-rig.mjs": "153a61fc6977a63c48e90d8598ac7f3a85b0e3b3863f193e9366fac454cf409a",
+    "vtx-console.css": "170551d803e40379c326724fc0321b70f73e921007dae9b9377ad86e4856917b",
+    "view-splitter.mjs": "0beb35b06ad758eda265e50b82fcac560a2b40dc44be3eb41a9414682519e398",
+    "boat-landing/vendor/OrbitControls.js": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e",
+    "app.js": "1ed086bfd387219d9e870403cb30467335f8b39e0cfec1ea93944b871c623a71",
+    "cell-sound-map.mjs": "88a71ee25605759ec8887991a59456fb7a0732f3ab3d000437b622883527d76b"
+  },
+  "site": "https://ant-021-complete-room.tawnyzinnia4.chatgpt.site",
+  "checked": "2026-12-05T22:09:08.740650+00:00",
+  "signedOut": 401,
+  "signedOutPaths": {
+    "/": 401,
+    "/room.html": 401,
+    "/boat-landing/shallow-bay.glb": 401
+  },
+  "pass_": true,
+  "ownerAuthorizedRead": [
+    {
+      "path": "/",
+      "status": 200,
+      "mime": "text/html",
+      "matches": true
+    },
+    {
+      "path": "/room.html",
+      "status": 200,
+      "mime": "text/html",
+      "matches": true
+    },
+    {
+      "path": "/style.css",
+      "status": 200,
+      "mime": "text/css",
+      "matches": true
+    },
+    {
+      "path": "/app.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/",
+      "status": 200,
+      "mime": "text/html",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/viewer.css",
+      "status": 200,
+      "mime": "text/css",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/viewer.mjs",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/shallow-bay-model.mjs",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/vendor/three.module.min.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/vendor/GLTFLoader.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/vendor/OrbitControls.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/utils/BufferGeometryUtils.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/shallow-bay.glb",
+      "status": 200,
+      "mime": "application/octet-stream",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/receipt.json",
+      "status": 200,
+      "mime": "application/json",
+      "matches": true
+    },
+    {
+      "path": "/room-side-rail.css",
+      "status": 200,
+      "mime": "text/css",
+      "matches": true
+    },
+    {
+      "path": "/view-splitter.mjs",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/view-splitter.css",
+      "status": 200,
+      "mime": "text/css",
+      "matches": true
+    },
+    {
+      "path": "/room-side-splitter.mjs",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/vtx-console.css",
+      "status": 200,
+      "mime": "text/css",
+      "matches": true
+    },
+    {
+      "path": "/cell-sound-map.mjs",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/landing-rig.mjs",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/landing-rig.css",
+      "status": 200,
+      "mime": "text/css",
+      "matches": true
+    },
+    {
+      "path": "/review-sound.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/room-lighting-desk.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/coastal-wind.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/open-bay.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/sheltered-camp.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/brash-ice.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/landing-rope.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/boots-on-snow.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/field-pencil.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/ice-fracture.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/penguin-colony.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/timber-rigging.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    }
+  ]
+}

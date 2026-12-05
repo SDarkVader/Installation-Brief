@@ -1,0 +1,1128 @@
+{
+  "pass": true,
+  "asset": {
+    "file": "shallow-bay.glb",
+    "bytes": 4344388,
+    "sha256": "d66b096bf735a0fb674b69d279bdab56a0f751ffaa461a82c9ab66b93e375063"
+  },
+  "viewerSHA256": "d34b40beb32d261b002757466b554cd57d9a93ce83728b26b1e5663f3c04c8ed",
+  "viewerCSSSHA256": "332712872ed2a80fa39e36b12a8819b705eebdff12e950e0d8b9e3e124abfa8a",
+  "viewerHTMLSHA256": "81c1998d681742a8eed39917ecd4a3a8013eddb40ad6feabc32210319d82409e",
+  "sharedSplitterSHA256": "0beb35b06ad758eda265e50b82fcac560a2b40dc44be3eb41a9414682519e398",
+  "consoleCSSSHA256": "170551d803e40379c326724fc0321b70f73e921007dae9b9377ad86e4856917b",
+  "resizing": {
+    "desktop": {
+      "method": "keyboard and mouse drag",
+      "beforeRail": 340,
+      "afterRail": 392,
+      "beforeScene": 782.8125,
+      "afterScene": 730.8125,
+      "ariaWidth": 392,
+      "framing": {
+        "aspect": 1.1498422712933754,
+        "verticalFov": 48.00000000000001,
+        "routeExtent": 0.7277187100689068
+      }
+    },
+    "portrait": {
+      "method": "native touch drag",
+      "beforeRail": 163.796875,
+      "afterRail": 186,
+      "beforeScene": 187.015625,
+      "afterScene": 164.8125,
+      "ariaWidth": 186,
+      "framing": {
+        "aspect": 0.2800687285223368,
+        "verticalFov": 82.49772890411813,
+        "routeExtent": 0.8700000000000001
+      }
+    }
+  },
+  "sideRails": {
+    "desktop": {
+      "closed": {
+        "viewport": [
+          1220,
+          790
+        ],
+        "document": [
+          1220,
+          790
+        ],
+        "pageOffset": [
+          0,
+          0
+        ],
+        "stage": {
+          "left": 36.59375,
+          "right": 819.40625,
+          "top": 140.4375,
+          "bottom": 776.40625,
+          "width": 782.8125,
+          "height": 635.96875,
+          "hit": true
+        },
+        "rail": {
+          "left": 843.40625,
+          "right": 1183.40625,
+          "top": 140.4375,
+          "bottom": 776.40625,
+          "width": 340,
+          "height": 635.96875,
+          "hit": true
+        },
+        "splitter": {
+          "left": 819.40625,
+          "right": 843.40625,
+          "top": 140.4375,
+          "bottom": 776.40625,
+          "width": 24,
+          "height": 635.96875,
+          "hit": true
+        },
+        "controls": {
+          "#bay-condition": {
+            "left": 861.203125,
+            "right": 1165.609375,
+            "top": 290.203125,
+            "bottom": 334.203125,
+            "width": 304.40625,
+            "height": 44,
+            "hit": true
+          },
+          "#boat-distance": {
+            "left": 861.203125,
+            "right": 1165.609375,
+            "top": 425.78125,
+            "bottom": 457.78125,
+            "width": 304.40625,
+            "height": 32,
+            "hit": true
+          },
+          "[data-drive=\"approach\"]": {
+            "left": 861.203125,
+            "right": 954.859375,
+            "top": 347,
+            "bottom": 391,
+            "width": 93.65625,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"hold\"]": {
+            "left": 960.9375,
+            "right": 1054.609375,
+            "top": 347,
+            "bottom": 391,
+            "width": 93.671875,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"reverse\"]": {
+            "left": 1060.6875,
+            "right": 1165.609375,
+            "top": 347,
+            "bottom": 391,
+            "width": 104.921875,
+            "height": 44,
+            "hit": true
+          },
+          "#landing-rig summary": {
+            "left": 861.203125,
+            "right": 1165.609375,
+            "top": 627.546875,
+            "bottom": 671.546875,
+            "width": 304.40625,
+            "height": 44,
+            "hit": true
+          }
+        },
+        "framing": {
+          "aspect": 1.2318611987381702,
+          "verticalFov": 48.00000000000001,
+          "routeExtent": 0.7277187100689068
+        }
+      },
+      "open": {
+        "sideRail": {
+          "viewport": [
+            1220,
+            790
+          ],
+          "document": [
+            1220,
+            790
+          ],
+          "pageOffset": [
+            0,
+            0
+          ],
+          "stage": {
+            "left": 36.59375,
+            "right": 767.40625,
+            "top": 140.4375,
+            "bottom": 776.40625,
+            "width": 730.8125,
+            "height": 635.96875,
+            "hit": true
+          },
+          "rail": {
+            "left": 791.40625,
+            "right": 1183.40625,
+            "top": 140.4375,
+            "bottom": 776.40625,
+            "width": 392,
+            "height": 635.96875,
+            "hit": true
+          },
+          "splitter": {
+            "left": 767.40625,
+            "right": 791.40625,
+            "top": 140.4375,
+            "bottom": 776.40625,
+            "width": 24,
+            "height": 635.96875,
+            "hit": true
+          },
+          "controls": {
+            "#bay-condition": {
+              "left": 809.203125,
+              "right": 1165.609375,
+              "top": 290.203125,
+              "bottom": 334.203125,
+              "width": 356.40625,
+              "height": 44,
+              "hit": true
+            },
+            "#boat-distance": {
+              "left": 809.203125,
+              "right": 1165.609375,
+              "top": 425.78125,
+              "bottom": 457.78125,
+              "width": 356.40625,
+              "height": 32,
+              "hit": true
+            },
+            "[data-drive=\"approach\"]": {
+              "left": 809.203125,
+              "right": 919.53125,
+              "top": 347,
+              "bottom": 391,
+              "width": 110.328125,
+              "height": 44,
+              "hit": true
+            },
+            "[data-drive=\"hold\"]": {
+              "left": 925.609375,
+              "right": 1035.953125,
+              "top": 347,
+              "bottom": 391,
+              "width": 110.34375,
+              "height": 44,
+              "hit": true
+            },
+            "[data-drive=\"reverse\"]": {
+              "left": 1042.03125,
+              "right": 1165.609375,
+              "top": 347,
+              "bottom": 391,
+              "width": 123.578125,
+              "height": 44,
+              "hit": true
+            },
+            "#landing-rig summary": {
+              "left": 809.203125,
+              "right": 1165.609375,
+              "top": 627.546875,
+              "bottom": 671.546875,
+              "width": 356.40625,
+              "height": 44,
+              "hit": true
+            }
+          },
+          "framing": {
+            "aspect": 1.1498422712933754,
+            "verticalFov": 48.00000000000001,
+            "routeExtent": 0.7277187100689068
+          }
+        },
+        "internalScroll": {
+          "height": 146,
+          "contentHeight": 1300,
+          "offset": 140
+        }
+      }
+    },
+    "phone390": {
+      "closed": {
+        "viewport": [
+          390,
+          664
+        ],
+        "document": [
+          390,
+          664
+        ],
+        "pageOffset": [
+          0,
+          0
+        ],
+        "stage": {
+          "left": 9.59375,
+          "right": 196.609375,
+          "top": 71.40625,
+          "bottom": 655.203125,
+          "width": 187.015625,
+          "height": 583.796875,
+          "hit": true
+        },
+        "rail": {
+          "left": 216.609375,
+          "right": 380.40625,
+          "top": 71.40625,
+          "bottom": 655.203125,
+          "width": 163.796875,
+          "height": 583.796875,
+          "hit": true
+        },
+        "splitter": {
+          "left": 196.609375,
+          "right": 216.609375,
+          "top": 71.40625,
+          "bottom": 655.203125,
+          "width": 20,
+          "height": 583.796875,
+          "hit": true
+        },
+        "controls": {
+          "#bay-condition": {
+            "left": 226.71875,
+            "right": 370.296875,
+            "top": 127.703125,
+            "bottom": 171.703125,
+            "width": 143.578125,
+            "height": 44,
+            "hit": true
+          },
+          "#boat-distance": {
+            "left": 226.71875,
+            "right": 370.296875,
+            "top": 295.953125,
+            "bottom": 339.953125,
+            "width": 143.578125,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"approach\"]": {
+            "left": 226.71875,
+            "right": 370.296875,
+            "top": 178.421875,
+            "bottom": 222.421875,
+            "width": 143.578125,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"hold\"]": {
+            "left": 226.71875,
+            "right": 296.265625,
+            "top": 226.890625,
+            "bottom": 270.890625,
+            "width": 69.546875,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"reverse\"]": {
+            "left": 300.734375,
+            "right": 370.296875,
+            "top": 226.890625,
+            "bottom": 270.890625,
+            "width": 69.5625,
+            "height": 44,
+            "hit": true
+          },
+          "#landing-rig summary": {
+            "left": 226.71875,
+            "right": 370.296875,
+            "top": 514.984375,
+            "bottom": 558.984375,
+            "width": 143.578125,
+            "height": 44,
+            "hit": true
+          }
+        },
+        "framing": {
+          "aspect": 0.3178694158075601,
+          "verticalFov": 75.38340131251786,
+          "routeExtent": 0.87
+        }
+      },
+      "open": {
+        "sideRail": {
+          "viewport": [
+            390,
+            664
+          ],
+          "document": [
+            390,
+            664
+          ],
+          "pageOffset": [
+            0,
+            0
+          ],
+          "stage": {
+            "left": 9.59375,
+            "right": 174.40625,
+            "top": 71.40625,
+            "bottom": 655.203125,
+            "width": 164.8125,
+            "height": 583.796875,
+            "hit": true
+          },
+          "rail": {
+            "left": 194.40625,
+            "right": 380.40625,
+            "top": 71.40625,
+            "bottom": 655.203125,
+            "width": 186,
+            "height": 583.796875,
+            "hit": true
+          },
+          "splitter": {
+            "left": 174.40625,
+            "right": 194.40625,
+            "top": 71.40625,
+            "bottom": 655.203125,
+            "width": 20,
+            "height": 583.796875,
+            "hit": true
+          },
+          "controls": {
+            "#bay-condition": {
+              "left": 204.515625,
+              "right": 370.296875,
+              "top": 127.703125,
+              "bottom": 171.703125,
+              "width": 165.78125,
+              "height": 44,
+              "hit": true
+            },
+            "#boat-distance": {
+              "left": 204.515625,
+              "right": 370.296875,
+              "top": 295.953125,
+              "bottom": 339.953125,
+              "width": 165.78125,
+              "height": 44,
+              "hit": true
+            },
+            "[data-drive=\"approach\"]": {
+              "left": 204.515625,
+              "right": 370.296875,
+              "top": 178.421875,
+              "bottom": 222.421875,
+              "width": 165.78125,
+              "height": 44,
+              "hit": true
+            },
+            "[data-drive=\"hold\"]": {
+              "left": 204.515625,
+              "right": 285.171875,
+              "top": 226.890625,
+              "bottom": 270.890625,
+              "width": 80.65625,
+              "height": 44,
+              "hit": true
+            },
+            "[data-drive=\"reverse\"]": {
+              "left": 289.640625,
+              "right": 370.296875,
+              "top": 226.890625,
+              "bottom": 270.890625,
+              "width": 80.65625,
+              "height": 44,
+              "hit": true
+            },
+            "#landing-rig summary": {
+              "left": 204.515625,
+              "right": 370.296875,
+              "top": 514.984375,
+              "bottom": 558.984375,
+              "width": 165.78125,
+              "height": 44,
+              "hit": true
+            }
+          },
+          "framing": {
+            "aspect": 0.2800687285223368,
+            "verticalFov": 82.49772890411813,
+            "routeExtent": 0.8700000000000001
+          }
+        },
+        "internalScroll": {
+          "height": 146,
+          "contentHeight": 1509,
+          "offset": 140
+        }
+      }
+    },
+    "phone360": {
+      "closed": {
+        "viewport": [
+          360,
+          640
+        ],
+        "document": [
+          360,
+          640
+        ],
+        "pageOffset": [
+          0,
+          0
+        ],
+        "stage": {
+          "left": 9.59375,
+          "right": 179.21875,
+          "top": 71.40625,
+          "bottom": 631.203125,
+          "width": 169.625,
+          "height": 559.796875,
+          "hit": true
+        },
+        "rail": {
+          "left": 199.21875,
+          "right": 350.40625,
+          "top": 71.40625,
+          "bottom": 631.203125,
+          "width": 151.1875,
+          "height": 559.796875,
+          "hit": true
+        },
+        "splitter": {
+          "left": 179.21875,
+          "right": 199.21875,
+          "top": 71.40625,
+          "bottom": 631.203125,
+          "width": 20,
+          "height": 559.796875,
+          "hit": true
+        },
+        "controls": {
+          "#bay-condition": {
+            "left": 209.328125,
+            "right": 340.296875,
+            "top": 127.703125,
+            "bottom": 171.703125,
+            "width": 130.96875,
+            "height": 44,
+            "hit": true
+          },
+          "#boat-distance": {
+            "left": 209.328125,
+            "right": 340.296875,
+            "top": 295.953125,
+            "bottom": 339.953125,
+            "width": 130.96875,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"approach\"]": {
+            "left": 209.328125,
+            "right": 340.296875,
+            "top": 178.421875,
+            "bottom": 222.421875,
+            "width": 130.96875,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"hold\"]": {
+            "left": 209.328125,
+            "right": 272.578125,
+            "top": 226.890625,
+            "bottom": 270.890625,
+            "width": 63.25,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"reverse\"]": {
+            "left": 277.046875,
+            "right": 340.296875,
+            "top": 226.890625,
+            "bottom": 270.890625,
+            "width": 63.25,
+            "height": 44,
+            "hit": true
+          },
+          "#landing-rig summary": {
+            "left": 209.328125,
+            "right": 340.296875,
+            "top": 514.984375,
+            "bottom": 573.78125,
+            "width": 130.96875,
+            "height": 58.796875,
+            "hit": true
+          }
+        },
+        "framing": {
+          "aspect": 0.3010752688172043,
+          "verticalFov": 78.41208251661088,
+          "routeExtent": 0.87
+        }
+      },
+      "open": {
+        "sideRail": {
+          "viewport": [
+            360,
+            640
+          ],
+          "document": [
+            360,
+            640
+          ],
+          "pageOffset": [
+            0,
+            0
+          ],
+          "stage": {
+            "left": 9.59375,
+            "right": 179.21875,
+            "top": 71.40625,
+            "bottom": 631.203125,
+            "width": 169.625,
+            "height": 559.796875,
+            "hit": true
+          },
+          "rail": {
+            "left": 199.21875,
+            "right": 350.40625,
+            "top": 71.40625,
+            "bottom": 631.203125,
+            "width": 151.1875,
+            "height": 559.796875,
+            "hit": true
+          },
+          "splitter": {
+            "left": 179.21875,
+            "right": 199.21875,
+            "top": 71.40625,
+            "bottom": 631.203125,
+            "width": 20,
+            "height": 559.796875,
+            "hit": true
+          },
+          "controls": {
+            "#bay-condition": {
+              "left": 209.328125,
+              "right": 340.296875,
+              "top": 127.703125,
+              "bottom": 171.703125,
+              "width": 130.96875,
+              "height": 44,
+              "hit": true
+            },
+            "#boat-distance": {
+              "left": 209.328125,
+              "right": 340.296875,
+              "top": 295.953125,
+              "bottom": 339.953125,
+              "width": 130.96875,
+              "height": 44,
+              "hit": true
+            },
+            "[data-drive=\"approach\"]": {
+              "left": 209.328125,
+              "right": 340.296875,
+              "top": 178.421875,
+              "bottom": 222.421875,
+              "width": 130.96875,
+              "height": 44,
+              "hit": true
+            },
+            "[data-drive=\"hold\"]": {
+              "left": 209.328125,
+              "right": 272.578125,
+              "top": 226.890625,
+              "bottom": 270.890625,
+              "width": 63.25,
+              "height": 44,
+              "hit": true
+            },
+            "[data-drive=\"reverse\"]": {
+              "left": 277.046875,
+              "right": 340.296875,
+              "top": 226.890625,
+              "bottom": 270.890625,
+              "width": 63.25,
+              "height": 44,
+              "hit": true
+            },
+            "#landing-rig summary": {
+              "left": 209.328125,
+              "right": 340.296875,
+              "top": 529.984375,
+              "bottom": 588.78125,
+              "width": 130.96875,
+              "height": 58.796875,
+              "hit": true
+            }
+          },
+          "framing": {
+            "aspect": 0.3010752688172043,
+            "verticalFov": 78.41208251661088,
+            "routeExtent": 0.87
+          }
+        },
+        "internalScroll": {
+          "height": 107,
+          "contentHeight": 1595,
+          "offset": 140
+        }
+      },
+      "nativeDistanceTap": true
+    },
+    "landscape": {
+      "closed": {
+        "viewport": [
+          750,
+          342
+        ],
+        "document": [
+          750,
+          342
+        ],
+        "pageOffset": [
+          0,
+          0
+        ],
+        "stage": {
+          "left": 9.59375,
+          "right": 472.90625,
+          "top": 41.96875,
+          "bottom": 333.203125,
+          "width": 463.3125,
+          "height": 291.234375,
+          "hit": true
+        },
+        "rail": {
+          "left": 492.90625,
+          "right": 740.40625,
+          "top": 41.96875,
+          "bottom": 333.203125,
+          "width": 247.5,
+          "height": 291.234375,
+          "hit": true
+        },
+        "splitter": {
+          "left": 472.90625,
+          "right": 492.90625,
+          "top": 41.96875,
+          "bottom": 333.203125,
+          "width": 20,
+          "height": 291.234375,
+          "hit": true
+        },
+        "controls": {
+          "#bay-condition": {
+            "left": 583.484375,
+            "right": 730.609375,
+            "top": 72.84375,
+            "bottom": 116.84375,
+            "width": 147.125,
+            "height": 44,
+            "hit": true
+          },
+          "#boat-distance": {
+            "left": 502.703125,
+            "right": 612.171875,
+            "top": 201.4375,
+            "bottom": 245.4375,
+            "width": 109.46875,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"approach\"]": {
+            "left": 502.703125,
+            "right": 575.6875,
+            "top": 121.3125,
+            "bottom": 165.3125,
+            "width": 72.984375,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"hold\"]": {
+            "left": 580.15625,
+            "right": 653.140625,
+            "top": 121.3125,
+            "bottom": 165.3125,
+            "width": 72.984375,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"reverse\"]": {
+            "left": 657.609375,
+            "right": 730.609375,
+            "top": 121.3125,
+            "bottom": 165.3125,
+            "width": 73,
+            "height": 44,
+            "hit": true
+          },
+          "#landing-rig summary": {
+            "left": 502.703125,
+            "right": 730.609375,
+            "top": 252.1875,
+            "bottom": 296.1875,
+            "width": 227.90625,
+            "height": 44,
+            "hit": true
+          }
+        },
+        "framing": {
+          "aspect": 1.5951557093425606,
+          "verticalFov": 48.00000000000001,
+          "routeExtent": 0.7277187100689068
+        }
+      },
+      "open": {
+        "sideRail": {
+          "viewport": [
+            750,
+            342
+          ],
+          "document": [
+            750,
+            342
+          ],
+          "pageOffset": [
+            0,
+            0
+          ],
+          "stage": {
+            "left": 9.59375,
+            "right": 472.90625,
+            "top": 41.96875,
+            "bottom": 333.203125,
+            "width": 463.3125,
+            "height": 291.234375,
+            "hit": true
+          },
+          "rail": {
+            "left": 492.90625,
+            "right": 740.40625,
+            "top": 41.96875,
+            "bottom": 333.203125,
+            "width": 247.5,
+            "height": 291.234375,
+            "hit": true
+          },
+          "splitter": {
+            "left": 472.90625,
+            "right": 492.90625,
+            "top": 41.96875,
+            "bottom": 333.203125,
+            "width": 20,
+            "height": 291.234375,
+            "hit": true
+          },
+          "controls": {
+            "#bay-condition": {
+              "left": 583.484375,
+              "right": 730.609375,
+              "top": 49.84375,
+              "bottom": 93.84375,
+              "width": 147.125,
+              "height": 44,
+              "hit": true
+            },
+            "#boat-distance": {
+              "left": 502.703125,
+              "right": 730.609375,
+              "top": 178.4375,
+              "bottom": 222.4375,
+              "width": 227.90625,
+              "height": 44,
+              "hit": true
+            },
+            "[data-drive=\"approach\"]": {
+              "left": 502.703125,
+              "right": 575.6875,
+              "top": 98.3125,
+              "bottom": 142.3125,
+              "width": 72.984375,
+              "height": 44,
+              "hit": true
+            },
+            "[data-drive=\"hold\"]": {
+              "left": 580.15625,
+              "right": 653.140625,
+              "top": 98.3125,
+              "bottom": 142.3125,
+              "width": 72.984375,
+              "height": 44,
+              "hit": true
+            },
+            "[data-drive=\"reverse\"]": {
+              "left": 657.609375,
+              "right": 730.609375,
+              "top": 98.3125,
+              "bottom": 142.3125,
+              "width": 73,
+              "height": 44,
+              "hit": true
+            },
+            "#landing-rig summary": {
+              "left": 502.703125,
+              "right": 730.609375,
+              "top": 229.1875,
+              "bottom": 273.1875,
+              "width": 227.90625,
+              "height": 44,
+              "hit": true
+            }
+          },
+          "framing": {
+            "aspect": 1.5951557093425606,
+            "verticalFov": 48.00000000000001,
+            "routeExtent": 0.7277187100689068
+          }
+        },
+        "internalScroll": {
+          "height": 103,
+          "contentHeight": 1420,
+          "offset": 140
+        }
+      },
+      "wide": {
+        "viewport": [
+          844,
+          390
+        ],
+        "document": [
+          844,
+          390
+        ],
+        "pageOffset": [
+          0,
+          0
+        ],
+        "stage": {
+          "left": 25.3125,
+          "right": 516.171875,
+          "top": 41.96875,
+          "bottom": 376.40625,
+          "width": 490.859375,
+          "height": 334.4375,
+          "hit": true
+        },
+        "rail": {
+          "left": 540.171875,
+          "right": 818.6875,
+          "top": 41.96875,
+          "bottom": 376.40625,
+          "width": 278.515625,
+          "height": 334.4375,
+          "hit": true
+        },
+        "splitter": {
+          "left": 516.171875,
+          "right": 540.171875,
+          "top": 41.96875,
+          "bottom": 376.40625,
+          "width": 24,
+          "height": 334.4375,
+          "hit": true
+        },
+        "controls": {
+          "#bay-condition": {
+            "left": 642.046875,
+            "right": 808.890625,
+            "top": 49.84375,
+            "bottom": 93.84375,
+            "width": 166.84375,
+            "height": 44,
+            "hit": true
+          },
+          "#boat-distance": {
+            "left": 549.96875,
+            "right": 808.890625,
+            "top": 179.5625,
+            "bottom": 223.5625,
+            "width": 258.921875,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"approach\"]": {
+            "left": 549.96875,
+            "right": 632.21875,
+            "top": 98.3125,
+            "bottom": 142.3125,
+            "width": 82.25,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"hold\"]": {
+            "left": 638.296875,
+            "right": 720.546875,
+            "top": 98.3125,
+            "bottom": 142.3125,
+            "width": 82.25,
+            "height": 44,
+            "hit": true
+          },
+          "[data-drive=\"reverse\"]": {
+            "left": 726.625,
+            "right": 808.890625,
+            "top": 98.3125,
+            "bottom": 142.3125,
+            "width": 82.265625,
+            "height": 44,
+            "hit": true
+          },
+          "#landing-rig summary": {
+            "left": 549.96875,
+            "right": 808.890625,
+            "top": 230.3125,
+            "bottom": 274.3125,
+            "width": 258.921875,
+            "height": 44,
+            "hit": true
+          }
+        },
+        "framing": {
+          "aspect": 1.4728915662650603,
+          "verticalFov": 48.00000000000001,
+          "routeExtent": 0.7277187100689068
+        }
+      }
+    }
+  },
+  "fixture": {
+    "addressed": [
+      "F-09-00",
+      "F-09-01",
+      "F-09-02"
+    ],
+    "fixedMatricesProven": 797,
+    "sequence": [
+      [
+        {
+          "id": "F-09-00",
+          "onset": 0.6885244148579415,
+          "dropMm": 38
+        },
+        {
+          "id": "F-09-01",
+          "onset": 0.7213113185571056,
+          "dropMm": 32
+        },
+        {
+          "id": "F-09-02",
+          "onset": 0.79016381632535,
+          "dropMm": 41
+        }
+      ],
+      [
+        {
+          "id": "F-09-00",
+          "onset": 0.3803275200857995,
+          "dropMm": 44
+        },
+        {
+          "id": "F-09-01",
+          "onset": 0.4295078756345456,
+          "dropMm": 37
+        },
+        {
+          "id": "F-09-02",
+          "onset": 0.4885243022930408,
+          "dropMm": 46
+        }
+      ]
+    ]
+  },
+  "inward": {
+    "start": [
+      4.739999771118164,
+      0.8650000095367432,
+      -6.510000228881836
+    ],
+    "end": [
+      4.739999771118164,
+      0.8650000095367432,
+      -6.815000057220459
+    ],
+    "boundary": [
+      4.74,
+      0.86,
+      -6.694
+    ],
+    "actualHeading": [
+      -2.220446049250313e-16,
+      0,
+      -1
+    ],
+    "clearSternAtArrivalMm": 25.8,
+    "boardStartScale": 0.0010000000474974513,
+    "boardArrivalScale": 1
+  },
+  "scenario": {
+    "sameBoatPosition": true,
+    "repeatedPoseExactly": true,
+    "earlyProgress": 0.7704916741058516,
+    "earlyIceDifferenceMm": 33.5,
+    "wakeProgress": 0.7213113185571056,
+    "brashDifferenceMm": 8.1,
+    "wakeWidthScale": [
+      0.5649999976158142,
+      1.0750000476837158
+    ],
+    "rippleZScale": [
+      0.12999999523162842,
+      0.6894535203365144
+    ]
+  },
+  "entryLED": {
+    "meshCount": 1,
+    "pointRangeM": 0.23,
+    "exposure": 1.05,
+    "embeddedFixturesMuted": 14,
+    "farEmission": 0.1,
+    "arrivalEmission": 1.3,
+    "sameProgressScenarioEmissions": [
+      1.1132209638365234,
+      1.1132209638365234
+    ]
+  },
+  "transport": {
+    "holdStable": true,
+    "approach": true,
+    "reverseToExactStart": true,
+    "speedValues": [
+      0.1,
+      0.23
+    ]
+  },
+  "phone": {
+    "viewport": [
+      390,
+      664
+    ],
+    "coarsePointer": true,
+    "noHorizontalOverflow": true,
+    "touchApproachHoldReverse": true,
+    "landingRigAccess": true
+  },
+  "desktop": {
+    "viewport": [
+      1220,
+      790
+    ]
+  },
+  "unplannedNetwork": [],
+  "pageErrors": [],
+  "postResponseCancellations": [
+    {
+      "url": "http://127.0.0.1:40001/shallow-bay.glb",
+      "error": "net::ERR_ABORTED"
+    }
+  ]
+}

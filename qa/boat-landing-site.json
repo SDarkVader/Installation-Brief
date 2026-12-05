@@ -1,0 +1,22 @@
+{
+  "scope": "Owner-authorized live HTTP readback after private deployment. The interactive viewer also has a separate desktop and touch Chromium receipt.",
+  "site": "https://ant-021-complete-room.tawnyzinnia4.chatgpt.site",
+  "siteSourceCommit": "ee9be6d930d7ba427bab50d4411a60c0ba6666c8",
+  "priorSourceCommit": "8cb1815443b0da630d0779b57961eb611b8933f3",
+  "deploymentId": "appgdep_6b1481a4076c819183f850685be1677d",
+  "versionId": "appgprj_6b1449cdbe948191a71e2c87070e6b82~appgver_e7e6e9b7e2a881918276f7ecfe8853dd",
+  "checkedUtc": "2026-12-05T21:27:33.806604Z",
+  "access": "owner-only",
+  "signedOutStatus": 401,
+  "formerlyBlocked": ["/app.js?v=room-console-1", "/style.css?v=room-console-1"],
+  "ownerStatus200MatchingDeployBytes": [
+    "/", "/room.html", "/style.css", "/app.js", "/boat-landing/",
+    "/boat-landing/viewer.css", "/boat-landing/viewer.mjs",
+    "/boat-landing/shallow-bay-model.mjs", "/boat-landing/vendor/three.module.min.js",
+    "/boat-landing/vendor/GLTFLoader.js", "/boat-landing/utils/BufferGeometryUtils.js",
+    "/boat-landing/shallow-bay.glb", "/boat-landing/receipt.json"
+  ],
+  "viewerSha256": "664500f34238cca94f400b648ce1d074a409c39cad95be6f7c5568d364c07f4b",
+  "glbSha256": "6a68ccb6603e40c84fa56f319365deeabdb2c9d76ca8956d08849078651a909c",
+  "interactionVerification": "https://github.com/SDarkVader/Installation-Brief/blob/306ae971457221fbb22f1fa8c168cfa1218ea537/blender/act1-blendstra/shallow-bay-review/viewer/evidence/browser-receipt.json"
+}

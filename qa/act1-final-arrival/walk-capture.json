@@ -1,0 +1,12 @@
+{
+  "captureCommit": "e682fcd2cc0ef07ebc0b42a37d5a44a5a4d130e5",
+  "captureAppSHA256Windows": "cbf2b84df181f30041eb237a0c97b0ce1f573d5ec4b36faa8c3889599ce2fb11",
+  "captureSourceFilmSHA256": "8190ae7fbc2ba387e3d7a676244c6994e7658ff14fd774784ba172f3f0323425",
+  "sourceViewportPx": [1280, 820],
+  "sourcePanelBoundsPx": {"left": 348, "top": 378, "width": 924, "height": 434},
+  "observedAction": {"id": "cam-arrival", "label": "Arrival Walk (Play)", "secondsAfterStart": 2.0349},
+  "sourceTimeRangeSeconds": [2.030, 7.130],
+  "clip": {"file": "guided-arrival.mp4", "sha256": "770660f54304100a9f97adc11c49254fb14128ec615653c158a684a4e51b5f8f", "dimensionsPx": [768, 360], "seconds": 5.1, "fps": 30, "decodedFrames": 153, "uniqueDecodedFrames": 153, "withAudio": false},
+  "captureIntervalCadence": {"nativeFrames": 472, "maxNativeFrameGapMs": 31},
+  "scope": "Continuous visitor pane of the actual integrated take. Cropped and rescaled in one pass. The extraction verifies this arrival interval independently of the full-take presentation gate."
+}

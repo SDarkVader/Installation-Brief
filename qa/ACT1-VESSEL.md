@@ -1,20 +1,16 @@
-# Act 1 illustrative vessel registration
+# Act 1 vessel through the rear picture
 
-The reviewed rear model already includes the eight-part `Relief vessel aperture`, with its 0.340 × 0.110 m hull. The show animates that native assembly on the existing 30 fps clock. The approved front picture continues its own intact scenic film. The normal room introduces zero front image overlays. The witness presents the separate illustrative approach so the transfer can be checked with the same eight-part geometry and score at both apertures.
+The illustrative tender approaches inside the room’s rear panorama. Its picture comes from the eight native vessel meshes. The same hull emerges onto a rear projection extension, passes the Bay E seam and stops at the Bay F berth. All three stages use one signed route in metres and the same show clock. The authorized front picture retains its single approved film texture.
 
-| Show time | Frame | Shared distance and cue |
+| Show time | Frame | Visible action |
 | --- | ---: | --- |
-| 00:38 | 1141 | Full illustrative approach enters the unwrapped chart 7.000 m before the seam. |
-| 01:04 | 1921 | Chart position 0.440 m before the seam. |
-| 01:06 | 1981 | Vessel centre crosses the seam at 0.220 m/s. Complementary front and rear apertures each contain half its registered length. |
-| 01:08 | 2041 | Complete hull visible in the rear, 0.440 m past the seam. |
-| 01:23 | 2491 | The native vessel stops at the F berth. |
-| 03:05–03:10 | 5551–5701 | Five-second fade out from the stationary berth. |
+| 00:38 | 1141 | The tender enters the rear picture to the right of the background painting’s ship. |
+| 00:58 | 1741 | The vessel has advanced and appears larger on the same illustrated waterline. |
+| 01:00–01:04.8 | 1801–1945 | The vessel image moves from the backdrop to a shallow rear extension, then reaches the basin waterline. |
+| 01:06 | 1981 | The vessel crosses the Bay E seam at 0.220 m/s. Its extension and native relief halves coincide at X 4.470, Y 0.865, Z −6.860 m. |
+| 01:23 | 2491 | The vessel stops at the F berth at X 4.860, Y 0.865, Z −6.860 m. |
+| 03:05–03:10 | 5551–5701 | The berthed vessel fades out and the nearest brash drifts back. |
 
-Rear dimensions use the fitted v03 coordinates in Three.js metres. The near edge is X 3.118 m. The rear route runs toward increasing X at constant Y 0.865 m and Z −6.860 m. It stops at X 4.860 m. The water plane is Y 0.860 m and the native keel is Y 0.803 m. Exact bounding-box geometry leaves 9.97 mm between the most shoreward hull edge and the frontmost stationary cliff edge along Z. The route shares no dimensions from the older 1.025 m waterline. Dynamic brash interaction, all clearances and installed behaviour remain separate checks.
+The fitted rear picture spans X 3.110–5.650 m, Y 1.245–1.735 m, at Z −7.216 m. The native basin is lower, at Y 0.860 m. The difference is represented by the visible rear-only depth passage before the two halves meet at the basin. At the seam the original width and length are 0.110 × 0.340 m at the registered Y 0.865 m waterline. The original clay and clear ice geometry leave 9.97 mm between the hull and the forwardmost stationary cliff envelope. Five of the original brash pieces are displaced at some point during the passage. The digital sweep retains a minimum 8.00 mm gap from the hull’s beam envelope to a conservative sphere enclosing each brash piece, including its wave tilt. These checks cover the simulated meshes and motion. Physical clearances require the installation’s own checks.
 
-The curved visual chart uses the original front dimensions. Its radius is 5.30356 m and its calculated arc is 7.433754 m. The chart exits at u=1, v≈0.724919 and world position (0.580, 0.865, −2.170) m. The rear entrance maps to (3.118, 0.865, −6.860) m. Screen-right is world −X on the front view and world +X on the opposing rear view. Both points are distinct physical apertures tied by one signed distance and one clock. The standing rear witness uses position (4.00, 1.59, −5.26) m, aim (4.32, 1.32, −7.02) m and 58° vertical FOV.
-
-The approved 1492 × 620 film runs at 24 fps and contains 782 frames. Its unchanged SHA-256 is recorded in the receipt. The painted skiff is part of that independent 32.583 s film and is visually different from the model's hull. The close scenic record at source 8.25 s is frame 198 of that film and is the prior coast landmark reference. The clocked transfer at show frame 1981 is a separate illustrative event. The approved skiff has receded from the visible picture by the 18 s source-frame inspection. The later scenic excerpt allows an unobstructed comparison during the illustrative witness.
-
-Run `node qa/verify-act1-vessel.mjs` to reproduce the geometry, clock, seam and source-identity receipt. The browser witness uses `node qa/render-act1-vessel-witness.cjs <loopback-origin>` with Chromium, Playwright and the local review assets. Browser evidence records the renderer and playback time. A witness image covers the complementary aperture behaviour. The timed in-room camera and the show recording cover the rear display in context.
+The protected front video is 1492 × 620 at 24 fps and uses SHA-256 `b8dafefa0c2bc03ba037a6960060ae6ff0429d0ee99603f1308ea2f7f6aef7be`. The separate `act1-vessel-witness/` images record the earlier test chart. The integrated route is documented in `act1-vessel-exact.json`. Run `node qa/verify-act1-vessel.mjs` for the exact GLB geometry and swept checks. Run `node qa/verify-act1-vessel-in-room.cjs <loopback-origin>` for the actual integrated viewport at selected clock times.

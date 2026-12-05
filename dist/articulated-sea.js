@@ -1,5 +1,7 @@
 /** The rear sea moves on the Antigravity model's own fitted water mesh. */
 
+import { ACT1_WATER_CALM_BOUNDS, ACT1_WATER_CAP } from './act1-water-entry.js';
+
 const SURFACE = 'Act1_Level_Water_Surface';
 const LETTERS = 'ABCDEFGH';
 const TAU = Math.PI * 2;
@@ -25,7 +27,7 @@ function readBays(THREE, bays, tint) {
 }
 
 function waveAt(u, v, control, field) {
-  const { time, level, surge, bays } = control;
+  const { time, level, surge, bays, calvingCalm, calmArea } = control;
   // Fade the actual depth against the surveyed vessel edge. The entire rim
   // retains the original datum and cannot overlap the fixed bronze lip.
   const edge = smooth(0, .038, u) * smooth(0, .038, 1 - u) *
@@ -60,7 +62,14 @@ function waveAt(u, v, control, field) {
   const crest = smooth(.53, .98, .76 * Math.sin(long + .19) + .24 * Math.sin(chop - .4));
   const breakUp = .5 + .5 * Math.sin(TAU * (7.4 * u - 3.2 * v + time * .18));
   const foam = edge * crest * (.05 + .30 * surge + .34 * active) * (.56 + .44 * breakUp);
-  field[0] = clamp(edge * (.031 * (level - .5) + swell + localWave), TRAVEL.lower, TRAVEL.upper);
+  let wave = clamp(edge * (.031 * (level - .5) + swell + localWave), TRAVEL.lower, TRAVEL.upper);
+  if (calvingCalm > 0) {
+    const { left, right, back, front, acrossFeather, depthFeather } = calmArea;
+    const mask = smooth(left - acrossFeather, left, u) * (1 - smooth(right, right + acrossFeather, u)) *
+      smooth(back - depthFeather, back, v) * (1 - smooth(front, front + depthFeather, v));
+    wave *= 1 - calvingCalm * mask;
+  }
+  field[0] = wave;
   field[1] = r;
   field[2] = g;
   field[3] = b;
@@ -131,6 +140,12 @@ export function connectArticulatedSea(THREE, roomRoot) {
   surface.receiveShadow = true;
 
   roomRoot.updateWorldMatrix(true, true);
+  const { xMin, xMax, zMin, zMax, feather } = ACT1_WATER_CALM_BOUNDS;
+  const farCorner = surface.worldToLocal(new THREE.Vector3(xMin, ACT1_WATER_CAP.datum, zMin));
+  const nearCorner = surface.worldToLocal(new THREE.Vector3(xMax, ACT1_WATER_CAP.datum, zMax));
+  const calmArea = { left: (farCorner.x - min.x) / width, right: (nearCorner.x - min.x) / width,
+    back: (farCorner.z - min.z) / depth, front: (nearCorner.z - min.z) / depth,
+    acrossFeather: feather / width, depthFeather: feather / depth };
   const floats = [];
   roomRoot.traverse(node => {
     if (!/^Act1_Brash_Ice_\d{2}$/.test(node.name)) return;
@@ -146,17 +161,18 @@ export function connectArticulatedSea(THREE, roomRoot) {
   let readings = null;
   let lastSignature;
   const field = new Float64Array(6);
-  function update({ time = 0, bays, level = .43, surge = .08, tint = '#62cbea' } = {}) {
+  function update({ time = 0, bays, level = .43, surge = .08, tint = '#62cbea', calvingCalm = 0 } = {}) {
     time = finite(time, 0);
     level = clamp(finite(level, .43), 0, 1);
     surge = clamp(finite(surge, .08), 0, 1);
+    calvingCalm = clamp(finite(calvingCalm, 0), 0, 1);
     tint = hex(tint, '#62cbea');
     const channels = readBays(THREE, bays, tint);
-    const signature = [time, level, surge, tint, ...channels.map(bay =>
+    const signature = [time, level, surge, tint, calvingCalm, ...channels.map(bay =>
       `${bay.lift}/${bay.pulse}/${bay.colour.getHexString()}`)].join('|');
     if (signature === lastSignature) return;
     lastSignature = signature;
-    controller = { time, level, surge, tint: new THREE.Color(tint), bays: channels };
+    controller = { time, level, surge, tint: new THREE.Color(tint), bays: channels, calvingCalm, calmArea };
     let low = Infinity, high = -Infinity, maxFoam = 0, moved = 0;
     for (let i = 0; i < positions.count; i++) {
       waveAt(normalizedX[i], normalizedZ[i], controller, field);
@@ -183,7 +199,7 @@ export function connectArticulatedSea(THREE, roomRoot) {
       const lift = waveAt((i + .5) / LETTERS.length, .56, controller, field)[0];
       return { id: bay.id, iceLiftM: bay.lift, pulse: bay.pulse, colour: `#${bay.colour.getHexString()}`, seaLiftM: lift };
     });
-    readings = { time, level, surge, tint, lowM: low, highM: high, maxFoam, movedVertices: moved, bays: baySamples };
+    readings = { time, level, surge, tint, calvingCalm, lowM: low, highM: high, maxFoam, movedVertices: moved, bays: baySamples };
   }
 
   function status() {

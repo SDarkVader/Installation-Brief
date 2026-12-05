@@ -4,8 +4,37 @@
   let renderer; let latest; let audio; let audioContext; let sequence = 0;
   let startEpochMs = null; let startCount = 0; let timelineInputs = 0;
   const actions = [], frameNotes = [], panelNames = ['front', 'rear', 'visitor'];
-  const mediaWrites = new Map(), audioPanners = new Set();
+  const mediaWrites = new Map(), seekNotes = [], mediaFrames = [], audioPanners = new Set(), audioStarts = [];
+  const audioLinks = new WeakMap();
+  const watchedVideo = new WeakSet(), watchedTexture = new WeakSet();
+  const latestMedia = new WeakMap(), textureUpload = new WeakMap();
+  let droppedMediaNotes = 0, droppedFrameNotes = 0;
   const timestamp = () => performance.timeOrigin + performance.now();
+  const sourceOf = video => {
+    const src = video.currentSrc || video.src;
+    return src.includes('Approved_Panorama') ? 'approved-front' : src.startsWith('blob:') ? 'local' : null;
+  };
+  const watch = video => {
+    if (!(video instanceof HTMLVideoElement) || watchedVideo.has(video) || !sourceOf(video) || !video.requestVideoFrameCallback) return;
+    watchedVideo.add(video);
+    const read = (now, metadata) => {
+      const note = {source:sourceOf(video), epochMs:performance.timeOrigin + now,
+        mediaTime:metadata.mediaTime, presentedFrames:metadata.presentedFrames,
+        expectedDisplayEpochMs:performance.timeOrigin + metadata.expectedDisplayTime,
+        presentationEpochMs:performance.timeOrigin + metadata.presentationTime,
+        processingDuration:metadata.processingDuration ?? null};
+      latestMedia.set(video, note);
+      if (mediaFrames.length < 1000) mediaFrames.push(note);
+      else droppedMediaNotes++;
+      if (note.source) video.requestVideoFrameCallback(read);
+    };
+    video.requestVideoFrameCallback(read);
+  };
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function (...args) {
+    watch(this);
+    return play.apply(this, args);
+  };
 
   const nativeConnect = AudioNode.prototype.connect;
   function tap(compressor) {
@@ -22,8 +51,21 @@
   };
   AudioNode.prototype.connect = function (destination, ...args) {
     const result = nativeConnect.call(this, destination, ...args);
+    if (destination instanceof AudioNode) audioLinks.set(this,destination);
     if (destination instanceof AudioDestinationNode && this instanceof DynamicsCompressorNode) tap(this);
     return result;
+  };
+  const nativeAudioStart = AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start = function (...args) {
+    const next = audioLinks.get(this);
+    const panner = next instanceof PannerNode ? next : audioLinks.get(next);
+    if (panner instanceof PannerNode && audioStarts.length < 200) {
+      const {contextTime,performanceTime} = this.context.getOutputTimestamp();
+      const scheduled=Math.max(Number(args[0])||0,this.context.currentTime);
+      audioStarts.push({epochMs:timestamp(),outputEpochMs:performanceTime>0?performance.timeOrigin+performanceTime+(scheduled-contextTime)*1000:null,
+        mode:panner.panningModel,loop:this.loop,position:['X','Y','Z'].map(axis=>panner['position'+axis].value)});
+    }
+    return nativeAudioStart.apply(this,args);
   };
   const createPanner = AudioContext.prototype.createPanner;
   AudioContext.prototype.createPanner = function (...args) {
@@ -33,7 +75,11 @@
   };
   const seek = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime');
   if (seek?.set) Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', {
-    ...seek, set(value) { mediaWrites.set(this, (mediaWrites.get(this) ?? 0) + 1); seek.set.call(this, value); }
+    ...seek, set(value) {
+      mediaWrites.set(this, (mediaWrites.get(this) ?? 0) + 1);
+      if (sourceOf(this) === 'approved-front') seekNotes.push({epochMs:timestamp(), value});
+      seek.set.call(this, value);
+    }
   });
 
   document.addEventListener('click', event => {
@@ -92,6 +138,8 @@
       transport: {startEpochMs,startCount,seekCount:timelineInputs, ...sample?.show,
         observedStartEpochMs:startEpochMs,observedStartCount:startCount,observedSeekCount:timelineInputs},
       actions: actions.slice(), frontProgrammaticWrites: counts.reduce((sum,[,count]) => sum+count,0),
+      frontSeekNotes:seekNotes.slice(), droppedMediaNotes, droppedFrameNotes,
+      audioStarts:audioStarts.slice(),
       audio: {context:audioContext?.state ?? null, currentTime:audioContext?.currentTime ?? null,
         listener:triple(listener,'position'), direction:triple(listener,'forward'),
         panners:[...audioPanners].filter(panner => panner.context === audioContext).map(panner => ({
@@ -100,7 +148,8 @@
       },
     };
   }
-  window.__ant021CaptureObserver = { status, drainFrames: () => frameNotes.splice(0), audioStream: () => audio?.stream ?? null };
+  window.__ant021CaptureObserver = { status, drainFrames: () => frameNotes.splice(0),
+    drainMediaFrames: () => mediaFrames.splice(0), audioStream: () => audio?.stream ?? null };
 
   addEventListener('DOMContentLoaded', async () => {
     const THREE = await import(new URL('./vendor/three.module.min.js', location.href));
@@ -112,6 +161,8 @@
     rear.position.set(4, 1.59, -5.26);
     rear.lookAt(4.37, 1.26, -7.05);
     let modelScaleApplied = false;
+    let frontMesh;
+    let drewFrontAt = null;
     const viewport = new THREE.Vector4(), scissor = new THREE.Vector4();
     THREE.Scene.prototype.onBeforeRender = function (host, ...args) {
       if (!renderer && host.domElement?.id === 'viewport') {
@@ -125,6 +176,35 @@
           }
           const sample = window.ant021Review?.snapshot();
           if (!sample?.loaded) return draw.call(this,scene,visitor);
+          if (!frontMesh) {
+            frontMesh = scene.getObjectByName('Panorama_Picture');
+            if (frontMesh) {
+              const after = frontMesh.onAfterRender;
+              frontMesh.onAfterRender = function (...args) {
+                if (args[2] === front) drewFrontAt = timestamp();
+                return after?.apply(this,args);
+              };
+            }
+          }
+          const picture = frontMesh?.material?.map;
+          if (picture?.isVideoTexture && !watchedTexture.has(picture)) {
+            watchedTexture.add(picture);
+            watch(picture.image);
+            const update = picture.onUpdate;
+            picture.onUpdate = function (...args) {
+              textureUpload.set(picture,{epochMs:timestamp(), pts:latestMedia.get(picture.image) ?? null});
+              return update?.apply(this,args);
+            };
+          }
+          drewFrontAt = null;
+          const entry = sample.waterEntry;
+          const activeId = entry?.activeId;
+          const displacement = activeId ? window.ant021Review.iceProof(activeId)?.[0]??null : null;
+          const crossing = displacement && displacement[3] <= -.010 && displacement[3] >= -.038;
+          const waterContact = activeId ? {activeId,cap:sample.ice?.cells.find(cell=>cell.id===activeId)??null,
+            displacement,meshContact:crossing?window.ant021Review.waterProof(activeId):null,
+            light:sample.ice?.cueLights?.find(light=>light.id===activeId)??null,
+            waterPulse:entry.waterPulse,impacts:entry.impacts??[]} : null;
           const views = makeLayout();
           const canvas = this.domElement.getBoundingClientRect();
           const originalAspect = visitor.aspect;
@@ -145,10 +225,16 @@
           this.setScissor(scissor);
           this.setScissorTest(originalScissorTest);
           latest = {sequence:++sequence, epochMs:timestamp(), showSeconds:sample.show.seconds, cueFrame:sample.cueFrame,
-            frontSeconds:sample.frontFilm?.time ?? null, views,
+            frontSeconds:sample.frontFilm?.time ?? null, frontPresented:sample.frontFilm?.presented ?? null,
+            frontAppDraw:sample.frontFilm?.drawn ?? null, frontAppTexture:sample.frontFilm?.texturePresentedFrames ?? null,
+            frontTexture:picture?.isVideoTexture ? {uuid:picture.uuid,uploaded:textureUpload.get(picture) ?? null,drawnAt:drewFrontAt} : null,
+            views,waterContact,
             cameras:{front:front.position.toArray(),rear:rear.position.toArray(),visitor:visitor.position.toArray()}};
           if (frameNotes.length < 1500) frameNotes.push({sequence,epochMs:latest.epochMs,showSeconds:latest.showSeconds,
-            cueFrame:latest.cueFrame,frontSeconds:latest.frontSeconds,visitor:latest.cameras.visitor});
+            cueFrame:latest.cueFrame,frontSeconds:latest.frontSeconds,frontPresented:latest.frontPresented,
+            frontAppDraw:latest.frontAppDraw,frontAppTexture:latest.frontAppTexture,
+            frontTexture:latest.frontTexture,waterContact:latest.waterContact,visitor:latest.cameras.visitor});
+          else droppedFrameNotes++;
         };
       }
       return nativeBefore?.call(this, host, ...args);

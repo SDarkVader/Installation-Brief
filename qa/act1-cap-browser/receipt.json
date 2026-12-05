@@ -1,0 +1,125 @@
+{
+  "runtime": {
+    "gitCommit": "8e776313d91680e4ad66e63c25d815a3804f8220",
+    "sha256": {
+      "app.js": "595e6e00aa450437d52faf53b4f221655e92f256cd78b2b07faa0104148a3125",
+      "act1-water-entry.js": "5d4941b8fa5abba6a281e2cddeaf0ce5c6b104eda57f1484ea4bdc56a78657c2",
+      "vertical-cells.js": "ad9518fd22b739aebb998570fa5473b7665526135561db1a6f0604718bd93ef8",
+      "articulated-sea.js": "32f359a5ff04cd3ba9b5731713ab849f54e7197a0d61ee6baa75be78a8b859c5",
+      "room-lighting-desk.js": "98eb440194666ff15b81c6c02d357e1b6f441e6a215cddef032f93778377b12c"
+    },
+    "laterRuntimeReview": {
+      "gitCommit": "f60f99658a1eea6ad9b60644a2b2739b10b3c141",
+      "changedFromCaptureTarget": [
+        "dist/app.js"
+      ],
+      "observedDiff": "Startup vessel draw warm-up only. Cap scene, scripted water entry, fitted sea and lighting control modules stayed byte-identical."
+    }
+  },
+  "method": "Integrated candidate, fixed orthographic side-section preset, no app source edits.",
+  "sample": [
+    {
+      "second": 99,
+      "proof": {
+        "x": 4.400321848300096,
+        "z": -6.94381066710171,
+        "surfaceY": 0.8600000143051147,
+        "bottomY": 0.88,
+        "topY": 0.89
+      },
+      "nearestCaps": [
+        {
+          "x": 4.518516529516121,
+          "z": -6.972005566026887,
+          "surfaceY": 0.8600000143051147,
+          "bottomY": 0.88,
+          "topY": 0.89
+        },
+        {
+          "x": 4.659672376873754,
+          "z": -6.958276725265273,
+          "surfaceY": 0.8600000143051147,
+          "bottomY": 0.88,
+          "topY": 0.89
+        }
+      ],
+      "scene": "coast-in-view",
+      "nearPixelCSS": [
+        583.071555172303,
+        510.95236835025605
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "second": 101,
+      "proof": {
+        "x": 4.400321848300096,
+        "z": -6.94381066710171,
+        "surfaceY": 0.8600000143051147,
+        "bottomY": 0.8320000219345093,
+        "topY": 0.8420000219345093
+      },
+      "nearestCaps": [
+        {
+          "x": 4.518516529516121,
+          "z": -6.972005566026887,
+          "surfaceY": 0.8600000143051147,
+          "bottomY": 0.88,
+          "topY": 0.89
+        },
+        {
+          "x": 4.659672376873754,
+          "z": -6.958276725265273,
+          "surfaceY": 0.8600000143051147,
+          "bottomY": 0.88,
+          "topY": 0.89
+        }
+      ],
+      "scene": "coast-in-view",
+      "nearPixelCSS": [
+        583.071555172303,
+        510.95236835025605
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  ],
+  "fixedCamera": {
+    "preset": "Ortho Side Section",
+    "positionM": [
+      3.4,
+      1.02,
+      -6.97
+    ],
+    "targetM": [
+      4.54,
+      1.02,
+      -6.97
+    ],
+    "halfHeightM": 0.42,
+    "toneMapping": "ACESFilmic",
+    "exposure": 1.05,
+    "viewportCSS": [
+      1120,
+      740
+    ],
+    "devicePixelRatio": 0.48
+  },
+  "frames": {
+    "above": "show-99.jpg",
+    "submerged": "show-101.jpg",
+    "sameCropPair": "matched-cap-pair.png",
+    "cropSourceBoxPixels": [
+      494,
+      452,
+      152,
+      94
+    ],
+    "cropMagnification": 4
+  },
+  "colorControl": {
+    "roomLightingTarget": "ICE-E",
+    "scope": "Bay E as a group",
+    "individualNodeControl": "Ice tab, Node colour, isolation mode",
+    "individualComparisonRun": false
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "scope": "Owner-authorized asset readback of Site v4. The viewer and audio interaction checks are separate Chromium tests.",
+  "siteVersion": 4,
+  "siteSourceCommit": "2524a3c9956f4c6ccd17131589e4905cc7506690",
+  "deploymentId": "appgdep_6b1485d7d8f48191bb32c08ba0cdf204",
+  "versionId": "appgprj_6b1449cdbe948191a71e2c87070e6b82~appgver_cb73b050ce2081919d6ba75e70498331",
+  "publishedUtc": "2026-12-05T21:45:08.723491Z",
+  "viewerSha256": "542de33098d438960ecf7efaf5a87d74c0ce2daaf17e1bf3d614ebd68a01c242",
+  "landingRigSha256": "3e87742eddb870566c298e6ccacbe508a99aacb3130464d22daf1be25464434c",
+  "glbSha256": "d66b096bf735a0fb674b69d279bdab56a0f751ffaa461a82c9ab66b93e375063",
+  "site": "https://ant-021-complete-room.tawnyzinnia4.chatgpt.site",
+  "checked": "2026-12-05T21:47:30.622976+00:00",
+  "signedOut": 401,
+  "pass_": true,
+  "ownerAuthorizedRead": [
+    {
+      "path": "/",
+      "status": 200,
+      "mime": "text/html",
+      "matches": true
+    },
+    {
+      "path": "/room.html",
+      "status": 200,
+      "mime": "text/html",
+      "matches": true
+    },
+    {
+      "path": "/style.css",
+      "status": 200,
+      "mime": "text/css",
+      "matches": true
+    },
+    {
+      "path": "/app.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/",
+      "status": 200,
+      "mime": "text/html",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/viewer.css",
+      "status": 200,
+      "mime": "text/css",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/viewer.mjs",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/shallow-bay-model.mjs",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/vendor/three.module.min.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/vendor/GLTFLoader.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/utils/BufferGeometryUtils.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/shallow-bay.glb",
+      "status": 200,
+      "mime": "application/octet-stream",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/receipt.json",
+      "status": 200,
+      "mime": "application/json",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/landing-rig.mjs",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/boat-landing/landing-rig.css",
+      "status": 200,
+      "mime": "text/css",
+      "matches": true
+    },
+    {
+      "path": "/review-sound.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/room-lighting-desk.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/coastal-wind.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/open-bay.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/sheltered-camp.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/brash-ice.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    },
+    {
+      "path": "/media-review/sound/landing-rope.mp3",
+      "status": 200,
+      "mime": "audio/mpeg",
+      "matches": true
+    }
+  ]
+}

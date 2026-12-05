@@ -1,0 +1,38 @@
+{
+  "sha256": "d66b096bf735a0fb674b69d279bdab56a0f751ffaa461a82c9ab66b93e375063",
+  "exactCoastMeshes": 800,
+  "exactNativeVesselMeshes": 8,
+  "exactStaticSeaMesh": true,
+  "unchangedActuatorAddresses": 797,
+  "inwardFullHullCrossingVerified": true,
+  "allNativePartsWithinSweptHullPlanEnvelope": true,
+  "framesChecked": [
+    0,
+    126,
+    210,
+    294,
+    420
+  ],
+  "states": {
+    "Sheltered Passage": {
+      "frame294CellOffsetsM": {
+        "F-09-00": 0.06836707144975662,
+        "F-09-01": 0.06323627382516861,
+        "F-09-02": 0.06938298046588898
+      },
+      "frame294BrashX": 4.815631866455078,
+      "frame294WakeWidthScale": 0.5649999976158142,
+      "finalBoardScale": 1
+    },
+    "Strong Wake": {
+      "frame294CellOffsetsM": {
+        "F-09-00": 0.04516806825995445,
+        "F-09-01": 0.04032573476433754,
+        "F-09-02": 0.04264592379331589
+      },
+      "frame294BrashX": 4.823629379272461,
+      "frame294WakeWidthScale": 1.0750000476837158,
+      "finalBoardScale": 1
+    }
+  }
+}

@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ANT-021 R0.8 · A Place in Time</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23050a11'/%3E%3Cpath d='M3 12L8 4l5 8H3z' fill='%2348c9ff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=room-console-1" />
+  <link rel="stylesheet" href="./style.css" />
   <link rel="stylesheet" href="./room-lighting-desk.css" />
   <link rel="stylesheet" href="./automation-console.css" />
+  <link rel="stylesheet" href="./room-side-rail.css" />
+  <link rel="stylesheet" href="./view-splitter.css" />
+  <link rel="stylesheet" href="./vtx-console.css" />
   <script type="importmap">
     {
       "imports": {
@@ -17,9 +20,10 @@
       }
     }
   </script>
+  <script type="module" src="./room-side-splitter.mjs"></script>
 <meta name="ant021-model-parts" content="./ant021-model.00.bin ./ant021-model.01.bin">
 </head>
-<body>
+<body class="vtx-console">
   <div id="app">
     <canvas id="viewport"></canvas>
 
@@ -181,6 +185,13 @@
           <select id="cell-bay"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
           <label class="field-label" for="cell-select">Ice node</label>
           <select id="cell-select" aria-label="Individual ice node"></select>
+          <label class="field-label" for="cell-sound">Sound</label>
+          <select id="cell-sound" disabled><option value="">None</option></select>
+          <div class="btn-grid cols-2">
+            <button id="cell-sound-preview" class="btn" type="button" disabled>Preview</button>
+            <button id="cell-sound-bay" class="btn" type="button" disabled>Apply to bay</button>
+          </div>
+          <output id="cell-sound-status" class="small-val" aria-live="polite"></output>
           <button id="btn-isolate-cell" class="btn btn-toggle" type="button" aria-pressed="false">Isolate node</button>
           <label class="field-label" for="slider-cell-height">Vertical travel <output id="cell-height-readout">0 mm</output></label>
           <input id="slider-cell-height" type="range" min="-50" max="65" step="1" value="0">
@@ -373,6 +384,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=room-console-1"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

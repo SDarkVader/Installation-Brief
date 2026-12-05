@@ -1,0 +1,557 @@
+{
+  "scope": "Illustrative Boat Landing in Bay F. Exact validation of the stated digital fit, with review-only entrance geometry.",
+  "previousLateralTestGitCommit": "306ae971457221fbb22f1fa8c168cfa1218ea537",
+  "asset": {
+    "file": "shallow-bay.glb",
+    "bytes": 4344388,
+    "sha256": "d66b096bf735a0fb674b69d279bdab56a0f751ffaa461a82c9ab66b93e375063"
+  },
+  "focusSourceSha256": "a00092ab5e11e778c80865466caca39ca9c6edde5ad2970c430be782682012fa",
+  "nativeSourceSha256": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1",
+  "nativeVesselParts": [
+    "Rear Aft deck",
+    "Rear Chart room",
+    "Rear Deck roof",
+    "Rear Hull",
+    "Rear Mast",
+    "Rear Navigation lantern",
+    "Rear Port window",
+    "Rear Starboard window"
+  ],
+  "staticOtherAddresses": 797,
+  "testedFramesPerState": 421,
+  "testedInterpolationIntervalsPerState": 420,
+  "layout": {
+    "cell": [
+      [
+        4.7202067375183105,
+        0.7252481579780579,
+        -6.94107723236084
+      ],
+      [
+        4.7628045082092285,
+        0.8436170220375061,
+        -6.925684452056885
+      ]
+    ],
+    "floes": [
+      {
+        "name": "Act1_Brash_Ice_01",
+        "position": [
+          3.200000047683716,
+          0.8610000014305115,
+          -6.80711555480957
+        ],
+        "radius": 0.018800347043604705
+      },
+      {
+        "name": "Act1_Brash_Ice_02",
+        "position": [
+          3.3299999237060547,
+          0.8610000014305115,
+          -6.8615498542785645
+        ],
+        "radius": 0.023605647833627626
+      },
+      {
+        "name": "Act1_Brash_Ice_03",
+        "position": [
+          3.5199999809265137,
+          0.8610000014305115,
+          -6.873495101928711
+        ],
+        "radius": 0.022198291673614062
+      },
+      {
+        "name": "Act1_Brash_Ice_04",
+        "position": [
+          3.6500000953674316,
+          0.8610000014305115,
+          -6.849431991577148
+        ],
+        "radius": 0.024333538232325567
+      },
+      {
+        "name": "Act1_Brash_Ice_05",
+        "position": [
+          3.8399999141693115,
+          0.8610000014305115,
+          -6.762272834777832
+        ],
+        "radius": 0.027984944990393473
+      },
+      {
+        "name": "Act1_Brash_Ice_06",
+        "position": [
+          4.159999847412109,
+          0.8610000014305115,
+          -6.882286071777344
+        ],
+        "radius": 0.02047041468962972
+      },
+      {
+        "name": "Act1_Brash_Ice_07",
+        "position": [
+          4.289999961853027,
+          0.8610000014305115,
+          -6.850255489349365
+        ],
+        "radius": 0.02307632608796652
+      },
+      {
+        "name": "Act1_Brash_Ice_08",
+        "position": [
+          4.800000190734863,
+          0.8610000014305115,
+          -6.820620059967041
+        ],
+        "radius": 0.029166932014114327
+      },
+      {
+        "name": "Act1_Brash_Ice_09",
+        "position": [
+          4.929999828338623,
+          0.8610000014305115,
+          -6.832474708557129
+        ],
+        "radius": 0.02685683014403267
+      },
+      {
+        "name": "Act1_Brash_Ice_10",
+        "position": [
+          5.119999885559082,
+          0.8610000014305115,
+          -6.786750316619873
+        ],
+        "radius": 0.020341284531299422
+      },
+      {
+        "name": "Act1_Brash_Ice_11",
+        "position": [
+          5.440000057220459,
+          0.8610000014305115,
+          -6.830267429351807
+        ],
+        "radius": 0.02718905508916388
+      },
+      {
+        "name": "Act1_Brash_Ice_12",
+        "position": [
+          5.570000171661377,
+          0.8610000014305115,
+          -6.764463901519775
+        ],
+        "radius": 0.026771248066373845
+      }
+    ],
+    "cells": {
+      "F-09-00": [
+        [
+          4.706089496612549,
+          0.7226375341415405,
+          -6.956085205078125
+        ],
+        [
+          4.726527214050293,
+          0.8415353894233704,
+          -6.937999248504639
+        ]
+      ],
+      "F-09-01": [
+        [
+          4.706783771514893,
+          0.7231624722480774,
+          -6.936946392059326
+        ],
+        [
+          4.724553108215332,
+          0.8407484889030457,
+          -6.925634384155273
+        ]
+      ],
+      "F-09-02": [
+        [
+          4.7202067375183105,
+          0.7252481579780579,
+          -6.94107723236084
+        ],
+        [
+          4.7628045082092285,
+          0.8436170220375061,
+          -6.925684452056885
+        ]
+      ]
+    }
+  },
+  "plan": {
+    "seconds": 14,
+    "fps": 30,
+    "start": [
+      4.74,
+      0.865,
+      -6.51
+    ],
+    "stop": [
+      4.74,
+      0.865,
+      -6.815
+    ],
+    "length": 0.1904,
+    "beam": 0.0616,
+    "nativeLength": 0.34,
+    "nativeBeam": 0.11,
+    "vesselScale": 0.56,
+    "inward": [
+      0,
+      0,
+      -1
+    ],
+    "localBow": [
+      1,
+      0,
+      0
+    ],
+    "entryBoundary": [
+      4.74,
+      0.86,
+      -6.694
+    ],
+    "gate": [
+      4.669,
+      4.811
+    ],
+    "entryLED": [
+      4.831,
+      0.894,
+      -6.692
+    ],
+    "water": 0.86,
+    "bed": 0.797,
+    "camera": {
+      "eye": [
+        4.4,
+        1.24,
+        -6.1
+      ],
+      "aim": [
+        4.74,
+        0.916,
+        -6.79
+      ],
+      "verticalFov": 48
+    },
+    "landing": {
+      "frontZ": -6.915,
+      "left": 4.664,
+      "right": 4.809,
+      "backZ": -6.959,
+      "top": 0.871
+    },
+    "cell": "F-09-02",
+    "cells": [
+      "F-09-00",
+      "F-09-01",
+      "F-09-02"
+    ],
+    "bow": "Shallow Bay Vessel",
+    "wake": [
+      "Shallow Bay Wake 1",
+      "Shallow Bay Wake 2",
+      "Shallow Bay Wake 3"
+    ],
+    "ripple": "Shallow Bay Shore Ripple",
+    "gangway": "Shallow Bay Landing Board"
+  },
+  "laneBedBoundsM": [
+    [
+      4.669,
+      0.797,
+      -6.916
+    ],
+    [
+      4.811,
+      0.797,
+      -6.404
+    ]
+  ],
+  "waterDepthM": 0.06299999999999994,
+  "draftM": 0.02971999943256376,
+  "minHullToModeledBedM": 0.033280000567436185,
+  "states": {
+    "Sheltered Passage": {
+      "ahead": 0.15,
+      "crowns": [
+        0.878,
+        0.874,
+        0.872
+      ],
+      "drift": 0.01,
+      "bob": 0.0017,
+      "spread": 0.49,
+      "ripple": 0.49
+    },
+    "Strong Wake": {
+      "ahead": 0.262,
+      "crowns": [
+        0.872,
+        0.869,
+        0.867
+      ],
+      "drift": 0.022,
+      "bob": 0.004,
+      "spread": 1,
+      "ripple": 0.88
+    }
+  },
+  "measurements": {
+    "Sheltered Passage": {
+      "sweptMinClearance": {
+        "selectedCellM": 0.015484451055526094,
+        "otherCellsM": 0.01627572587116634,
+        "brashM": 0.009000000166893507,
+        "landingShelfM": 0.004799998998641364,
+        "retainedSillM": 0.04019985139369986
+      },
+      "landingIceGapsM": {
+        "F-09-00": 0.02779924750328,
+        "F-09-01": 0.015434383153914766,
+        "F-09-02": 0.015484451055526094
+      },
+      "largestBrashDisplacementM": 0.015672493796002593,
+      "motionSamples": {
+        "0.0": {
+          "boat": [
+            4.74,
+            0.865,
+            -6.51
+          ],
+          "iceCrownM": {
+            "F-09-00": 0.916,
+            "F-09-01": 0.906,
+            "F-09-02": 0.913
+          },
+          "wakeWidthScale": 0.075,
+          "brash08X": 4.800000190734863,
+          "boardExtension": 0.001
+        },
+        "4.2": {
+          "boat": [
+            4.74,
+            0.865,
+            -6.6015
+          ],
+          "iceCrownM": {
+            "F-09-00": 0.916,
+            "F-09-01": 0.906,
+            "F-09-02": 0.913
+          },
+          "wakeWidthScale": 0.565,
+          "brash08X": 4.800000190734863,
+          "boardExtension": 0.001
+        },
+        "7.0": {
+          "boat": [
+            4.74,
+            0.865,
+            -6.6625
+          ],
+          "iceCrownM": {
+            "F-09-00": 0.916,
+            "F-09-01": 0.906,
+            "F-09-02": 0.913
+          },
+          "wakeWidthScale": 0.565,
+          "brash08X": 4.807599137986863,
+          "boardExtension": 0.001
+        },
+        "9.8": {
+          "boat": [
+            4.74,
+            0.865,
+            -6.7235000000000005
+          ],
+          "iceCrownM": {
+            "F-09-00": 0.9099024598143043,
+            "F-09-01": 0.9039847644820438,
+            "F-09-02": 0.913
+          },
+          "wakeWidthScale": 0.565,
+          "brash08X": 4.815631679023248,
+          "boardExtension": 0.001
+        },
+        "14.0": {
+          "boat": [
+            4.74,
+            0.865,
+            -6.815
+          ],
+          "iceCrownM": {
+            "F-09-00": 0.878,
+            "F-09-01": 0.874,
+            "F-09-02": 0.872
+          },
+          "wakeWidthScale": 0.075,
+          "brash08X": 4.808966932014115,
+          "boardExtension": 1
+        }
+      },
+      "landingIceTravelM": {
+        "F-09-00": 0.038000000000000034,
+        "F-09-01": 0.03200000000000003,
+        "F-09-02": 0.041000000000000036
+      }
+    },
+    "Strong Wake": {
+      "sweptMinClearance": {
+        "selectedCellM": 0.015484451055526094,
+        "otherCellsM": 0.01627572587116634,
+        "brashM": 0.009000000166893507,
+        "landingShelfM": 0.004799998998641364,
+        "retainedSillM": 0.04019985139369986
+      },
+      "landingIceGapsM": {
+        "F-09-00": 0.02779924750328,
+        "F-09-01": 0.015434383153914766,
+        "F-09-02": 0.015484451055526094
+      },
+      "largestBrashDisplacementM": 0.02377908751519313,
+      "motionSamples": {
+        "0.0": {
+          "boat": [
+            4.74,
+            0.865,
+            -6.51
+          ],
+          "iceCrownM": {
+            "F-09-00": 0.916,
+            "F-09-01": 0.906,
+            "F-09-02": 0.913
+          },
+          "wakeWidthScale": 0.075,
+          "brash08X": 4.800000190734863,
+          "boardExtension": 0.001
+        },
+        "4.2": {
+          "boat": [
+            4.74,
+            0.865,
+            -6.6015
+          ],
+          "iceCrownM": {
+            "F-09-00": 0.9150197926628134,
+            "F-09-01": 0.9059564982757562,
+            "F-09-02": 0.913
+          },
+          "wakeWidthScale": 1.075,
+          "brash08X": 4.802746630272898,
+          "boardExtension": 0.001
+        },
+        "7.0": {
+          "boat": [
+            4.74,
+            0.865,
+            -6.6625
+          ],
+          "iceCrownM": {
+            "F-09-00": 0.9035641244991205,
+            "F-09-01": 0.897109153950398,
+            "F-09-02": 0.9079569633096857
+          },
+          "wakeWidthScale": 1.075,
+          "brash08X": 4.816012835787501,
+          "boardExtension": 0.001
+        },
+        "9.8": {
+          "boat": [
+            4.74,
+            0.865,
+            -6.7235000000000005
+          ],
+          "iceCrownM": {
+            "F-09-00": 0.8867034563780318,
+            "F-09-01": 0.8810742245229499,
+            "F-09-02": 0.8862629456178384
+          },
+          "wakeWidthScale": 1.075,
+          "brash08X": 4.823629375434209,
+          "boardExtension": 0.001
+        },
+        "14.0": {
+          "boat": [
+            4.74,
+            0.865,
+            -6.815
+          ],
+          "iceCrownM": {
+            "F-09-00": 0.872,
+            "F-09-01": 0.869,
+            "F-09-02": 0.867
+          },
+          "wakeWidthScale": 0.075,
+          "brash08X": 4.808966932014115,
+          "boardExtension": 1
+        }
+      },
+      "landingIceTravelM": {
+        "F-09-00": 0.04400000000000004,
+        "F-09-01": 0.03700000000000003,
+        "F-09-02": 0.04600000000000004
+      }
+    }
+  },
+  "cameras": [
+    {
+      "name": "Boat Landing \u00b7 visitor oblique",
+      "eyeM": [
+        4.4,
+        1.24,
+        -6.1
+      ],
+      "targetM": [
+        4.74,
+        0.916,
+        -6.79
+      ],
+      "verticalFov": 48
+    },
+    {
+      "name": "Boat Landing \u00b7 waterline detail",
+      "eyeM": [
+        4.45,
+        1.04,
+        -6.4
+      ],
+      "targetM": [
+        4.74,
+        0.873,
+        -6.76
+      ],
+      "verticalFov": 51
+    }
+  ],
+  "opening": {
+    "originalSillZM": [
+      -6.694,
+      -6.682
+    ],
+    "frontPlaneZM": -6.694,
+    "channelX": [
+      4.669,
+      4.811
+    ],
+    "cutSourceTriangles": 6,
+    "otherwiseRetainedSourceTriangles": 54,
+    "sillSideMarginsM": [
+      0.040200000166893624,
+      0.040200000166892735
+    ],
+    "bowStartsAheadOfFrontPlaneM": 0.08879999899864188,
+    "sternAtStopBehindFrontPlaneM": 0.02579999899864216
+  },
+  "landingBoard": {
+    "startProgress": 0.92,
+    "gapToHullM": 0.002,
+    "bottomOverShelfM": 0.0003,
+    "scope": "Visual transition toward the shelf; digitally separated contact surfaces."
+  }
+}
