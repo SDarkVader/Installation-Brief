@@ -1,0 +1,240 @@
+{
+  "pass": false,
+  "gitCommit": "8e776313d91680e4ad66e63c25d815a3804f8220",
+  "verifiedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002689) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "approvedFilmBytesConfirmed": true,
+  "present": {
+    "pass": false,
+    "limitsMs": {
+      "p95Ms": 41.666666666666664,
+      "maxMs": 83.33333333333333
+    },
+    "nativeCadencePass": false,
+    "ptsPhasePass": false,
+    "chainPass": false,
+    "noPostLaunchSeeks": true,
+    "noJournalDrops": true,
+    "native": {
+      "count": 17935,
+      "gapMs": {
+        "count": 17934,
+        "p50": 8.001220703125,
+        "p95": 16.032958984375,
+        "max": 1057.7939453125
+      },
+      "drawAgeMs": {
+        "count": 17931,
+        "p50": 4.9267578125,
+        "p95": 8.3056640625,
+        "max": 78.53466796875
+      },
+      "linkedFrames": 17931
+    },
+    "approved": {
+      "fps": 24,
+      "frameCount": 782,
+      "durationSeconds": 32.583333333333336,
+      "firstPTS": 0.041667,
+      "lastPTS": 20.666667,
+      "ptsErrorMs": {
+        "count": 4389,
+        "p50": 388.1004231770753,
+        "p95": 404.80070768228063,
+        "max": 408.6673255208275
+      },
+      "presentationGapMs": {
+        "count": 4388,
+        "p50": 39.199951171875,
+        "p95": 47,
+        "max": 1071.800048828125
+      },
+      "firstDisplayAgeMs": 41.6669921875,
+      "lastDisplayTailMs": 13.23291015625,
+      "uploadedPtsErrorMs": {
+        "count": 23171,
+        "p50": 398.96704101561295,
+        "p95": 431.7338053385207,
+        "max": 453.9337565103914
+      },
+      "staleLaunchDrawCount": 5,
+      "lastStaleLaunchDrawMs": 32.1669921875,
+      "appFrameCounters": 4390,
+      "uploadedCounters": 4389,
+      "wraps": 5,
+      "samePts": 0,
+      "offGrid": 0,
+      "unreportedFrames": 7,
+      "jumpsBeyondCounter": 10,
+      "descendingCounters": 0,
+      "launchGraceMs": 0,
+      "launchSeeks": [
+        {
+          "epochMs": 1796503078806.5,
+          "value": 0
+        }
+      ],
+      "laterSeeks": [],
+      "scope": "Native browser callbacks, video texture upload hook, front mesh draws, and timestamp-linked output."
+    }
+  },
+  "clock": {
+    "unfilteredSamples": 603,
+    "oneTimesSingleStartWithoutSeeks": true,
+    "firstShowSeconds": 0.2788669999999929,
+    "lastShowSeconds": 184.243467,
+    "maxWallClockErrorSeconds": 1.0594999433593912,
+    "handoffSecond": 180.088867,
+    "openingRecords": 8,
+    "handoffRecords": 8
+  },
+  "releases": [
+    {
+      "id": "E-08-02",
+      "scheduledSecond": 100,
+      "measuredSecond": 100.68436699999998,
+      "colour": "#c1eaff",
+      "caption": "ILLUSTRATIVE · BAY E · ICE RELEASE 1 OF 3",
+      "waterPulse": 1,
+      "contact": {
+        "scheduled": 100.44421295088978,
+        "actual": 100.44786699999999,
+        "measuredPlanes": {
+          "x": 4.400321848300096,
+          "z": -6.94381066710171,
+          "surfaceY": 0.8600000143051147,
+          "bottomY": 0.8597399640083313,
+          "topY": 0.8697399640083313
+        },
+        "localImpact": true
+      },
+      "coverage": {
+        "scheduled": 100.58412720089109,
+        "actual": 100.585567,
+        "measuredPlanes": {
+          "x": 4.400321848300096,
+          "z": -6.94381066710171,
+          "surfaceY": 0.8600000143051147,
+          "bottomY": 0.8498992967605591,
+          "topY": 0.8598992967605591
+        },
+        "capConfirmed": true
+      },
+      "probedDisplacement": -0.03667283058166504,
+      "unscoredNodesHeld": true,
+      "spatialAudio": {
+        "sound": "ice-fracture",
+        "position": [
+          4.400000095367432,
+          0.8600000143051147,
+          -6.943999767303467
+        ],
+        "mode": "HRTF",
+        "actualShowSecond": 100.51837133789063
+      }
+    },
+    {
+      "id": "E-08-04",
+      "scheduledSecond": 104,
+      "measuredSecond": 104.63966699999999,
+      "colour": "#43daeb",
+      "caption": "ILLUSTRATIVE · BAY E · ICE RELEASE 2 OF 3",
+      "waterPulse": 0.9654325326217515,
+      "contact": {
+        "scheduled": 104.44421295088978,
+        "actual": 104.44736699999999,
+        "measuredPlanes": {
+          "x": 4.518516529516121,
+          "z": -6.972005566026887,
+          "surfaceY": 0.8600000143051147,
+          "bottomY": 0.859775607585907,
+          "topY": 0.869775607585907
+        },
+        "localImpact": true
+      },
+      "coverage": {
+        "scheduled": 104.58412720089109,
+        "actual": 104.584267,
+        "measuredPlanes": {
+          "x": 4.518516529516121,
+          "z": -6.972005566026887,
+          "surfaceY": 0.8600000143051147,
+          "bottomY": 0.8499901938438416,
+          "topY": 0.8599901938438416
+        },
+        "capConfirmed": true
+      },
+      "probedDisplacement": -0.03379446268081665,
+      "unscoredNodesHeld": true,
+      "spatialAudio": {
+        "sound": "brash-ice",
+        "position": [
+          4.519000053405762,
+          0.8600000143051147,
+          -6.9720001220703125
+        ],
+        "mode": "HRTF",
+        "actualShowSecond": 104.5065634765625
+      }
+    },
+    {
+      "id": "E-08-07",
+      "scheduledSecond": 108,
+      "measuredSecond": 108.61616699999999,
+      "colour": "#8bb9ff",
+      "caption": "ILLUSTRATIVE · BAY E · ICE RELEASE 3 OF 3",
+      "waterPulse": 0.8777485904813463,
+      "contact": {
+        "scheduled": 108.44421295088978,
+        "actual": 108.44706699999999,
+        "measuredPlanes": {
+          "x": 4.659672376873754,
+          "z": -6.958276725265273,
+          "surfaceY": 0.8600000143051147,
+          "bottomY": 0.8597969460487366,
+          "topY": 0.8697969460487366
+        },
+        "localImpact": true
+      },
+      "coverage": {
+        "scheduled": 108.58412720089109,
+        "actual": 108.58566699999999,
+        "measuredPlanes": {
+          "x": 4.659672376873754,
+          "z": -6.958276725265273,
+          "surfaceY": 0.8600000143051147,
+          "bottomY": 0.8498923230171204,
+          "topY": 0.8598923230171204
+        },
+        "capConfirmed": true
+      },
+      "probedDisplacement": -0.03221350908279419,
+      "unscoredNodesHeld": true,
+      "spatialAudio": {
+        "sound": "ice-fracture",
+        "position": [
+          4.659999847412109,
+          0.8600000143051147,
+          -6.958000183105469
+        ],
+        "mode": "HRTF",
+        "actualShowSecond": 108.51698266601562
+      }
+    }
+  ],
+  "movie": {
+    "verified": true,
+    "sha256": "2f65bbaf055f7202fefbd5e56834df4714167df90148e814de39582e8778675d"
+  },
+  "vessel": {
+    "rearPictureSecond": 38.02616699999999,
+    "extensionSecond": 60.023366999999986,
+    "seamSampleSecond": 65.86356699999999,
+    "reliefFraction": 0.41484409263487354,
+    "rearPictureFraction": 0.5851559073651265,
+    "displacedBrash": 3,
+    "nativeRearBerthSecond": 83.10496699999999,
+    "normalFrontOverlay": false,
+    "scope": "One illustrative vessel crosses the rear picture, extension and relief in the room. The approved front film is independent."
+  },
+  "scope": "Native browser evidence and digital actuation. Installed equipment and physical travel are outside this receipt."
+}
