@@ -1,0 +1,25 @@
+{
+  "sha256": "6a68ccb6603e40c84fa56f319365deeabdb2c9d76ca8956d08849078651a909c",
+  "exactCoastMeshes": 800,
+  "exactNativeVesselMeshes": 8,
+  "exactStaticSeaMesh": true,
+  "unchangedActuatorAddresses": 799,
+  "framesChecked": [
+    0,
+    126,
+    294,
+    420
+  ],
+  "states": {
+    "Sheltered Passage": {
+      "frame126CellOffsetM": 0.04231216013431549,
+      "frame294BrashZ": -6.757945537567139,
+      "frame294WakeZScale": 0.5799999833106995
+    },
+    "Strong Wake": {
+      "frame126CellOffsetM": 0.009425517171621323,
+      "frame294BrashZ": -6.740170955657959,
+      "frame294WakeZScale": 1.100000023841858
+    }
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Boat Landing · A Place in Time</title>
+  <link rel="stylesheet" href="./viewer.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">
+      <span class="exhibit-title">A Place in Time</span>
+      <h1>Boat Landing</h1>
+    </div>
+    <p class="classification">Illustrative interaction</p>
+  </header>
+  <main class="review">
+    <div class="stage">
+      <canvas id="bay-view" aria-label="Close visitor view of the boat and ice fragment in the shallow bay"></canvas>
+      <p id="loading" class="stage-message" role="status">Loading the authored bay…</p>
+      <div id="stage-readout" class="stage-readout" aria-hidden="true" hidden>
+        <span>Longitudinal gap</span>
+        <strong id="stage-distance">—</strong>
+      </div>
+    </div>
+    <section class="desk" aria-labelledby="control-title">
+      <div class="desk-head">
+        <h2 id="control-title">Move the boat</h2>
+        <p>The nearby ice, brash and wake respond to the hull. The other 799 ice nodes remain fixed.</p>
+      </div>
+      <fieldset id="controls" disabled>
+        <div class="scenario-field">
+          <label for="bay-condition">Bay condition</label>
+          <select id="bay-condition">
+            <option value="Sheltered Passage">Sheltered passage</option>
+            <option value="Strong Wake">Strong wake</option>
+          </select>
+        </div>
+        <div class="transport" role="group" aria-label="Boat movement">
+          <button type="button" data-drive="approach" aria-pressed="false">Approach</button>
+          <button type="button" data-drive="hold" aria-pressed="true">Hold</button>
+          <button type="button" data-drive="reverse" aria-pressed="false">Back away</button>
+        </div>
+        <div class="range-field">
+          <div class="range-label"><label for="boat-distance">Boat distance</label><output id="distance-readout" for="boat-distance" aria-live="off">—</output></div>
+          <input id="boat-distance" type="range" min="0" max=".7" step=".001" value=".7">
+        </div>
+        <div class="range-field">
+          <div class="range-label"><label for="boat-speed">Travel speed</label><output id="speed-readout" for="boat-speed" aria-live="off">—</output></div>
+          <input id="boat-speed" type="range" min="0.03" max="0.30" step=".01" value=".13">
+        </div>
+      </fieldset>
+      <p id="drive-status" class="drive-status" role="status">Waiting for the bay</p>
+      <dl id="response" class="response" hidden>
+        <div><dt>Selected ice</dt><dd id="ice-response">—</dd></div>
+        <div><dt>Free brash</dt><dd id="brash-response">—</dd></div>
+        <div><dt>Entry LED</dt><dd id="entry-response">—</dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,345 @@
+{
+  "scope": "Illustrative Bay F clearance rehearsal. Exact digital geometry, simulated depth.",
+  "asset": {
+    "file": "shallow-bay.glb",
+    "bytes": 4336828,
+    "sha256": "6a68ccb6603e40c84fa56f319365deeabdb2c9d76ca8956d08849078651a909c"
+  },
+  "focusSourceSha256": "a00092ab5e11e778c80865466caca39ca9c6edde5ad2970c430be782682012fa",
+  "nativeSourceSha256": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1",
+  "nativeVesselParts": [
+    "Rear Aft deck",
+    "Rear Chart room",
+    "Rear Deck roof",
+    "Rear Hull",
+    "Rear Mast",
+    "Rear Navigation lantern",
+    "Rear Port window",
+    "Rear Starboard window"
+  ],
+  "staticOtherAddresses": 799,
+  "testedFramesPerState": 421,
+  "testedInterpolationIntervalsPerState": 420,
+  "layout": {
+    "cell": [
+      [
+        4.7202067375183105,
+        0.7252481579780579,
+        -6.94107723236084
+      ],
+      [
+        4.7628045082092285,
+        0.8436170220375061,
+        -6.925684452056885
+      ]
+    ],
+    "floes": [
+      {
+        "name": "Act1_Brash_Ice_01",
+        "position": [
+          3.200000047683716,
+          0.8610000014305115,
+          -6.80711555480957
+        ],
+        "radius": 0.018800347043604705
+      },
+      {
+        "name": "Act1_Brash_Ice_02",
+        "position": [
+          3.3299999237060547,
+          0.8610000014305115,
+          -6.8615498542785645
+        ],
+        "radius": 0.023605647833627626
+      },
+      {
+        "name": "Act1_Brash_Ice_03",
+        "position": [
+          3.5199999809265137,
+          0.8610000014305115,
+          -6.873495101928711
+        ],
+        "radius": 0.022198291673614062
+      },
+      {
+        "name": "Act1_Brash_Ice_04",
+        "position": [
+          3.6500000953674316,
+          0.8610000014305115,
+          -6.849431991577148
+        ],
+        "radius": 0.024333538232325567
+      },
+      {
+        "name": "Act1_Brash_Ice_05",
+        "position": [
+          3.8399999141693115,
+          0.8610000014305115,
+          -6.762272834777832
+        ],
+        "radius": 0.027984944990393473
+      },
+      {
+        "name": "Act1_Brash_Ice_06",
+        "position": [
+          4.159999847412109,
+          0.8610000014305115,
+          -6.882286071777344
+        ],
+        "radius": 0.02047041468962972
+      },
+      {
+        "name": "Act1_Brash_Ice_07",
+        "position": [
+          4.289999961853027,
+          0.8610000014305115,
+          -6.850255489349365
+        ],
+        "radius": 0.02307632608796652
+      },
+      {
+        "name": "Act1_Brash_Ice_08",
+        "position": [
+          4.800000190734863,
+          0.8610000014305115,
+          -6.820620059967041
+        ],
+        "radius": 0.029166932014114327
+      },
+      {
+        "name": "Act1_Brash_Ice_09",
+        "position": [
+          4.929999828338623,
+          0.8610000014305115,
+          -6.832474708557129
+        ],
+        "radius": 0.02685683014403267
+      },
+      {
+        "name": "Act1_Brash_Ice_10",
+        "position": [
+          5.119999885559082,
+          0.8610000014305115,
+          -6.786750316619873
+        ],
+        "radius": 0.020341284531299422
+      },
+      {
+        "name": "Act1_Brash_Ice_11",
+        "position": [
+          5.440000057220459,
+          0.8610000014305115,
+          -6.830267429351807
+        ],
+        "radius": 0.02718905508916388
+      },
+      {
+        "name": "Act1_Brash_Ice_12",
+        "position": [
+          5.570000171661377,
+          0.8610000014305115,
+          -6.764463901519775
+        ],
+        "radius": 0.026771248066373845
+      }
+    ]
+  },
+  "plan": {
+    "seconds": 14,
+    "fps": 30,
+    "startX": 4.24,
+    "stopX": 4.94,
+    "y": 0.865,
+    "z": -6.859,
+    "length": 0.34,
+    "beam": 0.11,
+    "water": 0.86,
+    "bed": 0.778,
+    "cell": "F-09-02",
+    "cellRaised": 0.045,
+    "bow": "Shallow Bay Vessel",
+    "wake": [
+      "Shallow Bay Wake 1",
+      "Shallow Bay Wake 2",
+      "Shallow Bay Wake 3"
+    ],
+    "ripple": "Shallow Bay Shore Ripple"
+  },
+  "laneBedBoundsM": [
+    [
+      4.03,
+      0.778,
+      -6.918
+    ],
+    [
+      5.15,
+      0.778,
+      -6.716
+    ]
+  ],
+  "waterDepthM": 0.08199999999999996,
+  "draftM": 0.056999998986721034,
+  "minHullToModeledBedM": 0.025000001013278927,
+  "states": {
+    "Sheltered Passage": {
+      "ahead": 0.12,
+      "travel": 0.037,
+      "tail": 0.11,
+      "drift": 0.01,
+      "bob": 0.0018,
+      "spread": 0.48,
+      "ripple": 0.48
+    },
+    "Strong Wake": {
+      "ahead": 0.25,
+      "travel": 0.055,
+      "tail": 0.2,
+      "drift": 0.03,
+      "bob": 0.0045,
+      "spread": 1,
+      "ripple": 0.88
+    }
+  },
+  "measurements": {
+    "Sheltered Passage": {
+      "sweptMinClearance": {
+        "selectedCellM": 0.011684452354908004,
+        "otherCellsM": 0.011492286980152144,
+        "brashM": 0.008000000298022947
+      },
+      "largestBrashDisplacementM": 0.116332372151471,
+      "motionSamples": {
+        "0.0": {
+          "boat": [
+            4.24,
+            0.865,
+            -6.859
+          ],
+          "selectedCellOffsetM": 0.045,
+          "selectedCellTopM": 0.8886170220375061,
+          "wakeWidthScale": 0.1,
+          "brash08Z": -6.820620059967041
+        },
+        "4.2": {
+          "boat": [
+            4.45,
+            0.865,
+            -6.859
+          ],
+          "selectedCellOffsetM": 0.042312159299477674,
+          "selectedCellTopM": 0.8859291813369837,
+          "wakeWidthScale": 0.58,
+          "brash08Z": -6.820620059967041
+        },
+        "9.8": {
+          "boat": [
+            4.73,
+            0.865,
+            -6.859
+          ],
+          "selectedCellOffsetM": 0.008,
+          "selectedCellTopM": 0.8516170220375061,
+          "wakeWidthScale": 0.58,
+          "brash08Z": -6.757945668881155
+        },
+        "14.0": {
+          "boat": [
+            4.94,
+            0.865,
+            -6.859
+          ],
+          "selectedCellOffsetM": 0.008454249057049466,
+          "selectedCellTopM": 0.8520712710945556,
+          "wakeWidthScale": 0.1,
+          "brash08Z": -6.766833067985886
+        }
+      },
+      "selectedCellYTravelM": 0.037
+    },
+    "Strong Wake": {
+      "sweptMinClearance": {
+        "selectedCellM": 0.011684452354908004,
+        "otherCellsM": 0.011492286980152144,
+        "brashM": 0.008000000298022947
+      },
+      "largestBrashDisplacementM": 0.13551089304763525,
+      "motionSamples": {
+        "0.0": {
+          "boat": [
+            4.24,
+            0.865,
+            -6.859
+          ],
+          "selectedCellOffsetM": 0.045,
+          "selectedCellTopM": 0.8886170220375061,
+          "wakeWidthScale": 0.1,
+          "brash08Z": -6.820620059967041
+        },
+        "4.2": {
+          "boat": [
+            4.45,
+            0.865,
+            -6.859
+          ],
+          "selectedCellOffsetM": 0.009425516950526971,
+          "selectedCellTopM": 0.8530425389880331,
+          "wakeWidthScale": 1.1,
+          "brash08Z": -6.818746788581798
+        },
+        "9.8": {
+          "boat": [
+            4.73,
+            0.865,
+            -6.859
+          ],
+          "selectedCellOffsetM": -0.010000000000000002,
+          "selectedCellTopM": 0.8336170220375061,
+          "wakeWidthScale": 1.1,
+          "brash08Z": -6.740170870671693
+        },
+        "14.0": {
+          "boat": [
+            4.94,
+            0.865,
+            -6.859
+          ],
+          "selectedCellOffsetM": -0.009791550229472187,
+          "selectedCellTopM": 0.8338254718080339,
+          "wakeWidthScale": 0.1,
+          "brash08Z": -6.766833067985886
+        }
+      },
+      "selectedCellYTravelM": 0.055
+    }
+  },
+  "cameras": [
+    {
+      "name": "Shallow Bay \u00b7 visitor oblique",
+      "eyeM": [
+        4.09,
+        1.35,
+        -6.0
+      ],
+      "targetM": [
+        4.64,
+        0.99,
+        -6.89
+      ],
+      "verticalFov": 49
+    },
+    {
+      "name": "Shallow Bay \u00b7 waterline detail",
+      "eyeM": [
+        4.44,
+        1.13,
+        -6.24
+      ],
+      "targetM": [
+        4.72,
+        0.874,
+        -6.9
+      ],
+      "verticalFov": 48
+    }
+  ]
+}

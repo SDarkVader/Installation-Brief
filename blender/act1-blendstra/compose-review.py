@@ -4,10 +4,11 @@ from io import BytesIO
 from PIL import Image
 import numpy as np
 
-if len(sys.argv) not in (3, 4) or len(sys.argv) == 4 and sys.argv[3] not in ('--lite','--focus'):
-    raise SystemExit('Usage: python compose-review.py INPUT_DIR OUTPUT.glb [--lite|--focus]')
+if len(sys.argv) not in (3, 4) or len(sys.argv) == 4 and sys.argv[3] not in ('--lite','--focus','--readable'):
+    raise SystemExit('Usage: python compose-review.py INPUT_DIR OUTPUT.glb [--lite|--focus|--readable]')
 lite = len(sys.argv) == 4
-focus = lite and sys.argv[3] == '--focus'
+readable = lite and sys.argv[3] == '--readable'
+focus = readable or lite and sys.argv[3] == '--focus'
 data=Path(sys.argv[1])
 dst=Path(sys.argv[2])
 native='7b94eec6977cd830f39eeac7cf5139e43dd49ab802006f423a3f76e0ba4a8f71'
@@ -140,7 +141,7 @@ master_access=doc['accessors'][main_input]
 doc['accessors'].append({**master_access,'count':int(open_count),'max':[21.]})
 open_input=len(doc['accessors'])-1
 reel_clocks=np.array(reel['clocks'],dtype='<f4')
-if focus:
+if focus and not readable:
     take=[]
     for marker in reel['cues']:
         selected=np.flatnonzero((reel_clocks>=marker['reelStart']) & (reel_clocks<=marker['reelEnd']))
@@ -165,9 +166,63 @@ def channel(clip, node, ti, vi):
     clip['channels'].append({'sampler':len(clip['samplers']),'target':{'node':node,'path':'translation'}})
     clip['samplers'].append({'input':ti,'output':vi,'interpolation':'LINEAR'})
 
+def motion_review(clocks, samples):
+    scale = 3
+    maximum, minimum = .035, -.050
+    depth = np.array([-cell['origin'][1] for cell in metadata['cells']])
+    inland = (depth.max() - depth) / np.ptp(depth)
+    delay = .15 + .95 * inland ** .72
+    finish = delay + 1.5 + .35 * inland
+
+    def ease(progress):
+        progress = np.clip(progress, 0, 1)
+        return progress ** 2 * (3 - 2 * progress)
+
+    opening_clock = np.unique(np.r_[np.arange(0, 4.0, 1 / 24), 4.0])
+    seconds = opening_clock[:, None]
+    collapse = ease((seconds - delay) / (finish - delay))
+    restore = ease((seconds - finish - .32) / .48)
+    opening = (maximum + (minimum - maximum) * collapse) * (1 - restore)
+    parts = [opening]
+    review_clocks = [opening_clock]
+    cues = []
+    cursor = 4.25
+    durations = (4.0, 3.2, 4.8, 3.4, 4.0, 3.0, 3.6, 5.0)
+    for cue, duration in zip(reel['cues'], durations, strict=True):
+        selected = (clocks >= cue['reelStart']) & (clocks <= cue['reelEnd'])
+        offsets = samples[selected]
+        assert np.all(np.any(offsets != 0, axis=0)), cue['id']
+        fraction = (clocks[selected] - cue['reelStart']) / (cue['reelEnd'] - cue['reelStart'])
+        review_clocks.append(cursor + duration * fraction)
+        parts.append(offsets)
+        cues.append({**cue, 'previewStart': cursor, 'previewEnd': cursor + duration})
+        cursor += duration + .3
+
+    # Close the loop at the same high pose the viewer sees at the beginning.
+    reset = np.linspace(0, 1, 19)
+    review_clocks.append(cursor + reset * .75)
+    parts.append(np.broadcast_to(maximum * ease(reset[:, None]), (len(reset), len(depth))))
+    frames = np.concatenate(review_clocks).astype('<f4')
+    offsets = (np.vstack(parts) * scale).astype('<f4')
+    assert np.all(np.diff(frames) > 0)
+    assert np.array_equal(offsets[0], offsets[-1])
+    assert np.all(np.isclose(offsets.min(axis=0), minimum * scale))
+    assert np.all(np.isclose(offsets.max(axis=0), maximum * scale))
+    return frames, offsets, {
+        'travelDisplayScale': scale, 'illustrativeOnly': True,
+        'sourceRangeM': [minimum, maximum], 'shownRangeM': [minimum * scale, maximum * scale],
+        'coastCollapse': {'startAtMax': 0, 'shoreAtMin': float(finish.min()),
+                          'inlandAtMin': float(finish.max()), 'returnsBy': 4.0},
+        'sourceScenes': cues,
+    }
+
 if focus:
     clips[3]['name']='Eight scenes · 800 per scene · 3 fps review reel'
     clips[3]['extras']['reviewSamplingFps']=3
+if readable:
+    reel_clocks, reel_motion, review_details = motion_review(reel_clocks, reel_motion)
+    clips[3]['name'] = 'Coast collapse and 8 scenes · 800 cells · illustrative 3× travel'
+    clips[3]['extras'] = review_details
 for i,cell in enumerate(metadata['cells']):
     x,y,_=cell['origin']; pivot=np.array([x,0,-y],dtype='<f4')
     data_slice=corners[cell['startsAt']:cell['startsAt']+cell['count']]
@@ -191,9 +246,10 @@ for i,cell in enumerate(metadata['cells']):
     def translation(values):
         v=np.tile(pivot,(len(values),1)); v[:,1]=values; return v
     if focus:
-        keys=flat_window(motion[:,i:i+1])
-        times=accessor(keys.astype('<f4')/30,5126,'SCALAR',bounded=True)
-        channel(clips[0],n,times,accessor(translation(motion[keys,i]),5126,'VEC3'))
+        if not readable:
+            keys=flat_window(motion[:,i:i+1])
+            times=accessor(keys.astype('<f4')/30,5126,'SCALAR',bounded=True)
+            channel(clips[0],n,times,accessor(translation(motion[keys,i]),5126,'VEC3'))
         keys=flat_window(reel_motion[:,i:i+1])
         times=accessor(reel_clocks[keys],5126,'SCALAR',bounded=True)
         channel(clips[3],n,times,accessor(translation(reel_motion[keys,i]),5126,'VEC3'))
@@ -206,10 +262,12 @@ for i,cell in enumerate(metadata['cells']):
         if cell['cap']:
             channel(clips[1],n,cap_input,accessor(translation(motion[98*30+cap_frames,i]),5126,'VEC3'))
 
-doc['animations']=[clips[0],clips[3]] if focus else [clips[0],clips[1],clips[3]] if lite else clips
+doc['animations']=[clips[3]] if readable else [clips[0],clips[3]] if focus else [clips[0],clips[1],clips[3]] if lite else clips
 doc['asset']['extras']={'nativeBlenderSha256':native,'glbSourceSha256':metadata['sourceGlbSha256'],
                        'Act1Seconds':184,'Act1SampleFps':30,'waterDatumM':.86,'cutawayHidden':sorted(cutaway_names),
                        'note':'Prepared for private inspection. Scenic film, live water shader and audio remain in the installation viewer.'}
+if readable:
+    doc['asset']['extras']['motionReview'] = review_details
 if lite:
     # Retain the rendered room/cutaway and animation dependencies while dropping
     # the inaccessible legacy fixtures and superseded static cliff buffers.

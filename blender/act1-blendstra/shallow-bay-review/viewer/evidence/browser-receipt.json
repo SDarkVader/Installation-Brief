@@ -1,0 +1,68 @@
+{
+  "pass": true,
+  "asset": {
+    "file": "shallow-bay.glb",
+    "bytes": 4336828,
+    "sha256": "6a68ccb6603e40c84fa56f319365deeabdb2c9d76ca8956d08849078651a909c"
+  },
+  "viewerSHA256": "664500f34238cca94f400b648ce1d074a409c39cad95be6f7c5568d364c07f4b",
+  "fixture": {
+    "selected": "F-09-02",
+    "fixedMatricesProven": 799
+  },
+  "scenario": {
+    "sameBoatPosition": true,
+    "repeatedPoseExactly": true,
+    "earlyProgress": 0.3,
+    "earlyIceDifferenceMm": 32.9,
+    "wakeProgress": 0.72,
+    "brash08DifferenceMm": 17.9,
+    "wakeZScale": [
+      0.5799999833106995,
+      1.100000023841858
+    ],
+    "rippleZScale": [
+      0.6399999856948853,
+      1.0399999618530273
+    ]
+  },
+  "entryLED": {
+    "meshCount": 1,
+    "pointRangeM": 0.23,
+    "exposure": 1.05,
+    "embeddedFixturesMuted": 14,
+    "farEmission": 0.1,
+    "arrivalEmission": 1.3,
+    "sameProgressScenarioEmissions": [
+      0.27304183447028835,
+      0.6433185001818557
+    ]
+  },
+  "transport": {
+    "holdStable": true,
+    "approach": true,
+    "reverseToExactStart": true,
+    "speedValues": [
+      0.1,
+      0.23
+    ]
+  },
+  "phone": {
+    "viewport": [
+      390,
+      664
+    ],
+    "coarsePointer": true,
+    "noHorizontalOverflow": true,
+    "touchApproachHoldReverse": true
+  },
+  "desktop": {
+    "viewport": [
+      1220,
+      790
+    ]
+  },
+  "unplannedNetwork": [],
+  "pageErrors": [],
+  "postResponseCancellations": []
+}
