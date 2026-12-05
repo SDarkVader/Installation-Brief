@@ -1,0 +1,692 @@
+{
+  "pilot": false,
+  "duration": 184,
+  "clockOriginSeconds": 0,
+  "deliveryFps": 30,
+  "viewport": {
+    "width": 1280,
+    "height": 820
+  },
+  "renderDpr": 0.43,
+  "jpegQuality": 64,
+  "source": {
+    "app.js": {
+      "bytes": 98306,
+      "sha256": "3321be82dca79de26e5b0ced9e3031c00ab18cd2cd235f2ccd4589bce0b24ed3"
+    },
+    "index.html": {
+      "bytes": 21275,
+      "sha256": "f889474ea91740dff63396fac6a12b4479eddc65cd3abed627337396f16e4cc2"
+    },
+    "style.css": {
+      "bytes": 16759,
+      "sha256": "a63559b634b188e5a185f87b0257e0594fd32369e01df690988218123289c368"
+    },
+    "review-sound.js": {
+      "bytes": 14741,
+      "sha256": "630da8ef4c0c21cf2e52d9f6b4b0666e13edf659f5ed0fd3907584233784a420"
+    },
+    "articulated-sea.js": {
+      "bytes": 12169,
+      "sha256": "6e10f196dc953fd4c45f48cf7930bf06300a8e95e40e7a27f865741a228f48c2"
+    },
+    "vertical-cells.js": {
+      "bytes": 30744,
+      "sha256": "013286bdddc8c003c67688b874488df5e2f1d5e69e1b355ee6a57ecac807204f"
+    },
+    "led-controls.js": {
+      "bytes": 26101,
+      "sha256": "039db72a783bf7aed68843787e8025cbddba61c2257fd3c3a2d8e75ad28ebd00"
+    },
+    "trust-show-records.js": {
+      "bytes": 11506,
+      "sha256": "087e91df3e36dc4d570d8328e77b66e47d0bbcc1bdc998b641714c5fbf04cd6d"
+    },
+    "act1-vessel.js": {
+      "bytes": 18841,
+      "sha256": "2f0c45cf5a7e7ae102f462984bb8d9351e90397e7baf5b3fb8b0090c6ea10a28"
+    },
+    "act1-calving.js": {
+      "bytes": 1809,
+      "sha256": "3104da9c529123db7cf19dc081367276f0a7bf1bcac3075bff93ed207ab88a6e"
+    },
+    "act1-water-entry.js": {
+      "bytes": 3642,
+      "sha256": "abf87fdda6108efbb7421001cb5111ff6aabccfbf6f9d757dc3b88f08cd89bc8"
+    },
+    "west-light-balance.js": {
+      "bytes": 5535,
+      "sha256": "edbc6e4532a382891bee9464807449e39288b0784aab91bb0f470144f7566c6f"
+    },
+    "media-import.js": {
+      "bytes": 11126,
+      "sha256": "a7e6d90d07c0607c391aba27289c0464db58c9b6aaeb783ee74c88c2a4696f9b"
+    },
+    "ice-performance.js": {
+      "bytes": 9116,
+      "sha256": "5dfe3138b36b5d3267bc9df757e55a0120c50319398e34b8561bbf17a3a22b6e"
+    },
+    "ant021-model.00.bin": {
+      "bytes": 15728640,
+      "sha256": "59fa6b612572ea600a82e99a12b8bf3fce1c2717a41e8d0ce9c3ac03367bec1d"
+    },
+    "ant021-model.01.bin": {
+      "bytes": 14422704,
+      "sha256": "c65dd92d355c6763c837b6d0fb854c139cdfd245addab2e5d872d409a38234ab"
+    },
+    "media/ANT-021_Approved_Panorama_Slower_Approach.mp4": {
+      "bytes": 9036843,
+      "sha256": "b8dafefa0c2bc03ba037a6960060ae6ff0429d0ee99603f1308ea2f7f6aef7be"
+    }
+  },
+  "gitCommit": "f60f99658a1eea6ad9b60644a2b2739b10b3c141",
+  "platform": "win32",
+  "nativeByteLimit": 4294967296,
+  "nativeFrameLimit": 30000,
+  "nativePendingLimit": 96,
+  "releaseScore": [
+    {
+      "id": "E-08-02",
+      "second": 100,
+      "position": [
+        4.4,
+        0.86,
+        -6.944
+      ],
+      "colour": "#c1eaff",
+      "sound": "ice-fracture",
+      "height": -0.048,
+      "rise": 1,
+      "hold": 1.3,
+      "fall": 1.5,
+      "contactSecond": 100.44421295088978,
+      "coveredSecond": 100.58412720089109,
+      "returnSecond": 103.8
+    },
+    {
+      "id": "E-08-04",
+      "second": 104,
+      "position": [
+        4.519,
+        0.86,
+        -6.972
+      ],
+      "colour": "#43daeb",
+      "sound": "brash-ice",
+      "height": -0.048,
+      "rise": 1,
+      "hold": 1.3,
+      "fall": 1.5,
+      "contactSecond": 104.44421295088978,
+      "coveredSecond": 104.58412720089109,
+      "returnSecond": 107.8
+    },
+    {
+      "id": "E-08-07",
+      "second": 108,
+      "position": [
+        4.66,
+        0.86,
+        -6.958
+      ],
+      "colour": "#8bb9ff",
+      "sound": "ice-fracture",
+      "height": -0.048,
+      "rise": 1,
+      "hold": 1.3,
+      "fall": 1.5,
+      "contactSecond": 108.44421295088978,
+      "coveredSecond": 108.58412720089109,
+      "returnSecond": 111.8
+    }
+  ],
+  "waterCap": {
+    "datum": 0.86,
+    "bottom": 0.88,
+    "top": 0.89,
+    "inset": 0.74
+  },
+  "errors": [],
+  "actions": [
+    {
+      "at": 0.5,
+      "selector": "[data-review-tab=\"view\"]",
+      "label": "Open visitor views",
+      "sentMs": 1796503442257.762,
+      "completedMs": 1796503442261.5486
+    },
+    {
+      "at": 2,
+      "selector": "#cam-arrival",
+      "label": "Guided arrival",
+      "sentMs": 1796503443763.193,
+      "completedMs": 1796503443787.4626
+    },
+    {
+      "at": 20,
+      "selector": "#cam-island",
+      "label": "Stop at central island",
+      "sentMs": 1796503461760.4182,
+      "completedMs": 1796503461781.9475
+    },
+    {
+      "at": 45,
+      "selector": "#cam-west",
+      "label": "See West wall lighting",
+      "sentMs": 1796503486756.2295,
+      "completedMs": 1796503486768.0613
+    },
+    {
+      "at": 96,
+      "selector": "#cam-visitor",
+      "label": "Return to standing view",
+      "sentMs": 1796503537767.338,
+      "completedMs": 1796503537776.4934
+    },
+    {
+      "at": 119,
+      "selector": "[data-review-tab=\"media\"]",
+      "label": "Open films and archive",
+      "sentMs": 1796503560759.3708,
+      "completedMs": 1796503560775.9468
+    },
+    {
+      "at": 120.3,
+      "selector": ".bay-btn[data-bay=\"E\"]",
+      "label": "Select Bay E",
+      "sentMs": 1796503562062.7236,
+      "completedMs": 1796503562073.953
+    },
+    {
+      "at": 121.2,
+      "selector": "#btn-zone-event",
+      "label": "Visitor triggers Bay E local event",
+      "sentMs": 1796503562958.165,
+      "completedMs": 1796503562967.7217
+    },
+    {
+      "at": 154,
+      "selector": "[data-review-tab=\"view\"]",
+      "label": "Open visitor views",
+      "sentMs": 1796503595759.694,
+      "completedMs": 1796503595785.4724
+    },
+    {
+      "at": 155,
+      "selector": "#cam-east",
+      "label": "See East wall lighting",
+      "sentMs": 1796503596756.379,
+      "completedMs": 1796503596761.5962
+    },
+    {
+      "at": 171,
+      "selector": "#cam-visitor",
+      "label": "Return for phase handoff",
+      "sentMs": 1796503612758.53,
+      "completedMs": 1796503612772.2205
+    }
+  ],
+  "failures": [],
+  "freeBytesBeforeCapture": 133456998400,
+  "observerSha256": "cfbe8d1ca8bb580dc38ea0da5c073cfe792e1d1be417e10137e99e4440d502c5",
+  "stage": "encoded and decoded",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002689) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "audioPreflight": {
+    "label": "Headphones on",
+    "stream": true,
+    "context": "running"
+  },
+  "startEpochMs": 1796503441757.2002,
+  "nativeBytesStored": 593158350,
+  "nativeFramesStored": 5542,
+  "observedActions": [
+    {
+      "id": null,
+      "control": "Sound",
+      "observed": 1796503441274.9001
+    },
+    {
+      "id": null,
+      "control": "Enable sound",
+      "observed": 1796503441282.8
+    },
+    {
+      "id": null,
+      "control": "Ice",
+      "observed": 1796503441463.4001
+    },
+    {
+      "id": "show-run",
+      "control": "Play show",
+      "observed": 1796503441755.1
+    },
+    {
+      "id": null,
+      "control": "View",
+      "observed": 1796503442261.2002
+    },
+    {
+      "id": "cam-arrival",
+      "control": "Arrival Walk (Play)",
+      "observed": 1796503443787
+    },
+    {
+      "id": "cam-island",
+      "control": "Central Oak Island",
+      "observed": 1796503461781.4001
+    },
+    {
+      "id": "cam-west",
+      "control": "West fissure",
+      "observed": 1796503486768.3
+    },
+    {
+      "id": "cam-visitor",
+      "control": "Visitor Room",
+      "observed": 1796503537776.7002
+    },
+    {
+      "id": null,
+      "control": "Films & archive",
+      "observed": 1796503560768.5
+    },
+    {
+      "id": null,
+      "control": "E",
+      "observed": 1796503562070.1
+    },
+    {
+      "id": "btn-zone-event",
+      "control": "Local Event: OFF",
+      "observed": 1796503562967.1
+    },
+    {
+      "id": null,
+      "control": "View",
+      "observed": 1796503595784.9001
+    },
+    {
+      "id": "cam-east",
+      "control": "East Carved Wall (E01)",
+      "observed": 1796503596761.8
+    },
+    {
+      "id": "cam-visitor",
+      "control": "Visitor Room",
+      "observed": 1796503612767.9001
+    }
+  ],
+  "frontSeekNotes": [
+    {
+      "epochMs": 1796503441755.7002,
+      "value": 0
+    }
+  ],
+  "audioStarts": [
+    {
+      "epochMs": 1796503441361.8,
+      "outputEpochMs": null,
+      "mode": "HRTF",
+      "loop": true,
+      "position": [
+        1.25,
+        1.7000000476837158,
+        -4.400000095367432
+      ]
+    },
+    {
+      "epochMs": 1796503441361.9001,
+      "outputEpochMs": null,
+      "mode": "HRTF",
+      "loop": true,
+      "position": [
+        6.349999904632568,
+        1.4500000476837158,
+        -7
+      ]
+    },
+    {
+      "epochMs": 1796503441362.1,
+      "outputEpochMs": null,
+      "mode": "HRTF",
+      "loop": true,
+      "position": [
+        2.9000000953674316,
+        1.1799999475479126,
+        -6.699999809265137
+      ]
+    },
+    {
+      "epochMs": 1796503542211.2002,
+      "outputEpochMs": 1796503542274.3193,
+      "mode": "HRTF",
+      "loop": false,
+      "position": [
+        4.400000095367432,
+        0.8600000143051147,
+        -6.943999767303467
+      ]
+    },
+    {
+      "epochMs": 1796503546216.4001,
+      "outputEpochMs": 1796503546274.0264,
+      "mode": "HRTF",
+      "loop": false,
+      "position": [
+        4.519000053405762,
+        0.8600000143051147,
+        -6.9720001220703125
+      ]
+    },
+    {
+      "epochMs": 1796503550211.6,
+      "outputEpochMs": 1796503550272.7776,
+      "mode": "HRTF",
+      "loop": false,
+      "position": [
+        4.659999847412109,
+        0.8600000143051147,
+        -6.958000183105469
+      ]
+    },
+    {
+      "epochMs": 1796503562967.8,
+      "outputEpochMs": 1796503563031.5027,
+      "mode": "HRTF",
+      "loop": false,
+      "position": [
+        4.539999961853027,
+        1.0499999523162842,
+        -6.900000095367432
+      ]
+    }
+  ],
+  "droppedMediaNotes": 0,
+  "droppedFrameNotes": 0,
+  "coverage": {
+    "sampleCount": 606,
+    "presentationDuration": 184,
+    "realOneTimes": true,
+    "finalPhase": "Exploration",
+    "finalShowSeconds": 184.2451,
+    "maxSampleClockErrorSeconds": 0.01759980468750655,
+    "nativeFrames": 18125,
+    "nativeFramesPerSecond": 98.5054347826087,
+    "maxNativeFrameGapMs": 99.809814453125,
+    "maxPresentedFrameAgeMs": 53.767333984375,
+    "sameSceneSamples": 606,
+    "transport": {
+      "startEpochMs": 1796503441757.2002,
+      "startCount": 1,
+      "seekCount": 0,
+      "seconds": 184.2451,
+      "phase": "Exploration",
+      "rate": 1,
+      "running": true,
+      "launchPending": false,
+      "filmSeekCount": 1,
+      "observedStartEpochMs": 1796503441755.1,
+      "observedStartCount": 1,
+      "observedSeekCount": 0
+    },
+    "approvedPicturePhase": {
+      "sampleCount": 606,
+      "p95AbsSeconds": 0.011032000000003706,
+      "maxAbsSeconds": 0.015632000000021407,
+      "firstProgrammaticWrites": 1,
+      "lastProgrammaticWrites": 1
+    },
+    "archiveBaysSeen": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "visitorE": {
+      "time": 121.74669999999998,
+      "lift": -0.003173724625294192,
+      "otherBaysStationary": true
+    },
+    "globalLift": 1.1922999999999957,
+    "shipObserved": true,
+    "releaseDataObserved": true,
+    "vessel": {
+      "seam": {
+        "second": 65.9245,
+        "frame": 1979,
+        "distance": -0.01628105424818857,
+        "speed": 0.2113460578749994,
+        "alpha": 1,
+        "pictureFraction": 0.5478854536711428,
+        "reliefFraction": 0.45211454632885717,
+        "stage": "transfer",
+        "rearPosition": [
+          4.453718945751811,
+          0.865,
+          -6.86
+        ],
+        "picture": {
+          "u": 0.529023206988902,
+          "v": 0.724,
+          "scale": 1,
+          "weight": 0
+        },
+        "extension": {
+          "position": [
+            4.453718945751811,
+            0.865,
+            -6.86
+          ],
+          "weight": 1,
+          "depthScale": 1
+        },
+        "available": true,
+        "rearVisible": true,
+        "rearPictureVisible": false,
+        "rearExtensionVisible": true,
+        "normalFrontOverlay": false,
+        "frontFraction": 0.5478854536711428,
+        "rearFraction": 0.45211454632885717,
+        "brashDisplaced": 1,
+        "classification": "Illustrative vessel and registration, advancing screen-right in both views.",
+        "approvedFilmRelation": "Independent scenic film. The baked boat is not the vessel in this cue.",
+        "exactPartCount": 8
+      },
+      "berth": {
+        "second": 83.18279999999999,
+        "frame": 2496,
+        "distance": 0.39000000000000057,
+        "speed": 0,
+        "alpha": 1,
+        "pictureFraction": 0,
+        "reliefFraction": 1,
+        "stage": "berthed",
+        "rearPosition": [
+          4.86,
+          0.865,
+          -6.86
+        ],
+        "picture": {
+          "u": 0.6889763779527559,
+          "v": 0.724,
+          "scale": 1,
+          "weight": 0
+        },
+        "extension": {
+          "position": [
+            4.86,
+            0.865,
+            -6.86
+          ],
+          "weight": 1,
+          "depthScale": 1
+        },
+        "available": true,
+        "rearVisible": true,
+        "rearPictureVisible": false,
+        "rearExtensionVisible": false,
+        "normalFrontOverlay": false,
+        "frontFraction": 0,
+        "rearFraction": 1,
+        "brashDisplaced": 3,
+        "classification": "Illustrative vessel and registration, advancing screen-right in both views.",
+        "approvedFilmRelation": "Independent scenic film. The baked boat is not the vessel in this cue.",
+        "exactPartCount": 8
+      },
+      "normalFrontOverlay": false
+    },
+    "releases": [
+      {
+        "id": "E-08-02",
+        "time": 100,
+        "colour": "#c1eaff",
+        "verified": true,
+        "measuredSecond": 100.4703,
+        "caption": "ILLUSTRATIVE · BAY E · ICE RELEASE 1 OF 3",
+        "vertexProbe": [
+          "E-08-02",
+          0,
+          -0.021864116191864014,
+          -0.021864116191864014,
+          0
+        ],
+        "waterPulse": 0.038847320814833525
+      },
+      {
+        "id": "E-08-04",
+        "time": 104,
+        "colour": "#43daeb",
+        "verified": true,
+        "measuredSecond": 104.72879999999999,
+        "caption": "ILLUSTRATIVE · BAY E · ICE RELEASE 2 OF 3",
+        "vertexProbe": [
+          "E-08-04",
+          0,
+          -0.03932374715805054,
+          -0.03932374715805054,
+          0
+        ],
+        "waterPulse": 1
+      },
+      {
+        "id": "E-08-07",
+        "time": 108,
+        "colour": "#8bb9ff",
+        "verified": true,
+        "measuredSecond": 108.6879,
+        "caption": "ILLUSTRATIVE · BAY E · ICE RELEASE 3 OF 3",
+        "vertexProbe": [
+          "E-08-07",
+          0,
+          -0.036891937255859375,
+          -0.036891937255859375,
+          0
+        ],
+        "waterPulse": 1
+      }
+    ],
+    "otherCellsHeldDuringCalving": true
+  },
+  "presentation": {
+    "pass": true,
+    "limitsMs": {
+      "p95Ms": 41.666666666666664,
+      "maxMs": 83.33333333333333
+    },
+    "nativeCadencePass": true,
+    "ptsPhasePass": true,
+    "chainPass": true,
+    "noPostLaunchSeeks": true,
+    "noJournalDrops": true,
+    "native": {
+      "count": 18080,
+      "gapMs": {
+        "count": 18079,
+        "p50": 8,
+        "p95": 16.030029296875,
+        "max": 69.06591796875
+      },
+      "drawAgeMs": {
+        "count": 18079,
+        "p50": 3.095947265625,
+        "p95": 8.873046875,
+        "max": 72.122802734375
+      },
+      "linkedFrames": 18079
+    },
+    "approved": {
+      "fps": 24,
+      "frameCount": 782,
+      "durationSeconds": 32.583333333333336,
+      "firstPTS": 0,
+      "lastPTS": 21.041667,
+      "ptsErrorMs": {
+        "count": 4416,
+        "p50": 2.5662356770972394,
+        "p95": 6.433186848948225,
+        "max": 26.666999999999774
+      },
+      "presentationGapMs": {
+        "count": 4415,
+        "p50": 39.2001953125,
+        "p95": 46.89990234375,
+        "max": 69
+      },
+      "firstDisplayAgeMs": 0,
+      "lastDisplayTailMs": 40.10009765625,
+      "uploadedPtsErrorMs": {
+        "count": 23371,
+        "p50": 18.933186848951067,
+        "p95": 38.20028450520496,
+        "max": 51.866284505205584
+      },
+      "staleLaunchDrawCount": 1,
+      "lastStaleLaunchDrawMs": 2.39990234375,
+      "appFrameCounters": 4417,
+      "uploadedCounters": 4416,
+      "wraps": 5,
+      "samePts": 0,
+      "offGrid": 0,
+      "unreportedFrames": 0,
+      "jumpsBeyondCounter": 0,
+      "descendingCounters": 0,
+      "launchGraceMs": 0,
+      "launchSeeks": [
+        {
+          "epochMs": 1796503441755.7002,
+          "value": 0
+        }
+      ],
+      "laterSeeks": [],
+      "scope": "Native browser callbacks, video texture upload hook, front mesh draws, and timestamp-linked output."
+    }
+  },
+  "audio": {
+    "started": 1796503441737.9001,
+    "ended": 1796503626028.1
+  },
+  "movie": {
+    "file": "ANT-021_Act1_Live.mp4",
+    "sha256": "d8c50a862ff3800deaa1bb35fb2b8ccf5fa5f53e22370c29520d89395116662c",
+    "bytes": 34947350,
+    "containerSeconds": 184,
+    "width": 1280,
+    "height": 820,
+    "audioChannels": 2,
+    "audioEpochOffsetSeconds": -0.019300048828125,
+    "meanVolumeDb": -50.3,
+    "channelDifferenceDb": -52.2
+  },
+  "capturePass": true,
+  "presentationPass": true,
+  "installationProof": {
+    "scope": "Measured integrated browser capture; missing authored verbs remain open",
+    "shipObserved": true,
+    "shipVisibleOnNormalFront": false,
+    "releasesObserved": true
+  }
+}
