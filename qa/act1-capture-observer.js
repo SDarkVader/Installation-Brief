@@ -199,8 +199,10 @@
           drewFrontAt = null;
           const entry = sample.waterEntry;
           const activeId = entry?.activeId;
+          const displacement = activeId ? window.ant021Review.iceProof(activeId)?.[0]??null : null;
+          const crossing = displacement && displacement[3] <= -.010 && displacement[3] >= -.038;
           const waterContact = activeId ? {activeId,cap:sample.ice?.cells.find(cell=>cell.id===activeId)??null,
-            displacement:window.ant021Review.iceProof(activeId)?.[0]??null,
+            displacement,meshContact:crossing?window.ant021Review.waterProof(activeId):null,
             light:sample.ice?.cueLights?.find(light=>light.id===activeId)??null,
             waterPulse:entry.waterPulse,impacts:entry.impacts??[]} : null;
           const views = makeLayout();

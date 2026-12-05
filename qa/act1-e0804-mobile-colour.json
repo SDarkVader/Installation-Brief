@@ -1,0 +1,86 @@
+{
+  "runtime": "f60f99658a1eea6ad9b60644a2b2739b10b3c141",
+  "viewport": [
+    390,
+    664
+  ],
+  "steps": [
+    {
+      "selected": "E-08-04",
+      "isolated": "E-08-04",
+      "solo": "E-08-04",
+      "override": "E-08-04",
+      "camera": "OrthographicCamera",
+      "moved": 1,
+      "total": 800,
+      "offset": 0.065,
+      "held": 799,
+      "meshDelta": [
+        0,
+        0.06499999761581421,
+        0.06499999761581421,
+        0
+      ],
+      "cueLights": 0,
+      "swatch": "#ff00ff",
+      "linearGlowRgb": [
+        0.55,
+        0,
+        0.55
+      ],
+      "uploadedGlowVertices": 84,
+      "readout": "65 mm",
+      "screenshot": "act1-e0804-mobile-magenta.png"
+    },
+    {
+      "selected": "E-08-04",
+      "isolated": "E-08-04",
+      "solo": "E-08-04",
+      "override": "E-08-04",
+      "camera": "OrthographicCamera",
+      "moved": 1,
+      "total": 800,
+      "offset": 0.065,
+      "held": 799,
+      "meshDelta": [
+        0,
+        0.06499999761581421,
+        0.06499999761581421,
+        0
+      ],
+      "cueLights": 0,
+      "swatch": "#00ffff",
+      "linearGlowRgb": [
+        0,
+        0.55,
+        0.55
+      ],
+      "uploadedGlowVertices": 84,
+      "readout": "65 mm",
+      "screenshot": "act1-e0804-mobile-cyan.png"
+    }
+  ],
+  "lowered": {
+    "selected": "E-08-04",
+    "isolated": "E-08-04",
+    "solo": "E-08-04",
+    "override": "E-08-04",
+    "camera": "OrthographicCamera",
+    "moved": 1,
+    "total": 800,
+    "offset": -0.05,
+    "held": 799,
+    "meshDelta": [
+      0,
+      -0.050000011920928955,
+      -0.050000011920928955,
+      0
+    ],
+    "cueLights": 0,
+    "readout": "-50 mm"
+  },
+  "errors": [],
+  "scope": "Cloud Linux Chromium in iPhone 13 touch emulation, with software WebGL. Used the Ice tab with E-08-04, the Node colour input, and keyboard End and Home on the Vertical travel slider.",
+  "observation": "ant021Review.snapshot() reports selected piece, isolation, active override, number of moving pieces, and vertical offset. ant021Review.iceProof() reports actual position changes. The manual colour is not exposed by the snapshot; the browser test observed WebGL aCellGlow buffer uploads and captured the visible result after each input.",
+  "verifiedAt": "2026-12-05T20:47:37.921Z"
+}

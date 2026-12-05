@@ -16,6 +16,7 @@ const root = path.resolve(__dirname,'..');
 const site = path.resolve(process.env.ACT1_SOURCE || path.join(root,'dist'));
 const pilot = process.env.ACT1_PILOT === '1';
 const duration = Number(process.env.ACT1_SECONDS || (pilot ? 15 : 184));
+const clockOriginSeconds = Number(process.env.ACT1_PILOT_START || 0);
 const deliveryFps = Number(process.env.ACT1_FPS || 30);
 const nativeByteLimit = 4 * 1024 * 1024 * 1024;
 const nativeFrameLimit = 30000;
@@ -23,6 +24,7 @@ const nativePendingLimit = 96;
 const jpegQuality = Number(process.env.ACT1_JPEG_QUALITY || 70);
 const renderDpr = Number(process.env.ACT1_DPR || .45);
 assert.ok(pilot ? duration >= 8 && duration <= 60 : duration >= 182 && duration <= 190);
+assert.ok(pilot ? Number.isInteger(clockOriginSeconds)&&clockOriginSeconds>=0&&clockOriginSeconds<=1100 : clockOriginSeconds===0);
 assert.ok(Number.isInteger(deliveryFps) && deliveryFps >= 8 && deliveryFps <= 30);
 assert.ok(Number.isInteger(jpegQuality) && jpegQuality >= 55 && jpegQuality <= 85);
 assert.ok(Number.isFinite(renderDpr) && renderDpr >= .3 && renderDpr <= 1);
@@ -250,10 +252,11 @@ async function mediaHashes() {
 function coverage(samples,start,mapping,frames,releaseScore) {
   const live=samples.filter(row=>row.browserEpochMs>=start && row.browserEpochMs<=start+duration*1000+400);
   assert.ok(live.length>3,'Too few in-run samples');
-  const clean=live.every((row,index)=>row.show.running&&row.show.rate===1&&row.show.startCount===1&&row.show.seekCount===0&&
+  const expectedSeeks=clockOriginSeconds?1:0;
+  const clean=live.every((row,index)=>row.show.running&&row.show.rate===1&&row.show.startCount===1&&row.show.seekCount===expectedSeeks&&
     (index===0 || row.show.seconds>=live[index-1].show.seconds));
   const last=live.at(-1);
-  const errors=live.map(row=>Math.abs(row.show.seconds-(row.browserEpochMs-start)/1000));
+  const errors=live.map(row=>Math.abs(row.show.seconds-clockOriginSeconds-(row.browserEpochMs-start)/1000));
   const maxNativeGap=frames.slice(1).reduce((max,frame,i)=>Math.max(max,frame.epochMs-frames[i].epochMs),0);
   const circular=(value,period)=>((value+period/2)%period+period)%period-period/2;
   const phase=live.filter(row=>row.frontFilm?.duration && row.frontFilm.applied).map(row=>{
@@ -276,7 +279,7 @@ function coverage(samples,start,mapping,frames,releaseScore) {
       waterPulse:current?.calving.waterPulse??null};
   });
   return {
-    sampleCount:live.length,presentationDuration:duration,realOneTimes:clean&&last.show.seconds>=duration-.8,
+    sampleCount:live.length,presentationDuration:duration,realOneTimes:clean&&last.show.seconds>=clockOriginSeconds+duration-.8,
     finalPhase:last.show.phase,finalShowSeconds:last.show.seconds,maxSampleClockErrorSeconds:Math.max(...errors),
     nativeFrames:frames.length,nativeFramesPerSecond:frames.length/duration,maxNativeFrameGapMs:maxNativeGap,
     maxPresentedFrameAgeMs:Math.max(...mapping.map(row=>row.ageMs)),sameSceneSamples:simultaneous.length,
@@ -302,13 +305,33 @@ async function main() {
   const {auditPresentation}=await import('./audit-act1-take.mjs');
   let gitCommit;
   try {gitCommit=execFileSync('git',['-C',site,'rev-parse','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();} catch {/* file hashes remain authoritative */}
-  const report={pilot,duration,deliveryFps,viewport,renderDpr,jpegQuality,source,gitCommit:gitCommit??null,platform:process.platform,
+  const report={pilot,duration,clockOriginSeconds,deliveryFps,viewport,renderDpr,jpegQuality,source,gitCommit:gitCommit??null,platform:process.platform,
     nativeByteLimit,nativeFrameLimit,nativePendingLimit,releaseScore,waterCap,errors:[],actions:[],failures:[]};
   const saveReport=()=>fsp.writeFile(path.join(out,'receipt.json'),JSON.stringify(report,null,2)+'\n');
   const journal=async(name,rows)=>fsp.writeFile(path.join(out,name),rows.map(row=>JSON.stringify(row)).join('\n')+'\n');
   const frames=[],samples=[],composites=[],presentations=[],acks=new Set(),nativeWrites=new Set();
   const server=http.createServer((req,res)=>serve(req,res).catch(error=>{if(!res.headersSent)res.writeHead(error.code==='ENOENT'?404:500);res.end();}));
   let chrome,cdp,timer,sampleWork=null,recording=false,storedBytes=0;
+  let captureStart=null,pendingNative=null,storedFrames=0;
+  // Keep every native timestamp, while writing only JPEGs selected by the declared delivery grid.
+  function storeNative(pending,nextEpochMs=Infinity) {
+    if (!pending) return;
+    if (captureStart!==null) {
+      let firstTick=Math.max(0,Math.floor((pending.row.epochMs-captureStart)*deliveryFps/1000));
+      if(captureStart+firstTick/deliveryFps*1000<pending.row.epochMs)firstTick++;
+      const target=captureStart+firstTick/deliveryFps*1000;
+      if (firstTick>=duration*deliveryFps || target>=nextEpochMs) return;
+    }
+    const data=Buffer.from(pending.encoded,'base64');
+    if (storedBytes+data.length>nativeByteLimit||nativeWrites.size>=nativePendingLimit) {
+      recording=false;report.errors.push('Native capture exceeded the bounded storage or write queue');return;
+    }
+    const file=path.join(scratch,`frame-${String(storedFrames++).padStart(6,'0')}.jpg`);
+    Object.assign(pending.row,{file,bytes:data.length,sha256:digest(data)});
+    const write=fsp.writeFile(file,data).catch(error=>{recording=false;report.errors.push(String(error));});
+    nativeWrites.add(write);void write.finally(()=>nativeWrites.delete(write));
+    storedBytes+=data.length;
+  }
   try {
     const free=await fsp.statfs(scratch).catch(()=>null);
     if(free) {
@@ -355,6 +378,17 @@ async function main() {
       return diagnostic.label==='Headphones on'&&diagnostic.stream;
     },30000,'actual stereo venue mix');
     await page.click('[data-review-tab="ice"]');
+    if(clockOriginSeconds) {
+      await page.evaluate(seconds=>{
+        const timeline=document.querySelector('#show-time');
+        timeline.value=String(seconds);
+        timeline.dispatchEvent(new Event('input',{bubbles:true}));
+      },clockOriginSeconds);
+      await poll(()=>page.evaluate(seconds=>{
+        const {show,frontFilm}=window.ant021Review.snapshot();
+        return show.seconds===seconds&&show.seekCount===1&&frontFilm.transport&&Math.abs(frontFilm.transport.drift)<.0834;
+      },clockOriginSeconds),8000,'explicit pilot rehearsal position');
+    }
     report.stage='preparing native screencast';
     cdp.on('Page.screencastFrame',event=>{
       const ack=cdp.send('Page.screencastFrameAck',{sessionId:event.sessionId}).catch(error=>report.errors.push(String(error)));
@@ -362,15 +396,11 @@ async function main() {
       if(!recording)return;
       const epochMs=event.metadata.timestamp*1000;
       if(!Number.isFinite(epochMs)||epochMs<=(frames.at(-1)?.epochMs??0))return;
-      const data=Buffer.from(event.data,'base64');
-      if(frames.length>=nativeFrameLimit||storedBytes+data.length>nativeByteLimit||nativeWrites.size>=nativePendingLimit){
-        recording=false;report.errors.push('Native capture exceeded the bounded storage or write queue');return;
-      }
-      const file=path.join(scratch,`frame-${String(frames.length).padStart(6,'0')}.jpg`);
-      const write=fsp.writeFile(file,data).catch(error=>{recording=false;report.errors.push(String(error));});
-      nativeWrites.add(write);void write.finally(()=>nativeWrites.delete(write));
-      storedBytes+=data.length;
-      frames.push({epochMs,receivedMs:now(),sha256:digest(data),file,bytes:data.length});
+      if(frames.length>=nativeFrameLimit){recording=false;report.errors.push('Native timestamp count exceeded its capture limit');return;}
+      storeNative(pendingNative,epochMs);
+      const row={epochMs,receivedMs:now(),encodedBytes:event.data.length};
+      frames.push(row);
+      pendingNative={row,encoded:event.data};
     });
     recording=true;
     await cdp.send('Page.startScreencast',{format:'jpeg',quality:jpegQuality,maxWidth:viewport.width,maxHeight:viewport.height,everyNthFrame:1});
@@ -385,19 +415,23 @@ async function main() {
     const transport=await poll(()=>page.evaluate(()=>{const s=window.__ant021CaptureObserver.status().transport;
       return s.running&&!s.launchPending&&s.startEpochMs&&s;}),12000,'one trusted Play show click and browser presentation epoch');
     const start=transport.startEpochMs;
+    captureStart=start;
     report.startEpochMs=start;
     report.stage='live take running';
     await saveReport();
     console.log(`Live transport started at 1× (${pilot?'pilot':`${duration}s`})`);
-    const schedule=process.env.ACT1_SCHEDULE?JSON.parse(await fsp.readFile(process.env.ACT1_SCHEDULE,'utf8')):standardSchedule;
+    const schedule=process.env.ACT1_SCHEDULE?JSON.parse(await fsp.readFile(process.env.ACT1_SCHEDULE,'utf8')):clockOriginSeconds?[]:standardSchedule;
     const operate=(async()=>{for(const [at,selector,label] of schedule.filter(([at])=>at<duration-2)){
       await sleepUntil(start+at*1000);const action={at,selector,label,sentMs:now()};report.actions.push(action);
       try {await page.click(selector,6000);action.completedMs=now();} catch(error){action.error=String(error);}
     }})();
     await sleepUntil(start+duration*1000+250);
     await operate;await sample();clearInterval(timer);
-    recording=false;await cdp.send('Page.stopScreencast');await Promise.all([...acks,...nativeWrites]);
+    recording=false;await cdp.send('Page.stopScreencast');
+    storeNative(pendingNative);pendingNative=null;
+    await Promise.all([...acks,...nativeWrites]);
     report.nativeBytesStored=storedBytes;
+    report.nativeFramesStored=storedFrames;
     const audio=await finishAudio(page);
     const observed=await page.evaluate(()=>window.__ant021CaptureObserver.status());
     report.observedActions=observed.actions;
@@ -411,6 +445,7 @@ async function main() {
     await journal('video-presented.ndjson',presentations);
     assert.ok(frames.length>5&&frames[0].epochMs<start&&frames.at(-1).epochMs>start+duration*1000-1500,'Native frames did not bracket the take');
     const mapping=frameMap(frames,start);
+    assert.ok(mapping.every(row=>frames[row.nativeIndex].file),'A delivery-grid JPEG was not written');
     await journal('frame-map.ndjson',mapping);
     report.coverage=coverage(samples,start,mapping,frames,releaseScore);
     report.presentation=auditPresentation(report,frames,composites,presentations);
@@ -420,7 +455,7 @@ async function main() {
     report.stage='encoded and decoded';
     report.capturePass=report.coverage.realOneTimes&&report.coverage.sameSceneSamples>5&&report.movie.audioChannels===2&&
       report.movie.meanVolumeDb!==null&&report.movie.meanVolumeDb>-70&&report.coverage.maxPresentedFrameAgeMs<1500&&
-      report.coverage.transport.startCount===1&&report.coverage.transport.seekCount===0&&report.failures.length===0&&report.errors.length===0;
+      report.coverage.transport.startCount===1&&report.coverage.transport.seekCount===(clockOriginSeconds?1:0)&&report.failures.length===0&&report.errors.length===0;
     report.presentationPass=report.presentation.pass;
     report.installationProof={scope:'Measured integrated browser capture; missing authored verbs remain open',
       shipObserved:report.coverage.shipObserved,shipVisibleOnNormalFront:report.coverage.vessel.normalFrontOverlay,

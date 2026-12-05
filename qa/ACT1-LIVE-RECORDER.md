@@ -16,6 +16,8 @@ For an initial hardware check:
 ACT1_PILOT=1 ACT1_SECONDS=13 node qa/record-integrated-act1.cjs
 ```
 
+To reproduce the focused hardware check around the vessel transition, use `ACT1_PILOT=1 ACT1_SECONDS=12 ACT1_PILOT_START=58`. The receipt records the intentional pre-launch seek separately from the uninterrupted acceptance take.
+
 The default full action schedule starts the guided arrival, visits the island and West wall, returns to the standing view, triggers Bay E in the first roaming window, visits the East wall and returns for the handoff. Set `ACT1_SCHEDULE` to a local JSON file of `[seconds, CSS selector, label]` rows when a different approved camera path is needed.
 
-The recorder writes the MP4 and separate native screen timestamps, scene-composite timestamps, show state, frame mapping and machine receipt. The output video holds the most recent native frame if Chromium cannot supply a new one at the delivery cadence. The receipt reports the longest hold and native cadence. A pilot only proves the recording method. A full capture verifies transport and the events shown in its receipt. It does not turn a separate vessel witness into an in-room front ship animation or establish exhibition hardware performance.
+The recorder writes the MP4 and separate native screen timestamps, scene-composite timestamps, show state, frame mapping and machine receipt. It retains every native screen timestamp and writes JPEG payloads for frames selected by the delivery grid. The output video holds the most recent native frame if Chromium cannot supply a new one at the delivery cadence. The receipt reports the longest hold and native cadence. The full capture verifies the display transport and recorded in-room events. The physical exhibition equipment has its own test scope.
