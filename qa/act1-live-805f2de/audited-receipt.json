@@ -1,0 +1,158 @@
+{
+  "sourceCommit": "805f2def52f363797160affbb83836755a56b4e2",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002689) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "rawCapturePass": true,
+  "startUtc": "2026-12-05T18:53:17.745Z",
+  "firstShowSeconds": 0.27440000000074544,
+  "lastShowSeconds": 184.24760000000074,
+  "sampledElapsedSeconds": 184.25269995117188,
+  "uninterruptedAtOneTimes": true,
+  "samples": 608,
+  "maxShowClockErrorSeconds": 0.016300097655516765,
+  "handoffAt": 180.13130000000075,
+  "firstAndLastNativeEpoch": [
+    1796496797765.2358,
+    1796496981738.4429
+  ],
+  "nativeFrames": 4601,
+  "matchedSceneDraws": 29873,
+  "medianNativeIntervalMs": 42.422119140625,
+  "p95NativeIntervalMs": 42.458984375,
+  "maxNativeGapMs": 145.5439453125,
+  "maxDeliveryHoldMs": 109.605224609375,
+  "frontFilm": {
+    "samples": 608,
+    "p95AbsoluteDriftSeconds": 0.03233500000073164,
+    "maxAbsoluteDriftSeconds": 0.03323500000072599,
+    "programmaticMediaWrites": [
+      1,
+      1
+    ],
+    "nativeFrontFullyMapped": true
+  },
+  "archives": {
+    "opening": {
+      "A": "dome-c-upper",
+      "B": "annual-sea-ice-extent",
+      "C": "endurance-in-the-pack",
+      "D": "nimrod-survey-map",
+      "E": "james-caird-launch",
+      "F": "pine-island-before",
+      "G": "adelie-observation",
+      "H": "ronne-darlington"
+    },
+    "handoff": {
+      "A": "dome-c-upper",
+      "B": "annual-sea-ice-extent",
+      "C": "endurance-in-the-pack",
+      "D": "nimrod-survey-map",
+      "E": "james-caird-launch",
+      "F": "pine-island-before",
+      "G": "adelie-observation",
+      "H": "ronne-darlington"
+    }
+  },
+  "visitorBayE": {
+    "measuredAt": 121.84810000000074,
+    "lift": -0.004949066265882985,
+    "pulse": 0.4322687979009288,
+    "othersHeld": true
+  },
+  "calving": [
+    {
+      "part": "E-04-00",
+      "target": 130,
+      "vertexOnset": 130.36570000000074,
+      "linkedAt": 130.36570000000074,
+      "vertexProbe": [
+        "E-04-00",
+        0,
+        -0.01735377311706543,
+        -0.01735377311706543,
+        0
+      ],
+      "caption": "ILLUSTRATIVE · E · ICE RELEASE 1 OF 3",
+      "led": {
+        "id": "E-04-00",
+        "colour": "#c1eaff",
+        "intensity": 0.325
+      },
+      "water": 0.7383942281851265,
+      "hrtfPanners": 4
+    },
+    {
+      "part": "E-08-06",
+      "target": 134,
+      "vertexOnset": 134.30620000000073,
+      "linkedAt": 134.61540000000076,
+      "vertexProbe": [
+        "E-08-06",
+        0,
+        -0.030202031135559082,
+        -0.030202031135559082,
+        0
+      ],
+      "caption": "ILLUSTRATIVE · E · ICE RELEASE 2 OF 3",
+      "led": {
+        "id": "E-08-06",
+        "colour": "#43daeb",
+        "intensity": 0.475
+      },
+      "water": 1,
+      "hrtfPanners": 4
+    },
+    {
+      "part": "E-07-08",
+      "target": 138,
+      "vertexOnset": 138.26490000000075,
+      "linkedAt": 138.57410000000073,
+      "vertexProbe": [
+        "E-07-08",
+        0,
+        -0.031824350357055664,
+        -0.031824350357055664,
+        0
+      ],
+      "caption": "ILLUSTRATIVE · E · ICE RELEASE 3 OF 3",
+      "led": {
+        "id": "E-07-08",
+        "colour": "#8bb9ff",
+        "intensity": 0.55
+      },
+      "water": 1,
+      "hrtfPanners": 4
+    }
+  ],
+  "otherNodesHeldDuringCalving": true,
+  "vessel": {
+    "seamSeconds": 66.00810000000075,
+    "seamFractions": [
+      0.49475882352892514,
+      0.5052411764710749
+    ],
+    "berthSeconds": 83.01290000000076,
+    "berth": [
+      4.86,
+      0.865,
+      -6.86
+    ],
+    "visiblyOverlayedOnNormalFront": false
+  },
+  "movie": {
+    "file": "ANT-021_Act1_Live.mp4",
+    "sha256": "b69ca3edde295f92c8ea2fffecc2df790a4b2573e67e551e1ac666cc14febe0e",
+    "bytes": 26864412,
+    "containerSeconds": 184,
+    "width": 1280,
+    "height": 820,
+    "audioChannels": 2,
+    "audioEpochOffsetSeconds": -0.035800048828125,
+    "meanVolumeDb": -51.2,
+    "channelDifferenceDb": -52.2
+  },
+  "unexplainedErrors": [],
+  "failedRequests": [],
+  "captureObserverCleanupErrors": [],
+  "limitation": "The normal front shot contains the untouched approved film. The synchronized illustrative vessel is visible in the rear. A separate witness is required to inspect the illustrative front silhouette. Calving here is three restrained vertical releases.",
+  "verifiedPlaybackEvidence": true
+}

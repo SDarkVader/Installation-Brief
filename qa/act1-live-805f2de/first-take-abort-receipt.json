@@ -1,0 +1,241 @@
+{
+  "pilot": false,
+  "duration": 184,
+  "deliveryFps": 15,
+  "viewport": {
+    "width": 1280,
+    "height": 820
+  },
+  "renderDpr": 0.65,
+  "source": {
+    "app.js": {
+      "bytes": 79813,
+      "sha256": "e1077393e3579b78b1bedb1ab57387451bdda59fe4354bbbfc56e136fbd9c1d0"
+    },
+    "index.html": {
+      "bytes": 19509,
+      "sha256": "a9724fdd37629b8b25486d2125c7b2da7e8bd6a0c3e8a60e77ae3c9c0af5a123"
+    },
+    "style.css": {
+      "bytes": 16736,
+      "sha256": "de721c530cd30ca0ff6d1a8f124238e82ae2d45b023609d80560fcb2d93da83c"
+    },
+    "review-sound.js": {
+      "bytes": 13153,
+      "sha256": "6a14a7c4eb3b9c1b7cab804dbb6cbe3da874f7489bb8753e6191fb3c4ec5d6b2"
+    },
+    "articulated-sea.js": {
+      "bytes": 11061,
+      "sha256": "153db9b772c9e284eccd3a5382d323ccf57fb5d2a687d97a996b66ee8eea6b59"
+    },
+    "vertical-cells.js": {
+      "bytes": 28570,
+      "sha256": "875001f083987e23e5feaf54397885b26a7614593b84b85974ed7f516b8e126c"
+    },
+    "led-controls.js": {
+      "bytes": 26074,
+      "sha256": "e2d6c38e30238c6bef2223470d4fa1d793a8ce6ade0e3a79a57edee8f2f05dd7"
+    },
+    "trust-show-records.js": {
+      "bytes": 11506,
+      "sha256": "087e91df3e36dc4d570d8328e77b66e47d0bbcc1bdc998b641714c5fbf04cd6d"
+    },
+    "act1-vessel.js": {
+      "bytes": 10089,
+      "sha256": "65e577a08e28a24c3879dabe7930930272b3b5719d3beac729da8c82729e14c0"
+    },
+    "act1-calving.js": {
+      "bytes": 1809,
+      "sha256": "3104da9c529123db7cf19dc081367276f0a7bf1bcac3075bff93ed207ab88a6e"
+    },
+    "west-light-balance.js": {
+      "bytes": 5535,
+      "sha256": "edbc6e4532a382891bee9464807449e39288b0784aab91bb0f470144f7566c6f"
+    },
+    "ant021-model.00.bin": {
+      "bytes": 15728640,
+      "sha256": "59fa6b612572ea600a82e99a12b8bf3fce1c2717a41e8d0ce9c3ac03367bec1d"
+    },
+    "ant021-model.01.bin": {
+      "bytes": 14422704,
+      "sha256": "c65dd92d355c6763c837b6d0fb854c139cdfd245addab2e5d872d409a38234ab"
+    },
+    "media/ANT-021_Approved_Panorama_Slower_Approach.mp4": {
+      "bytes": 9036843,
+      "sha256": "b8dafefa0c2bc03ba037a6960060ae6ff0429d0ee99603f1308ea2f7f6aef7be"
+    }
+  },
+  "gitCommit": "805f2def52f363797160affbb83836755a56b4e2",
+  "platform": "win32",
+  "errors": [
+    "Native capture exceeded its 512 MiB / 6500-image budget"
+  ],
+  "actions": [
+    {
+      "at": 0.5,
+      "selector": "[data-review-tab=\"view\"]",
+      "label": "Open visitor views",
+      "sentMs": 1796496542275.3625,
+      "completedMs": 1796496542286.5283
+    },
+    {
+      "at": 2,
+      "selector": "#cam-arrival",
+      "label": "Guided arrival",
+      "sentMs": 1796496543782.849,
+      "completedMs": 1796496543791.1135
+    },
+    {
+      "at": 20,
+      "selector": "#cam-island",
+      "label": "Stop at central island",
+      "sentMs": 1796496561777.5789,
+      "completedMs": 1796496561789.6152
+    },
+    {
+      "at": 45,
+      "selector": "#cam-west",
+      "label": "See West wall lighting",
+      "sentMs": 1796496586775.0486,
+      "completedMs": 1796496586785.1926
+    },
+    {
+      "at": 96,
+      "selector": "#cam-visitor",
+      "label": "Return to standing view",
+      "sentMs": 1796496637780.3396,
+      "completedMs": 1796496637792.089
+    },
+    {
+      "at": 119,
+      "selector": "[data-review-tab=\"media\"]",
+      "label": "Open films and archive",
+      "sentMs": 1796496660784.757,
+      "completedMs": 1796496660801.1316
+    },
+    {
+      "at": 120.3,
+      "selector": ".bay-btn[data-bay=\"E\"]",
+      "label": "Select Bay E",
+      "sentMs": 1796496662074.5674,
+      "completedMs": 1796496662083.7874
+    },
+    {
+      "at": 121.2,
+      "selector": "#btn-zone-event",
+      "label": "Visitor triggers Bay E local event",
+      "sentMs": 1796496662976.0552,
+      "completedMs": 1796496662981.9995
+    },
+    {
+      "at": 154,
+      "selector": "[data-review-tab=\"view\"]",
+      "label": "Open visitor views",
+      "sentMs": 1796496695775.8147,
+      "completedMs": 1796496695783.4126
+    },
+    {
+      "at": 155,
+      "selector": "#cam-east",
+      "label": "See East wall lighting",
+      "sentMs": 1796496696775.0156,
+      "completedMs": 1796496696792.1992
+    },
+    {
+      "at": 171,
+      "selector": "#cam-visitor",
+      "label": "Return for phase handoff",
+      "sentMs": 1796496712780.2705,
+      "completedMs": 1796496712793.881
+    }
+  ],
+  "failures": [],
+  "observerSha256": "f2e7dce4dee8b9a712e4ceced9d1e447449e5bcfa9bb70ec25b5258a4b36fc20",
+  "stage": "live take running",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002689) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "audioPreflight": {
+    "label": "Headphones on",
+    "stream": true,
+    "context": "running"
+  },
+  "startEpochMs": 1796496541775.4,
+  "observedActions": [
+    {
+      "id": null,
+      "control": "Sound",
+      "observed": 1796496541289.1
+    },
+    {
+      "id": null,
+      "control": "Enable sound",
+      "observed": 1796496541294
+    },
+    {
+      "id": null,
+      "control": "Ice",
+      "observed": 1796496541484.3
+    },
+    {
+      "id": "show-run",
+      "control": "Play show",
+      "observed": 1796496541775.3
+    },
+    {
+      "id": null,
+      "control": "View",
+      "observed": 1796496542286.2
+    },
+    {
+      "id": "cam-arrival",
+      "control": "Arrival Walk (Play)",
+      "observed": 1796496543790.6
+    },
+    {
+      "id": "cam-island",
+      "control": "Central Oak Island",
+      "observed": 1796496561789.5
+    },
+    {
+      "id": "cam-west",
+      "control": "West fissure",
+      "observed": 1796496586782.9
+    },
+    {
+      "id": "cam-visitor",
+      "control": "Visitor Room",
+      "observed": 1796496637792.4
+    },
+    {
+      "id": null,
+      "control": "Films & archive",
+      "observed": 1796496660796.6
+    },
+    {
+      "id": null,
+      "control": "E",
+      "observed": 1796496662077.3
+    },
+    {
+      "id": "btn-zone-event",
+      "control": "Local Event: OFF",
+      "observed": 1796496662981.2
+    },
+    {
+      "id": null,
+      "control": "View",
+      "observed": 1796496695783.4
+    },
+    {
+      "id": "cam-east",
+      "control": "East Carved Wall (E01)",
+      "observed": 1796496696789.3
+    },
+    {
+      "id": "cam-visitor",
+      "control": "Visitor Room",
+      "observed": 1796496712794.3
+    }
+  ],
+  "capturePass": false,
+  "error": "AssertionError [ERR_ASSERTION]: Native frames did not bracket the take\n    at main (C:\\Users\\steve\\Documents\\ANT-021\\Act1_Capture_QA\\record-integrated-act1.cjs:378:12)"
+}
