@@ -1,7 +1,7 @@
 {
   "scope": "Exact native cliff POSITION, NORMAL and index buffers from the AGY GLB, processed through the production fracture adapter.",
   "sourceSha256": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1",
-  "adapterSha256": "da2634d5b93d3fc2932e7368c83a6bf8e1a00e8b4d546fd16781e74314154249",
+  "adapterSha256": "6ad76bffadef936984e20125b9da85dcef59056be9b65ae9665387cc72ad701c",
   "cells": 800,
   "bays": {
     "A": 100,
@@ -133,5 +133,34 @@
     ],
     "exactRestAtEnd": true
   },
+  "act1Releases": [
+    {
+      "id": "E-04-00",
+      "second": 130,
+      "showFrame": 3901,
+      "travelM": -0.043,
+      "colour": "#c1eaff",
+      "caption": "ILLUSTRATIVE · E · ICE RELEASE 1 OF 3",
+      "otherBaysStill": true
+    },
+    {
+      "id": "E-08-06",
+      "second": 134,
+      "showFrame": 4021,
+      "travelM": -0.05,
+      "colour": "#43daeb",
+      "caption": "ILLUSTRATIVE · E · ICE RELEASE 2 OF 3",
+      "otherBaysStill": true
+    },
+    {
+      "id": "E-07-08",
+      "second": 138,
+      "showFrame": 4141,
+      "travelM": -0.046,
+      "colour": "#8bb9ff",
+      "caption": "ILLUSTRATIVE · E · ICE RELEASE 3 OF 3",
+      "otherBaysStill": true
+    }
+  ],
   "limitation": "Scene-local analysis of live-rendered geometry. The browser renderer is checked separately. Physical actuation is outside this receipt."
 }

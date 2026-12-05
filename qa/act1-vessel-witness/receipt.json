@@ -1,0 +1,267 @@
+{
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "samples": [
+    {
+      "pose": {
+        "second": 65,
+        "frame": 1951,
+        "distance": -0.22,
+        "speed": 0.22000000000000003,
+        "alpha": 1,
+        "frontFraction": 1,
+        "rearFraction": 0,
+        "stage": "illustrative approach",
+        "rearPosition": [
+          2.8979999999999997,
+          0.865,
+          -6.86
+        ],
+        "chart": {
+          "u": 0.9704052641203043,
+          "v": 0.7249190938511327,
+          "point": [
+            0.7510418284599854,
+            0.865,
+            -2.0316607319851587
+          ],
+          "drawInNormalRoom": false
+        }
+      },
+      "native": {
+        "second": 65,
+        "frame": 1951,
+        "distance": -0.22,
+        "speed": 0.22000000000000003,
+        "alpha": 1,
+        "frontFraction": 1,
+        "rearFraction": 0,
+        "stage": "illustrative approach",
+        "rearPosition": [
+          2.8979999999999997,
+          0.865,
+          -6.86
+        ],
+        "chart": {
+          "u": 0.9704052641203043,
+          "v": 0.7249190938511327,
+          "point": [
+            0.7510418284599854,
+            0.865,
+            -2.0316607319851587
+          ],
+          "drawInNormalRoom": false
+        },
+        "available": true,
+        "rearVisible": false,
+        "normalFrontOverlay": false,
+        "classification": "Illustrative vessel and registration, advancing screen-right in both views.",
+        "approvedFilmRelation": "Independent scenic film. The baked boat is not the vessel in this cue.",
+        "exactPartCount": 8
+      },
+      "video": {
+        "time": 21.1022,
+        "paused": false,
+        "width": 1492,
+        "height": 620
+      },
+      "file": "show-65.jpg"
+    },
+    {
+      "pose": {
+        "second": 66,
+        "frame": 1981,
+        "distance": 0,
+        "speed": 0.22,
+        "alpha": 1,
+        "frontFraction": 0.5,
+        "rearFraction": 0.5,
+        "stage": "transfer",
+        "rearPosition": [
+          3.118,
+          0.865,
+          -6.86
+        ],
+        "chart": {
+          "u": 1,
+          "v": 0.7249190938511327,
+          "point": [
+            0.5800000000000001,
+            0.865,
+            -2.1700000000000004
+          ],
+          "drawInNormalRoom": false
+        }
+      },
+      "native": {
+        "second": 66,
+        "frame": 1981,
+        "distance": 0,
+        "speed": 0.22,
+        "alpha": 1,
+        "frontFraction": 0.5,
+        "rearFraction": 0.5,
+        "stage": "transfer",
+        "rearPosition": [
+          3.118,
+          0.865,
+          -6.86
+        ],
+        "chart": {
+          "u": 1,
+          "v": 0.7249190938511327,
+          "point": [
+            0.5800000000000001,
+            0.865,
+            -2.1700000000000004
+          ],
+          "drawInNormalRoom": false
+        },
+        "available": true,
+        "rearVisible": true,
+        "normalFrontOverlay": false,
+        "classification": "Illustrative vessel and registration, advancing screen-right in both views.",
+        "approvedFilmRelation": "Independent scenic film. The baked boat is not the vessel in this cue.",
+        "exactPartCount": 8
+      },
+      "video": {
+        "time": 21.204,
+        "paused": false,
+        "width": 1492,
+        "height": 620
+      },
+      "file": "show-66.jpg"
+    },
+    {
+      "pose": {
+        "second": 67,
+        "frame": 2011,
+        "distance": 0.22000000000000003,
+        "speed": 0.22000000000000003,
+        "alpha": 1,
+        "frontFraction": 0,
+        "rearFraction": 1,
+        "stage": "rear entry",
+        "rearPosition": [
+          3.338,
+          0.865,
+          -6.86
+        ],
+        "chart": {
+          "u": 1.0295947358796957,
+          "v": 0.7249190938511327,
+          "point": [
+            0.41484219260619737,
+            0.865,
+            -2.315313312585904
+          ],
+          "drawInNormalRoom": false
+        }
+      },
+      "native": {
+        "second": 67,
+        "frame": 2011,
+        "distance": 0.22000000000000003,
+        "speed": 0.22000000000000003,
+        "alpha": 1,
+        "frontFraction": 0,
+        "rearFraction": 1,
+        "stage": "rear entry",
+        "rearPosition": [
+          3.338,
+          0.865,
+          -6.86
+        ],
+        "chart": {
+          "u": 1.0295947358796957,
+          "v": 0.7249190938511327,
+          "point": [
+            0.41484219260619737,
+            0.865,
+            -2.315313312585904
+          ],
+          "drawInNormalRoom": false
+        },
+        "available": true,
+        "rearVisible": true,
+        "normalFrontOverlay": false,
+        "classification": "Illustrative vessel and registration, advancing screen-right in both views.",
+        "approvedFilmRelation": "Independent scenic film. The baked boat is not the vessel in this cue.",
+        "exactPartCount": 8
+      },
+      "video": {
+        "time": 21.2687,
+        "paused": false,
+        "width": 1492,
+        "height": 620
+      },
+      "file": "show-67.jpg"
+    },
+    {
+      "pose": {
+        "second": 83,
+        "frame": 2491,
+        "distance": 1.7420000000000004,
+        "speed": 0,
+        "alpha": 1,
+        "frontFraction": 0,
+        "rearFraction": 1,
+        "stage": "berthed",
+        "rearPosition": [
+          4.86,
+          0.865,
+          -6.86
+        ],
+        "chart": {
+          "u": 1.2343364995565005,
+          "v": 0.7249190938511327,
+          "point": [
+            -0.5447845259398569,
+            0.865,
+            -3.489939271665942
+          ],
+          "drawInNormalRoom": false
+        }
+      },
+      "native": {
+        "second": 83,
+        "frame": 2491,
+        "distance": 1.7420000000000004,
+        "speed": 0,
+        "alpha": 1,
+        "frontFraction": 0,
+        "rearFraction": 1,
+        "stage": "berthed",
+        "rearPosition": [
+          4.86,
+          0.865,
+          -6.86
+        ],
+        "chart": {
+          "u": 1.2343364995565005,
+          "v": 0.7249190938511327,
+          "point": [
+            -0.5447845259398569,
+            0.865,
+            -3.489939271665942
+          ],
+          "drawInNormalRoom": false
+        },
+        "available": true,
+        "rearVisible": true,
+        "normalFrontOverlay": false,
+        "classification": "Illustrative vessel and registration, advancing screen-right in both views.",
+        "approvedFilmRelation": "Independent scenic film. The baked boat is not the vessel in this cue.",
+        "exactPartCount": 8
+      },
+      "video": {
+        "time": 21.318,
+        "paused": false,
+        "width": 1492,
+        "height": 620
+      },
+      "file": "show-83.jpg"
+    }
+  ],
+  "errors": [],
+  "scope": "Exact GLTFLoader source geometry in an independent split witness. The approved movie continues on its own original surface. Normal room has no front overlay."
+}

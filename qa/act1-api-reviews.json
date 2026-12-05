@@ -1,0 +1,50 @@
+{
+  "credentialVerification": {
+    "model": "gpt-5-mini-2025-08-07",
+    "http_status": 200,
+    "request_id": "req_1ab1014cfe724ce9943a7b44220037ba",
+    "response_id": "resp_028fd13313423e35016b1459c88f2087d189f29d5a968062fc",
+    "usage": {
+      "input_tokens": 14,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 22,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 36
+    }
+  },
+  "apiAgents": [
+    {
+      "task": "clock",
+      "model": "gpt-6-luna",
+      "http_status": 201,
+      "request_id": "req_b7449a711ddc42df9f3442e2b3e97523",
+      "terminalEvent": "agent.session.turn.completed",
+      "usage": null,
+      "review": "**Assumptions:** The approved clip is 782 frames at 24 fps, so its duration is \\(782/24 = 32.5833\\) s. The scene clock advances independently at 30 fps, and the approved clip loops from frame 0. “1x handoff” means returning from detached or custom playback to scene-clock control at normal speed.\n\nRecommend a **frame-based drift guard**: derive the target approved-clip frame from scene time, wrap it modulo 782, and seek only when the decoded frame differs from target by more than one frame. Avoid continuous rate correction; it can create visible speed changes.\n\nOrder events so pause freezes the scene clock before pausing media; seek updates the scene clock, then aligns attached media; wrap updates scene time before aligning media. On 1x handoff, set rate to 1, align to the current scene-derived frame, then attach playback. Manual controls detach first; custom clips remain independent.\n\nHigh-risk cases: seek concurrent with wrap; pause during a pending seek; handoff while media is buffering; stale seek completion after detachment.\n\nAt 180 s: \\(180 \\times 24 = 4320\\); \\(4320 \\bmod 782 = 410\\). Expected film position: **frame 410 (zero-based), or 17.0833 s**."
+    },
+    {
+      "task": "acceptance",
+      "model": "gpt-6-luna",
+      "http_status": 201,
+      "request_id": "req_ad1ef989b1624aeda4ad0abaf5c14e8a",
+      "terminalEvent": "agent.session.turn.completed",
+      "usage": null,
+      "review": "Assumptions: the proof package can include the running exhibit, synchronized capture, and event logs; no specific metrics have been independently verified.\n\n- **One 180 s, 1× run:** Capture continuously from launch through the 03:00 phase handoff. Include a monotonic clock and renderer tick or frame IDs. This supports real-time duration; a video export’s stated length alone does not.\n- **Three views, one tick:** Show front, rear, and visitor views together, each tagged with the same renderer tick IDs. This demonstrates shared timing; separate recordings aligned later do not establish a common renderer tick.\n- **Actual stereo WebAudio:** Record the live output from the exhibit and show left/right channel activity during playback. A stereo file or split-channel video soundtrack does not prove the WebAudio graph produced it live.\n- **Archive action isolated to E:** Show the local archive action and its target E, then show that it completes before the global ice heave begins, with event timestamps or state markers. This supports ordering, not causal isolation by itself.\n- **Hull and transfer:** Show the illustrative native hull in the running scene and trace the shared scene path at transfer. This supports native rendering and path continuity; a matching cut or overlay in video does not."
+    }
+  ],
+  "wolfram": {
+    "screenRadiusM": 5.30356,
+    "screenDevelopedWidthM": 7.43375446546683,
+    "filmZeroBasedFrameAt180Seconds": 410,
+    "filmPositionAt180Seconds": 17.0833333333333
+  }
+}

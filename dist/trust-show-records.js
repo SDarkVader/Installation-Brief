@@ -12,18 +12,18 @@ const pineIslandRights = 'https://earthobservatory.nasa.gov/image-use-policy';
 
 export const TRUST_SHOW_RECORDS = Object.freeze({
   'dome-c-upper': {
-    id: 'dome-c-upper', bay: 'A', kind: 'DATA', title: 'Dome C ice core · upper interval',
+    id: 'dome-c-upper', bay: 'A', kind: 'DATA GRAPHIC', title: 'Dome C ice core · upper interval',
     date: '26 Nov 2007 dataset revision', credit: coreCredit, sourceUrl: source.core,
     caption: 'Dome C · deuterium sampled in bags 13–35 · EPICA / NOAA',
     note: 'Depth 6.60–18.70 m at sample bag tops. The date is the published dataset revision.',
-    image: null,
+    image: image('dome-c-upper.svg', 'Plot of 23 measured deuterium samples against 6.60 to 18.70 metres of core depth.'),
   },
   'dome-c-deeper': {
-    id: 'dome-c-deeper', bay: 'A', kind: 'DATA', title: 'Dome C ice core · deeper interval',
+    id: 'dome-c-deeper', bay: 'A', kind: 'DATA GRAPHIC', title: 'Dome C ice core · deeper interval',
     date: '26 Nov 2007 dataset revision', credit: coreCredit, sourceUrl: source.core,
     caption: 'Dome C · deuterium sampled in bags 130–152 · EPICA / NOAA',
     note: 'Depth 70.95–83.05 m. Both intervals share the same depth and isotope units.',
-    image: null,
+    image: image('dome-c-deeper.svg', 'Plot of 23 measured deuterium samples against 70.95 to 83.05 metres of core depth.'),
   },
   'annual-sea-ice-extent': {
     id: 'annual-sea-ice-extent', bay: 'B', kind: 'DATA GRAPHIC', title: 'Antarctic annual sea-ice maxima',
@@ -34,11 +34,12 @@ export const TRUST_SHOW_RECORDS = Object.freeze({
     image: image('extent.jpg', 'Two zero-based bars compare 18.71 million square kilometres with 16.96 million.'),
   },
   'endurance-in-the-pack': {
-    id: 'endurance-in-the-pack', bay: 'C', kind: 'ARCHIVE CATALOGUE', title: 'Endurance in the pack',
+    id: 'endurance-in-the-pack', bay: 'C', kind: 'ILLUSTRATIVE DIAGRAM + ARCHIVE CATALOGUE', title: 'Endurance in the pack',
     date: '1915', credit: 'Frank Hurley · National Library of Australia', sourceUrl: source.endurance,
-    caption: 'Endurance held in Weddell Sea ice · 1915 · Frank Hurley / NLA',
-    note: 'Follow the National Library of Australia link for the historical photograph.',
-    image: null,
+    caption: 'Illustrative diagram · Endurance in the Weddell Sea, 1915 · NLA catalogue',
+    note: 'The diagram is an original interpretation. The linked catalogue identifies Frank Hurley’s 1915 photograph.',
+    rightsUrl: 'https://commons.wikimedia.org/wiki/File:Endurance_trapped_in_pack_ice.jpg',
+    image: image('endurance-context-illustrative.svg', 'Illustrative diagram of Endurance held between plates of pack ice.'),
   },
   'base-a-radio-request': {
     id: 'base-a-radio-request', bay: 'C', kind: 'ARCHIVE CATALOGUE', title: 'A resupply request from Base A',
@@ -133,12 +134,17 @@ export const TRUST_SHOW_ZONES = Object.freeze({
   H: ['ronne-darlington', 'marsden-oral-history'],
 });
 
-export const TRUST_SHOW_OPENING = Object.freeze(['annual-sea-ice-extent', 'james-caird-launch']);
+export const TRUST_SHOW_FEATURED = Object.freeze(['annual-sea-ice-extent', 'james-caird-launch']);
+export const TRUST_SHOW_OPENING = Object.freeze([
+  ...TRUST_SHOW_FEATURED,
+  'dome-c-upper', 'endurance-in-the-pack', 'nimrod-survey-map',
+  'pine-island-before', 'adelie-observation', 'ronne-darlington',
+]);
 
 export const TRUST_SHOW_BEATS = Object.freeze([
   {
     phase: 'Orientation', start: 0, kind: 'ARCHIVE AND DATA',
-    caption: 'A crew launches a lifeboat. A century later, Antarctic sea ice is measured from above.',
+    caption: '1916 expedition photograph · 2023 sea-ice measurement · eight readings of one coast.',
     recordIds: TRUST_SHOW_OPENING,
   },
   {

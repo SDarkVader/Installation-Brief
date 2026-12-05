@@ -489,6 +489,7 @@ export function connectAgyVerticalCells(THREE, root, {up=AGY_ICE_TRAVEL.up,down=
     commit();
   }
   const lightColor=new THREE.Color();
+  const cueLighting=new Map();
   function setGlow(cell,color,intensity){
     const {glow}=cell.buffer;
     if (color !== null && color !== undefined) lightColor.set(color).multiplyScalar(intensity);
@@ -496,6 +497,21 @@ export function connectAgyVerticalCells(THREE, root, {up=AGY_ICE_TRAVEL.up,down=
     const end=cell.first+cell.size;
     for(let i=cell.first;i<end;i++) glow.setXYZ(i,lightColor.r,lightColor.g,lightColor.b);
     dirty.add(glow);
+  }
+  function setCueLights(choices){
+    const next=new Map(choices.filter(state=>byId.has(state.id)).map(state=>[state.id,state]));
+    for(const id of cueLighting.keys()){
+      if(next.has(id))continue;
+      cueLighting.delete(id);
+      if(held?.cell.id!==id)setGlow(byId.get(id),null,0);
+    }
+    for(const [id,light] of next){
+      const prior=cueLighting.get(id);
+      if(prior && prior.colour===light.colour && prior.intensity===light.intensity)continue;
+      cueLighting.set(id,light);
+      if(held?.cell.id!==id)setGlow(byId.get(id),light.colour,light.intensity);
+    }
+    commit();
   }
   function setOverride(id, requested){
     const selected=id ? byId.get(id) : null;
@@ -505,7 +521,8 @@ export function connectAgyVerticalCells(THREE, root, {up=AGY_ICE_TRAVEL.up,down=
     const originalOffset=held?.cell===selected ? held.originalOffset : activeOffsets.get(id)??0;
     if (held && held.cell!==selected){
       applyOffset(held.cell,held.originalOffset);
-      setGlow(held.cell,null,0);
+      const programmed=cueLighting.get(held.cell.id);
+      setGlow(held.cell,programmed?.colour??null,programmed?.intensity??0);
       held=null;
     }
     if (selected){
@@ -543,6 +560,7 @@ export function connectAgyVerticalCells(THREE, root, {up=AGY_ICE_TRAVEL.up,down=
   function status(){
     return {...controller.status(),sourceMesh:coast.name,sourceTriangleCount:prepared.sourceTriangleCount,
       clippedSourceArea:cells.reduce((area,cell)=>area+cell.sourceArea,0),
+      cueLights:[...cueLighting.values()],
       originalSurfaceCells:cells.filter(cell=>cell.fromOriginal).length,
       submergedInfillCells:cells.filter(cell=>!cell.fromOriginal).length,
       travelM:{up,down},waterlineM:waterline,bounds:prepared.bounds,solo,override:held?.cell.id??null,
@@ -580,5 +598,5 @@ export function connectAgyVerticalCells(THREE, root, {up=AGY_ICE_TRAVEL.up,down=
     light.set(colour).lerp(diffusedWhite,white).multiplyScalar(intensity);
   }
   const diffusedWhite=new THREE.Color('#fff4e5');
-  return {group,update,status,addresses:controller.addresses,hitCell,focus,setSolo,setOverride,proof,setPlanSeams,bayMotion,setBayLight};
+  return {group,update,status,addresses:controller.addresses,hitCell,focus,setSolo,setOverride,setCueLights,proof,setPlanSeams,bayMotion,setBayLight};
 }

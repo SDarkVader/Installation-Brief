@@ -5,6 +5,9 @@ import { createFrontVideoPreview, createMediaImporter, drawContainedVideo } from
 import { connectAgyVerticalCells } from './vertical-cells.js';
 import { connectArticulatedSea } from './articulated-sea.js';
 import { createWallWater, AGY_WATER_MOUNTS } from './wall-water.js';
+import { createWestLightBalance } from './west-light-balance.js';
+import { ACT1_VESSEL_SCORE, createAct1Vessel } from './act1-vessel.js';
+import { ACT1_CALVING_CUES, ACT1_CALVING_START, act1CalvingAt } from './act1-calving.js';
 import { createLedControls } from './led-controls.js';
 import { createReviewSound } from './review-sound.js';
 import { step } from './walk-logic.mjs';
@@ -20,7 +23,7 @@ const SHOW_PHASES = ['Orientation','Exploration','Interconnection','Reflection']
 const SHOW_STARTS = [0,180,540,960];
 const ROAM = [[120,180],[480,540],[900,960]];
 // Scenic coastal cues on the 30 fps show clock. The first is the original Act 1 slot.
-const SHOW_COAST_CUE_STARTS = [128,188,268,492,548,717,912,968,1085];
+const SHOW_COAST_CUE_STARTS = [ACT1_CALVING_START,188,268,492,548,717,912,968,1085];
 const ICE_CUES = [
   { id: 'heave', target: BAY_LETTERS, start: 1, height: .050, rise: 4.1, hold: 1.3, fall: 4, stagger: .7, pattern: 'shore' },
   { id: 'settle', target: BAY_LETTERS, start: 11.8, height: -.050, rise: 3.8, hold: 1.2, fall: 5.1, stagger: .9, pattern: 'fracture' },
@@ -42,7 +45,7 @@ const MOODS = {
 
 const CAMERA_PRESETS = {
   visitor: { label: 'Visitor Room', pos: [4.0, 1.59, -5.26], target: [4.32, 1.32, -7.02], fov: 58, ortho: false },
-  west_fissure: { label: 'West Fissure (f3811)', pos: [2.15, 1.54, -2.53], target: [0.68, 1.48, -3.30], fov: 46, ortho: false },
+  west_fissure: { label: 'West fissure', pos: [2.15, 1.54, -2.53], target: [0.68, 1.48, -3.30], fov: 46, ortho: false },
   east_e01: { label: 'East Carved Wall (E01)', pos: [5.20, 1.62, -5.29], target: [7.38, 1.55, -5.67], fov: 56, ortho: false },
   east_oak_station: { label: 'East Oak Station', pos: [5.35, 1.52, -3.15], target: [7.28, 1.25, -3.65], fov: 54, ortho: false },
   west_oak_station: { label: 'West Oak Station', pos: [2.65, 1.52, -4.25], target: [0.75, 1.25, -4.745], fov: 54, ortho: false },
@@ -121,7 +124,7 @@ const scene = new THREE.Scene();
 const planCamera = new THREE.OrthographicCamera(-1.65,1.65,.8,-.8,.01,20);
 planCamera.up.set(0,0,-1);
 const reviewSound = createReviewSound(byId('review-sound'));
-let roomRoot, ice, articulatedSea, wallWater, leds, captionRail;
+let roomRoot, ice, articulatedSea, wallWater, leds, captionRail, westBalance, act1Vessel;
 scene.background = new THREE.Color(MOODS.glacial.bgHex);
 
 const perspCamera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.03, 120);
@@ -246,6 +249,10 @@ const approvedFront = {
 };
 let approvedFrontFailed = false;
 let approvedFrontPlayRequest = null;
+let approvedFrontPlaybackBlocked = false;
+let approvedFrontManual = false;
+let showAnchor = { time: 0, at: 0 };
+const showJournal = { startEpochMs: null, startCount: 0, seekCount: 0 };
 
 function mediaSource(id) {
   return mediaImporter.get(id) ?? (id === 'front' && !approvedFrontFailed ? approvedFront : null);
@@ -294,7 +301,12 @@ const mediaImporter = createMediaImporter({
     if (id === 'front') {
       updateFrontPicture();
       if (source) approvedFrontVideo.pause();
-      else void playApprovedFront();
+      else {
+        approvedFrontManual = false;
+        approvedFrontPlaybackBlocked = false;
+        if (state.followShow) syncApprovedFront(true);
+        else void playApprovedFront();
+      }
     } else panoramaState.needsRedraw = true;
     if (!source) return;
     const invalidate = () => { if (id !== 'front') panoramaState.needsRedraw = true; };
@@ -330,7 +342,9 @@ function bindMediaSlot(id) {
 function playApprovedFront() {
   if (mediaSource('front') !== approvedFront || approvedFrontFailed) return;
   if (approvedFrontPlayRequest) return approvedFrontPlayRequest;
-  approvedFrontPlayRequest = approvedFrontVideo.play().catch(() => {
+  approvedFrontPlayRequest = approvedFrontVideo.play().catch(error => {
+    if (error.name === 'AbortError') return;
+    approvedFrontPlaybackBlocked = true;
     if (mediaSelector.value === 'front' && mediaSource('front') === approvedFront && !approvedFrontFailed) {
       mediaStatus.textContent = 'Approved panorama film · tap Play';
     }
@@ -338,8 +352,42 @@ function playApprovedFront() {
   return approvedFrontPlayRequest;
 }
 
+function showClockAt(now) {
+  return state.showRunning
+    ? Math.min(SHOW_LENGTH, showAnchor.time + Math.max(0, now - showAnchor.at) * state.showRate / 1000)
+    : state.showTime;
+}
+
+function approvedFrontTiming() {
+  const duration = approvedFront.duration;
+  if (!state.followShow || approvedFrontManual || mediaSource('front') !== approvedFront || !duration) return null;
+  const expected = state.showTime % duration;
+  const offset = approvedFrontVideo.currentTime - expected;
+  const drift = ((offset + duration * 1.5) % duration) - duration / 2;
+  return { expected, drift };
+}
+
+function syncApprovedFront(force = false) {
+  const timing = approvedFrontTiming();
+  if (!timing) return;
+  const video = approvedFrontVideo;
+  if (!state.showRunning && !video.paused) video.pause();
+  if (video.playbackRate !== state.showRate) video.playbackRate = state.showRate;
+  const circulating = state.showRunning && !force;
+  const error = circulating ? Math.abs(timing.drift) : Math.abs(video.currentTime - timing.expected);
+  if (!video.seeking && error > (circulating ? 1 / 12 : 1 / 48)) video.currentTime = timing.expected;
+  if (state.showRunning && video.paused && !video.seeking && !approvedFrontPlaybackBlocked) void playApprovedFront();
+}
+
+function takeManualFrontControl() {
+  approvedFrontManual = true;
+  approvedFrontPlaybackBlocked = false;
+  approvedFrontVideo.playbackRate = 1;
+}
+
 approvedFrontVideo.addEventListener('loadeddata', () => {
   updateFrontPicture();
+  syncApprovedFront(true);
   if (mediaSelector.value === 'front') readMediaControls();
 });
 approvedFrontVideo.addEventListener('error', () => {
@@ -358,15 +406,23 @@ for (const event of ['timeupdate', 'durationchange', 'play', 'pause', 'ended']) 
 mediaSelector.addEventListener('change', () => bindMediaSlot(mediaSelector.value));
 mediaPlay.addEventListener('click', () => {
   const id = mediaSelector.value;
-  if (mediaSource(id) === approvedFront) void playApprovedFront();
-  else void mediaImporter.play(id);
+  if (mediaSource(id) === approvedFront) {
+    takeManualFrontControl();
+    void playApprovedFront();
+  } else void mediaImporter.play(id);
 });
-mediaPause.addEventListener('click', () => mediaSource(mediaSelector.value)?.video.pause());
+mediaPause.addEventListener('click', () => {
+  const source = mediaSource(mediaSelector.value);
+  if (source === approvedFront) takeManualFrontControl();
+  source?.video.pause();
+});
 mediaSeek.addEventListener('input', () => {
   const id = mediaSelector.value;
   const time = Number(mediaSeek.value);
-  if (mediaSource(id) === approvedFront) approvedFrontVideo.currentTime = time;
-  else mediaImporter.seek(id, time);
+  if (mediaSource(id) === approvedFront) {
+    takeManualFrontControl();
+    approvedFrontVideo.currentTime = time;
+  } else mediaImporter.seek(id, time);
   if (id !== 'front') panoramaState.needsRedraw = true;
 });
 window.addEventListener('pagehide', event => {
@@ -454,7 +510,7 @@ function updateTrustBeat(phase, seconds) {
   panoramaState.needsRedraw = true;
 }
 
-function updateShowTransport() {
+function updateShowTransport(forceFront = false) {
   const seconds = state.showTime;
   const phase = SHOW_STARTS.findLastIndex(start => seconds >= start);
   const stamp = String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(Math.floor(seconds % 60)).padStart(2,'0');
@@ -472,12 +528,18 @@ function updateShowTransport() {
     const coastStart = SHOW_COAST_CUE_STARTS.findLast(start => start <= seconds);
     state.cueFrame = coastStart === undefined ? CUE_FIRST : Math.min(CUE_LAST,CUE_FIRST + (seconds - coastStart) * 30);
     applyArticulationState();
+    syncApprovedFront(forceFront);
   }
 }
 
 function useLocalCue() {
   if (!state.followShow) return;
+  state.showTime = showClockAt(performance.now());
   state.followShow = state.showRunning = false;
+  if (!approvedFrontManual) {
+    approvedFrontVideo.playbackRate = 1;
+    void playApprovedFront();
+  }
   updateShowTransport();
 }
 
@@ -531,6 +593,7 @@ function updateCaptionRail(text) {
 function updateCoastMotion(now, force = false) {
   if (!ice) return;
   const elapsed = cueSeconds();
+  const calving = state.followShow && !state.isolated ? act1CalvingAt(state.showTime) : null;
   const visiting = [];
   for (const bay of BAY_LETTERS) {
     const zone = panoramaState.zones[bay];
@@ -549,7 +612,9 @@ function updateCoastMotion(now, force = false) {
     }
   }
   if (!force && elapsed === lastCoastMotion.elapsed && !visiting.length && !lastCoastMotion.visitorActive) return;
-  ice.update({ elapsed, epoch: 0 }, state.isolated ? [] : [...ICE_CUES, ...visiting]);
+  const timed = calving ? ACT1_CALVING_CUES : ICE_CUES;
+  ice.update({ elapsed, epoch: 0 }, state.isolated ? [] : [...timed, ...visiting]);
+  ice.setCueLights(calving?.lights ?? []);
   lastCoastMotion = { elapsed, visitorActive: visiting.length > 0 };
 
   for (const bay of BAY_LETTERS) {
@@ -558,7 +623,8 @@ function updateCoastMotion(now, force = false) {
     const age = zone.eventStartedAt === null ? Infinity : (now - zone.eventStartedAt) / 1000;
     const visitorPulse = state.isolated || !zone.localEvent ? 0 : smoothstep01(age / 1.2) * (1 - smoothstep01((age - 2.2) / 3.45));
     const lift = state.isolated ? 0 : ice.bayMotion(bay);
-    const pulse = Math.max(visitorPulse * .8, THREE.MathUtils.clamp(Math.abs(lift) / .038, 0, 1));
+    const releasePulse = bay === 'E' ? (calving?.waterPulse ?? 0) * .84 : 0;
+    const pulse = Math.max(visitorPulse * .8, releasePulse, THREE.MathUtils.clamp(Math.abs(lift) / .038, 0, 1));
     if (lift !== response.lift || pulse !== response.pulse) {
       panoramaState.needsRedraw = true;
     }
@@ -587,19 +653,21 @@ function updateCoastLook(now) {
 function applyArticulationState() {
   const elapsed = cueSeconds();
   updateCoastMotion(performance.now(), true);
+  const calving = state.followShow && !state.isolated ? act1CalvingAt(state.showTime) : null;
   const stage = elapsed < 1 || elapsed >= 23.5 ? 'REST' : elapsed < 11.8 ? 'LIFT' : 'SETTLE';
   const f = Math.round(state.cueFrame);
   cueTimeLabel.textContent = `${elapsed.toFixed(1)} s`;
   captionTc.textContent = `f=${f} · 30 fps`;
   sliderCueFrame.value = String(f);
-  captionPhasePill.textContent = state.isolated ? 'ISOLATED' : stage;
+  captionPhasePill.textContent = state.isolated ? 'ISOLATED' : calving ? 'CALVING' : stage;
   captionPhasePill.className = 'phase-pill ' + (state.isolated ? 'isolated' : stage === 'REST' ? 'intact' : 'surge');
   captionText.textContent = state.isolated
     ? `ILLUSTRATIVE · ${state.isolated} · VERTICAL TRAVEL ONLY`
-    : 'ILLUSTRATIVE ICE FIELD · ' + (stage === 'LIFT' ? 'A–H HEAVE' : stage === 'SETTLE' ? 'A–H SETTLE' : 'A–H AT REST');
+    : calving?.caption ?? ('ILLUSTRATIVE ICE FIELD · ' + (stage === 'LIFT' ? 'A–H HEAVE' : stage === 'SETTLE' ? 'A–H SETTLE' : 'A–H AT REST'));
   const archiveRecord = state.selectedBay ? activeRecord(state.selectedBay) : null;
-  updateCaptionRail(stage === 'REST' && !state.isolated
-    ? (archiveRecord?.caption ?? panoramaState.beat?.caption ?? captionText.textContent)
+  const vesselPassage = state.followShow && state.showTime >= 65 && state.showTime < 86;
+  updateCaptionRail(stage === 'REST' && !state.isolated && !calving
+    ? (vesselPassage ? ACT1_VESSEL_SCORE.caption : archiveRecord?.caption ?? panoramaState.beat?.caption ?? captionText.textContent)
     : captionText.textContent);
 }
 
@@ -748,6 +816,7 @@ function applyLightingState() {
       mat.emissiveIntensity = state.fissureLightsOn ? 0.24 * moodSpec.wallMul * pct : 0.0;
     }
   }
+  westBalance?.apply({colour:moodSpec.wallHex,level:state.fissureLightsOn ? pct * moodSpec.wallMul : 0});
 
   for (const kl of sceneHandles.roomKhrLights) {
     kl.intensity = kl.userData.baseIntensity * (0.75 + 0.35 * pct);
@@ -1057,6 +1126,8 @@ async function loadSceneGlb() {
     scene.attach(ice.group);
     articulatedSea = connectArticulatedSea(THREE,root);
     wallWater = createWallWater(THREE,scene,{mounts:AGY_WATER_MOUNTS,wallRoot:root});
+    westBalance = createWestLightBalance(THREE,root,sceneHandles.wallLights);
+    act1Vessel = createAct1Vessel(THREE,{root});
     applyLightingState();
     leds = attachRoomLighting();
     applyLightingState();
@@ -1522,12 +1593,21 @@ sliderCueFrame.addEventListener('input', () => {
 });
 byId('show-run').addEventListener('click', () => {
   if (state.isolated) isolateCell(null);
+  const now = performance.now();
+  state.showTime = showClockAt(now);
   if (state.showTime >= SHOW_LENGTH) state.showTime = 0;
   state.followShow = true;
   state.cuePlaying = false;
   btnCuePlay.classList.remove('active');
   state.showRunning = !state.showRunning;
-  updateShowTransport();
+  if (state.showRunning) {
+    showAnchor = { time: state.showTime, at: now };
+    showJournal.startEpochMs = performance.timeOrigin + now;
+    showJournal.startCount += 1;
+  }
+  approvedFrontManual = false;
+  approvedFrontPlaybackBlocked = false;
+  updateShowTransport(true);
 });
 byId('show-time').addEventListener('input',event => {
   if (state.isolated) isolateCell(null);
@@ -1536,9 +1616,17 @@ byId('show-time').addEventListener('input',event => {
   btnCuePlay.classList.remove('active');
   state.showRunning = false;
   state.showTime = Number(event.target.value);
-  updateShowTransport();
+  showJournal.seekCount += 1;
+  approvedFrontManual = false;
+  updateShowTransport(true);
 });
-byId('show-rate').addEventListener('change',event => { state.showRate = Number(event.target.value); });
+byId('show-rate').addEventListener('change',event => {
+  const now = performance.now();
+  state.showTime = showClockAt(now);
+  showAnchor = { time: state.showTime, at: now };
+  state.showRate = Number(event.target.value);
+  if (state.followShow) updateShowTransport(true);
+});
 byId('btn-fullscreen').addEventListener('click',async () => {
   if (document.fullscreenElement) await document.exitFullscreen?.().catch(() => {});
   else await document.documentElement.requestFullscreen?.().catch(() => {});
@@ -1687,7 +1775,7 @@ function animate(now) {
   }
 
   if (state.showRunning) {
-    state.showTime = Math.min(SHOW_LENGTH,state.showTime + elapsed * state.showRate);
+    state.showTime = showClockAt(now);
     if (state.showTime >= SHOW_LENGTH) state.showRunning = false;
     updateShowTransport();
   }
@@ -1715,6 +1803,8 @@ function animate(now) {
 
   updateWater(dt);
   leds?.update(dt);
+  westBalance?.update();
+  act1Vessel?.update(state.followShow ? state.showTime : ACT1_VESSEL_SCORE.rear.berthSecond,{enabled:!state.iceOnly});
   if (activeCamera !== planCamera) controls.update();
   reviewSound.update(activeCamera,state);
   renderer.render(scene,activeCamera);
@@ -1725,9 +1815,11 @@ window.ant021Review = Object.freeze({
     return {
       loaded:state.loaded, preset:state.activePreset, iceOnly:state.iceOnly, isolated:state.isolated,
       selectedCell:cellPicker.value, tempo:state.tempo, cueFrame:state.cueFrame,
-      show:{seconds:state.showTime, phase:SHOW_PHASES[state.showPhase],rate:state.showRate,running:state.showRunning},
+      show:{seconds:state.showTime, phase:SHOW_PHASES[state.showPhase],rate:state.showRate,running:state.showRunning,...showJournal},
       roomVisible:roomRoot?.visible, scenePosition:activeCamera.position.toArray(), cameraType:activeCamera.type,
-      ice:ice?.status(), water:wallWater?.status(), led:leds?.getState?.(),
+      ice:ice?.status(), water:wallWater?.status(), led:leds?.getState?.(), westLight:westBalance?.status(),
+      vessel:act1Vessel?.status(),
+      calving:state.followShow ? act1CalvingAt(state.showTime) : null,
       coast:structuredClone(coastBays), sea:articulatedSea?.status(),
       records:Object.fromEntries(BAY_LETTERS.map(bay => [bay,activeRecord(bay)?.id ?? null])),
       media:Object.fromEntries(['master',...BAY_LETTERS].map(id => {
@@ -1742,6 +1834,7 @@ window.ant021Review = Object.freeze({
         duration:mediaSource('front')?.duration ?? null, rate:mediaSource('front')?.video.playbackRate ?? 1,
         width:mediaSource('front')?.video.videoWidth ?? 0,height:mediaSource('front')?.video.videoHeight ?? 0,
         paused:mediaSource('front')?.video.paused ?? true,
+        transport:approvedFrontTiming(),
         mappedWithoutFlip:sceneHandles.frontPicture?.material?.map?.flipY === false
       }
     };

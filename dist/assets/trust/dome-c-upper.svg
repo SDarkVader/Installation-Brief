@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="465" viewBox="0 0 640 465" role="img" aria-labelledby="name desc">
+  <title id="name">Dome C · upper core</title>
+  <desc id="desc">Twenty-three deuterium observations from published EPICA bags 13 to 35. Values in per mille relative to SMOW, drawn against sample bag-top depth in metres.</desc>
+  <defs>
+    <radialGradient id="ink" cx="50%" cy="49%" r="78%">
+      <stop stop-color="#0b2330" stop-opacity=".98"/>
+      <stop offset=".76" stop-color="#0b1e2d" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#0b1e2d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="465" fill="url(#ink)"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="62" y="76" fill="#f3f8fa" font-size="52" font-weight="750">Dome C · upper core</text>
+    <text x="62" y="119" fill="#76ecfc" font-size="25" font-weight="650" letter-spacing=".6">DEUTERIUM δD · ‰ SMOW</text>
+    <path d="M 143 159 V 316 H 581" fill="none" stroke="#90a9b4" stroke-width="2.5"/>
+    <g fill="#dcebf1" font-size="25" stroke="#90a9b4" stroke-width="1.4" paint-order="stroke"><path d="M 135 159 h 8"/><text x="128" y="166" text-anchor="end">−380</text><path d="M 135 237.5 h 8"/><text x="128" y="244.5" text-anchor="end">−400</text><path d="M 135 316 h 8"/><text x="128" y="323" text-anchor="end">−420</text></g>
+    <polyline points="143.000,201.782 162.909,179.018 182.818,150.365 202.727,214.343 222.636,232.397 242.545,221.407 262.455,221.407 282.364,234.753 302.273,203.745 322.182,235.537 342.091,248.882 362.000,213.557 381.909,232.005 401.818,197.465 421.727,215.912 441.636,239.463 461.545,251.630 481.455,210.418 501.364,280.282 521.273,212.380 541.182,202.568 561.091,205.707 581.000,222.978" fill="none" stroke="#76ecfc" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <g fill="#76ecfc"><circle cx="143.000" cy="201.782" r="3.6"/><circle cx="162.909" cy="179.018" r="3.6"/><circle cx="182.818" cy="150.365" r="3.6"/><circle cx="202.727" cy="214.343" r="3.6"/><circle cx="222.636" cy="232.397" r="3.6"/><circle cx="242.545" cy="221.407" r="3.6"/><circle cx="262.455" cy="221.407" r="3.6"/><circle cx="282.364" cy="234.753" r="3.6"/><circle cx="302.273" cy="203.745" r="3.6"/><circle cx="322.182" cy="235.537" r="3.6"/><circle cx="342.091" cy="248.882" r="3.6"/><circle cx="362.000" cy="213.557" r="3.6"/><circle cx="381.909" cy="232.005" r="3.6"/><circle cx="401.818" cy="197.465" r="3.6"/><circle cx="421.727" cy="215.912" r="3.6"/><circle cx="441.636" cy="239.463" r="3.6"/><circle cx="461.545" cy="251.630" r="3.6"/><circle cx="481.455" cy="210.418" r="3.6"/><circle cx="501.364" cy="280.282" r="3.6"/><circle cx="521.273" cy="212.380" r="3.6"/><circle cx="541.182" cy="202.568" r="3.6"/><circle cx="561.091" cy="205.707" r="3.6"/><circle cx="581.000" cy="222.978" r="3.6"/></g>
+    <g fill="#eef5f7" font-size="24" font-weight="650">
+      <text x="143" y="354">6.60 m</text>
+      <text x="581" y="354" text-anchor="end">18.70 m</text>
+    </g>
+    <text x="62" y="407" fill="#d0e2eb" font-size="20" font-weight="650">EPICA / NOAA · BAGS 13–35 · 2007 DATASET</text>
+  </g>
+</svg>
