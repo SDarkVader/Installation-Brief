@@ -1,0 +1,189 @@
+/* Opt-in layout for the hosted Complete Room page. */
+#app {
+  --room-default-rail-width: 326px;
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "room splitter controls";
+  grid-template-columns: minmax(0, 1fr) var(--view-splitter-width, 10px) minmax(0, var(--view-rail-width, var(--room-default-rail-width)));
+  grid-template-rows: 64px minmax(0, 1fr);
+  row-gap: 4px;
+  width: 100%;
+  height: 100dvh;
+  padding: 12px;
+  overflow: hidden;
+}
+
+#app > #viewport {
+  grid-area: room;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+#app > .topbar {
+  grid-area: header;
+  position: relative;
+  inset: auto;
+}
+
+#app > .view-splitter {
+  grid-area: splitter;
+  min-width: 0;
+  min-height: 0;
+}
+
+#app > #control-rail {
+  grid-area: controls;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  container: room-controls / inline-size;
+}
+
+#control-rail > * {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  #app {
+    --room-default-rail-width: clamp(150px, 42vw, 220px);
+    --view-splitter-width: 14px;
+    grid-template-rows: 104px minmax(0, 1fr);
+    padding: 4px;
+  }
+
+  #app > .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .topbar .brand-cluster {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .topbar .brand-tag {
+    padding: 3px 4px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .topbar .brand-titles h1 {
+    max-width: none;
+    font-size: 11px;
+    line-height: 1.15;
+  }
+
+  .topbar .status-line {
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  .topbar .top-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: clamp(155px, 50vw, 230px);
+  }
+
+  .topbar .top-actions .btn {
+    display: grid;
+    place-content: center;
+    min-height: 30px;
+    padding: 2px 3px;
+    font-size: 10px;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+
+  .topbar .top-actions .badge {
+    justify-self: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0 3px;
+    font-size: 8px;
+  }
+
+  .topbar .caption-hud {
+    grid-column: 1 / -1;
+  }
+
+  #app > #control-rail {
+    gap: 6px;
+    padding: 0 2px 2px;
+  }
+}
+
+@container room-controls (max-width: 245px) {
+  #control-rail #review-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    padding: 4px;
+  }
+
+  #control-rail #review-tabs .btn {
+    min-height: 36px;
+    font-size: 11px;
+  }
+
+  #control-rail .panel-card {
+    gap: 7px;
+    padding: 7px;
+    overflow-wrap: anywhere;
+  }
+
+  #control-rail :is(.panel-head, .row-between) {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  #control-rail .btn {
+    min-width: 0;
+    padding-inline: 4px;
+    white-space: normal;
+  }
+
+  #control-rail :is(select, input) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #control-rail input[type="range"] {
+    margin-inline: 0;
+  }
+
+  #control-rail :is(.btn-grid.cols-2, .mood-grid, .phase-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  #control-rail .btn-row-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  #control-rail .walk-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  #control-rail .bay-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  #control-rail :is(.room-lighting-grid, .automation-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

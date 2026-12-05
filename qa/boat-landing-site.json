@@ -18,5 +18,5 @@
   ],
   "viewerSha256": "664500f34238cca94f400b648ce1d074a409c39cad95be6f7c5568d364c07f4b",
   "glbSha256": "6a68ccb6603e40c84fa56f319365deeabdb2c9d76ca8956d08849078651a909c",
-  "interactionVerification": "../blender/act1-blendstra/shallow-bay-review/viewer/evidence/browser-receipt.json"
+  "interactionVerification": "https://github.com/SDarkVader/Installation-Brief/blob/306ae971457221fbb22f1fa8c168cfa1218ea537/blender/act1-blendstra/shallow-bay-review/viewer/evidence/browser-receipt.json"
 }

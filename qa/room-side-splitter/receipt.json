@@ -1,0 +1,1109 @@
+{
+  "scope": "Host-shaped Complete Room rendered locally in Cloud Linux Chromium. No hosted site mutation.",
+  "layoutAssetSha256": {
+    "room-side-rail.css": "bd64c213d6d7eed8d36c8fa9903ae321a1b0ff0ebfcec7dce51daf683868118e",
+    "view-splitter.css": "f4fb1e089b5d3b21158212519db30d82586281eb9d2af648d2c204e56ef127e1",
+    "view-splitter.mjs": "0beb35b06ad758eda265e50b82fcac560a2b40dc44be3eb41a9414682519e398",
+    "room-side-splitter.mjs": "7e19ebca8ffa0c8af8547928ab8e9c058819903122f48d6da18a09451c7c9ed6",
+    "vtx-console.css": "170551d803e40379c326724fc0321b70f73e921007dae9b9377ad86e4856917b"
+  },
+  "phoneLive": [
+    {
+      "width": 360,
+      "height": 640,
+      "input": "CDP touch and keyboard",
+      "initial": {
+        "viewport": [
+          360,
+          640
+        ],
+        "canvas": [
+          4,
+          112,
+          186.8125,
+          524
+        ],
+        "content": [
+          187,
+          524
+        ],
+        "backing": [
+          187,
+          524
+        ],
+        "divider": [
+          190.8125,
+          112,
+          14,
+          524
+        ],
+        "rail": [
+          204.8125,
+          112,
+          151.1875,
+          524
+        ],
+        "header": [
+          4,
+          4,
+          352,
+          104
+        ],
+        "brand": [
+          10,
+          14.859375,
+          156,
+          59.28125
+        ],
+        "caption": [
+          10,
+          83,
+          340,
+          19
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          145,
+          151,
+          193
+        ],
+        "theme": "vtx-console"
+      },
+      "dragged": {
+        "viewport": [
+          360,
+          640
+        ],
+        "canvas": [
+          4,
+          112,
+          145,
+          524
+        ],
+        "content": [
+          145,
+          524
+        ],
+        "backing": [
+          145,
+          524
+        ],
+        "divider": [
+          149,
+          112,
+          14,
+          524
+        ],
+        "rail": [
+          163,
+          112,
+          193,
+          524
+        ],
+        "header": [
+          4,
+          4,
+          352,
+          104
+        ],
+        "brand": [
+          10,
+          14.859375,
+          156,
+          59.28125
+        ],
+        "caption": [
+          10,
+          83,
+          340,
+          19
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          145,
+          193,
+          193
+        ],
+        "theme": "vtx-console"
+      },
+      "atMin": {
+        "viewport": [
+          360,
+          640
+        ],
+        "canvas": [
+          4,
+          112,
+          193,
+          524
+        ],
+        "content": [
+          193,
+          524
+        ],
+        "backing": [
+          193,
+          524
+        ],
+        "divider": [
+          197,
+          112,
+          14,
+          524
+        ],
+        "rail": [
+          211,
+          112,
+          145,
+          524
+        ],
+        "header": [
+          4,
+          4,
+          352,
+          104
+        ],
+        "brand": [
+          10,
+          14.859375,
+          156,
+          59.28125
+        ],
+        "caption": [
+          10,
+          83,
+          340,
+          19
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          145,
+          145,
+          193
+        ],
+        "theme": "vtx-console"
+      },
+      "atMax": {
+        "viewport": [
+          360,
+          640
+        ],
+        "canvas": [
+          4,
+          112,
+          145,
+          524
+        ],
+        "content": [
+          145,
+          524
+        ],
+        "backing": [
+          145,
+          524
+        ],
+        "divider": [
+          149,
+          112,
+          14,
+          524
+        ],
+        "rail": [
+          163,
+          112,
+          193,
+          524
+        ],
+        "header": [
+          4,
+          4,
+          352,
+          104
+        ],
+        "brand": [
+          10,
+          14.859375,
+          156,
+          59.28125
+        ],
+        "caption": [
+          10,
+          83,
+          340,
+          19
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          145,
+          193,
+          193
+        ],
+        "theme": "vtx-console"
+      },
+      "final": {
+        "viewport": [
+          360,
+          640
+        ],
+        "canvas": [
+          4,
+          112,
+          157,
+          524
+        ],
+        "content": [
+          157,
+          524
+        ],
+        "backing": [
+          157,
+          524
+        ],
+        "divider": [
+          161,
+          112,
+          14,
+          524
+        ],
+        "rail": [
+          175,
+          112,
+          181,
+          524
+        ],
+        "header": [
+          4,
+          4,
+          352,
+          104
+        ],
+        "brand": [
+          10,
+          14.859375,
+          156,
+          59.28125
+        ],
+        "caption": [
+          10,
+          83,
+          340,
+          19
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          145,
+          181,
+          193
+        ],
+        "theme": "vtx-console"
+      },
+      "scrolled": 853,
+      "tabs": [
+        "view",
+        "ice",
+        "water",
+        "light",
+        "media",
+        "sound",
+        "automation"
+      ],
+      "cellSound": {
+        "option": "boots-on-snow",
+        "previewEnabled": true
+      }
+    },
+    {
+      "width": 390,
+      "height": 664,
+      "input": "CDP touch and keyboard",
+      "initial": {
+        "viewport": [
+          390,
+          664
+        ],
+        "canvas": [
+          4,
+          112,
+          204.203125,
+          548
+        ],
+        "content": [
+          204,
+          548
+        ],
+        "backing": [
+          204,
+          548
+        ],
+        "divider": [
+          208.203125,
+          112,
+          14,
+          548
+        ],
+        "rail": [
+          222.203125,
+          112,
+          163.796875,
+          548
+        ],
+        "header": [
+          4,
+          4,
+          382,
+          104
+        ],
+        "brand": [
+          10,
+          14.859375,
+          171,
+          59.28125
+        ],
+        "caption": [
+          10,
+          83,
+          370,
+          19
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          145,
+          164,
+          223
+        ],
+        "theme": "vtx-console"
+      },
+      "dragged": {
+        "viewport": [
+          390,
+          664
+        ],
+        "canvas": [
+          4,
+          112,
+          155,
+          548
+        ],
+        "content": [
+          155,
+          548
+        ],
+        "backing": [
+          155,
+          548
+        ],
+        "divider": [
+          159,
+          112,
+          14,
+          548
+        ],
+        "rail": [
+          173,
+          112,
+          213,
+          548
+        ],
+        "header": [
+          4,
+          4,
+          382,
+          104
+        ],
+        "brand": [
+          10,
+          14.859375,
+          171,
+          59.28125
+        ],
+        "caption": [
+          10,
+          83,
+          370,
+          19
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          145,
+          213,
+          223
+        ],
+        "theme": "vtx-console"
+      },
+      "atMin": {
+        "viewport": [
+          390,
+          664
+        ],
+        "canvas": [
+          4,
+          112,
+          223,
+          548
+        ],
+        "content": [
+          223,
+          548
+        ],
+        "backing": [
+          223,
+          548
+        ],
+        "divider": [
+          227,
+          112,
+          14,
+          548
+        ],
+        "rail": [
+          241,
+          112,
+          145,
+          548
+        ],
+        "header": [
+          4,
+          4,
+          382,
+          104
+        ],
+        "brand": [
+          10,
+          14.859375,
+          171,
+          59.28125
+        ],
+        "caption": [
+          10,
+          83,
+          370,
+          19
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          145,
+          145,
+          223
+        ],
+        "theme": "vtx-console"
+      },
+      "atMax": {
+        "viewport": [
+          390,
+          664
+        ],
+        "canvas": [
+          4,
+          112,
+          145,
+          548
+        ],
+        "content": [
+          145,
+          548
+        ],
+        "backing": [
+          145,
+          548
+        ],
+        "divider": [
+          149,
+          112,
+          14,
+          548
+        ],
+        "rail": [
+          163,
+          112,
+          223,
+          548
+        ],
+        "header": [
+          4,
+          4,
+          382,
+          104
+        ],
+        "brand": [
+          10,
+          14.859375,
+          171,
+          59.28125
+        ],
+        "caption": [
+          10,
+          83,
+          370,
+          19
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          145,
+          223,
+          223
+        ],
+        "theme": "vtx-console"
+      },
+      "final": {
+        "viewport": [
+          390,
+          664
+        ],
+        "canvas": [
+          4,
+          112,
+          157,
+          548
+        ],
+        "content": [
+          157,
+          548
+        ],
+        "backing": [
+          157,
+          548
+        ],
+        "divider": [
+          161,
+          112,
+          14,
+          548
+        ],
+        "rail": [
+          175,
+          112,
+          211,
+          548
+        ],
+        "header": [
+          4,
+          4,
+          382,
+          104
+        ],
+        "brand": [
+          10,
+          14.859375,
+          171,
+          59.28125
+        ],
+        "caption": [
+          10,
+          83,
+          370,
+          19
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          145,
+          211,
+          223
+        ],
+        "theme": "vtx-console"
+      },
+      "scrolled": 829,
+      "tabs": [
+        "view",
+        "ice",
+        "water",
+        "light",
+        "media",
+        "sound",
+        "automation"
+      ],
+      "cellSound": {
+        "option": "boots-on-snow",
+        "previewEnabled": true
+      }
+    }
+  ],
+  "desktopLayoutPreflight": {
+    "width": 1280,
+    "height": 800,
+    "input": "mouse",
+    "before": {
+      "canvas": [
+        12,
+        80,
+        920,
+        708
+      ],
+      "handle": [
+        932,
+        80,
+        10,
+        708
+      ],
+      "rail": [
+        942,
+        80,
+        326,
+        708
+      ],
+      "head": [
+        12,
+        12,
+        1256,
+        64
+      ]
+    },
+    "after": {
+      "canvas": [
+        12,
+        80,
+        845,
+        708
+      ],
+      "handle": [
+        857,
+        80,
+        10,
+        708
+      ],
+      "rail": [
+        867,
+        80,
+        401,
+        708
+      ],
+      "head": [
+        12,
+        12,
+        1256,
+        64
+      ]
+    },
+    "min": {
+      "canvas": [
+        12,
+        80,
+        1016,
+        708
+      ],
+      "handle": [
+        1028,
+        80,
+        10,
+        708
+      ],
+      "rail": [
+        1038,
+        80,
+        230,
+        708
+      ],
+      "head": [
+        12,
+        12,
+        1256,
+        64
+      ]
+    },
+    "max": {
+      "canvas": [
+        12,
+        80,
+        320,
+        708
+      ],
+      "handle": [
+        332,
+        80,
+        10,
+        708
+      ],
+      "rail": [
+        342,
+        80,
+        926,
+        708
+      ],
+      "head": [
+        12,
+        12,
+        1256,
+        64
+      ]
+    }
+  },
+  "desktopLive": {
+    "deviceScaleFactor": 0.5,
+    "checked": {
+      "width": 1280,
+      "height": 800,
+      "input": "Mouse and keyboard",
+      "initial": {
+        "viewport": [
+          1280,
+          800
+        ],
+        "canvas": [
+          12,
+          80,
+          920,
+          708
+        ],
+        "content": [
+          920,
+          708
+        ],
+        "backing": [
+          460,
+          354
+        ],
+        "divider": [
+          932,
+          80,
+          10,
+          708
+        ],
+        "rail": [
+          942,
+          80,
+          326,
+          708
+        ],
+        "header": [
+          12,
+          12,
+          1256,
+          64
+        ],
+        "brand": [
+          27,
+          26.5,
+          312.859375,
+          35
+        ],
+        "caption": [
+          351.859375,
+          22,
+          445.921875,
+          44
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          230,
+          326,
+          926
+        ],
+        "theme": "vtx-console"
+      },
+      "dragged": {
+        "viewport": [
+          1280,
+          800
+        ],
+        "canvas": [
+          12,
+          80,
+          844,
+          708
+        ],
+        "content": [
+          844,
+          708
+        ],
+        "backing": [
+          422,
+          354
+        ],
+        "divider": [
+          856,
+          80,
+          10,
+          708
+        ],
+        "rail": [
+          866,
+          80,
+          402,
+          708
+        ],
+        "header": [
+          12,
+          12,
+          1256,
+          64
+        ],
+        "brand": [
+          27,
+          26.5,
+          312.859375,
+          35
+        ],
+        "caption": [
+          351.859375,
+          22,
+          445.921875,
+          44
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          230,
+          402,
+          926
+        ],
+        "theme": "vtx-console"
+      },
+      "atMin": {
+        "viewport": [
+          1280,
+          800
+        ],
+        "canvas": [
+          12,
+          80,
+          1016,
+          708
+        ],
+        "content": [
+          1016,
+          708
+        ],
+        "backing": [
+          508,
+          354
+        ],
+        "divider": [
+          1028,
+          80,
+          10,
+          708
+        ],
+        "rail": [
+          1038,
+          80,
+          230,
+          708
+        ],
+        "header": [
+          12,
+          12,
+          1256,
+          64
+        ],
+        "brand": [
+          27,
+          26.5,
+          312.859375,
+          35
+        ],
+        "caption": [
+          351.859375,
+          22,
+          445.921875,
+          44
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          230,
+          230,
+          926
+        ],
+        "theme": "vtx-console"
+      },
+      "atMax": {
+        "viewport": [
+          1280,
+          800
+        ],
+        "canvas": [
+          12,
+          80,
+          320,
+          708
+        ],
+        "content": [
+          320,
+          708
+        ],
+        "backing": [
+          160,
+          354
+        ],
+        "divider": [
+          332,
+          80,
+          10,
+          708
+        ],
+        "rail": [
+          342,
+          80,
+          926,
+          708
+        ],
+        "header": [
+          12,
+          12,
+          1256,
+          64
+        ],
+        "brand": [
+          27,
+          26.5,
+          312.859375,
+          35
+        ],
+        "caption": [
+          351.859375,
+          22,
+          445.921875,
+          44
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          230,
+          926,
+          926
+        ],
+        "theme": "vtx-console"
+      },
+      "final": {
+        "viewport": [
+          1280,
+          800
+        ],
+        "canvas": [
+          12,
+          80,
+          332,
+          708
+        ],
+        "content": [
+          332,
+          708
+        ],
+        "backing": [
+          166,
+          354
+        ],
+        "divider": [
+          344,
+          80,
+          10,
+          708
+        ],
+        "rail": [
+          354,
+          80,
+          914,
+          708
+        ],
+        "header": [
+          12,
+          12,
+          1256,
+          64
+        ],
+        "brand": [
+          27,
+          26.5,
+          312.859375,
+          35
+        ],
+        "caption": [
+          351.859375,
+          22,
+          445.921875,
+          44
+        ],
+        "railOverflow": 0,
+        "scroll": [
+          0,
+          0
+        ],
+        "aria": [
+          230,
+          914,
+          926
+        ],
+        "theme": "vtx-console"
+      },
+      "scrolled": 543,
+      "tabs": [
+        "view",
+        "ice",
+        "media"
+      ],
+      "cellSound": {
+        "option": "boots-on-snow",
+        "previewEnabled": true
+      }
+    },
+    "assets": {
+      "app.js": "1ed086bfd387219d9e870403cb30467335f8b39e0cfec1ea93944b871c623a71",
+      "review-sound.js": "3ef65ee8dc82f81f964001f19ba66ae9d1ce736e81fd3c8bfe02df8f9c6f3cd0",
+      "cell-sound-map.mjs": "88a71ee25605759ec8887991a59456fb7a0732f3ab3d000437b622883527d76b",
+      "room-side-rail.css": "bd64c213d6d7eed8d36c8fa9903ae321a1b0ff0ebfcec7dce51daf683868118e",
+      "view-splitter.css": "f4fb1e089b5d3b21158212519db30d82586281eb9d2af648d2c204e56ef127e1",
+      "view-splitter.mjs": "0beb35b06ad758eda265e50b82fcac560a2b40dc44be3eb41a9414682519e398",
+      "room-side-splitter.mjs": "7e19ebca8ffa0c8af8547928ab8e9c058819903122f48d6da18a09451c7c9ed6",
+      "vtx-console.css": "170551d803e40379c326724fc0321b70f73e921007dae9b9377ad86e4856917b"
+    }
+  },
+  "screenshots": [
+    "phone-360-resized.png",
+    "phone-390-default-room.png",
+    "phone-390-resized.png",
+    "desktop-1280-resized.png"
+  ],
+  "verifiedAt": "2026-12-05T22:08:02.404Z"
+}

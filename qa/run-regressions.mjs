@@ -16,11 +16,13 @@ const checks = [
   ['room-dimensions', 'qa/verify-room-dimensions.mjs'],
   ['ice-scene-math', 'qa/verify-eight-ice-scenes.mjs'],
   ['actuator-show-clock', 'qa/verify-actuator-field.mjs'],
+  ['cell-sound-map', '--test', 'qa/verify-cell-sound-map.mjs'],
   ['act1-water-entry', 'qa/verify-act1-water-entry.mjs'],
   ['act1-film-clock', 'qa/verify-act1-film-clock.mjs'],
   ['ice-mesh-isolation', 'qa/verify-complete-room-ice.mjs', '', receipt('ice-mesh.json')],
   ['rear-sea-geometry', 'qa/verify-articulated-sea.mjs', receipt('rear-sea.json')],
   ['vessel-registration', 'qa/verify-act1-vessel.mjs', receipt('vessel.json')],
+  ['boat-landing-geometry', 'blender/act1-blendstra/shallow-bay-review/verify-shallow-bay.mjs', '--bundled-only'],
   ['saved-automation', '--test', 'qa/verify-automation-runs.mjs'],
   ['lighting-patch-dry-run', 'qa/lighting-loop.mjs', '--self-test'],
 ];

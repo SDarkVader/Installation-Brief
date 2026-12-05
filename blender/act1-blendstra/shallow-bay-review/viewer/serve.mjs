@@ -6,20 +6,25 @@ import { fileURLToPath } from 'node:url';
 const type = {
   html:'text/html; charset=utf-8', css:'text/css; charset=utf-8',
   mjs:'text/javascript; charset=utf-8', js:'text/javascript; charset=utf-8',
-  json:'application/json; charset=utf-8', glb:'model/gltf-binary',
+  json:'application/json; charset=utf-8', glb:'model/gltf-binary', mp3:'audio/mpeg',
 };
 const routes = new Map([
   ['/', './index.html'],
   ['/index.html', './index.html'],
   ['/viewer.css', './viewer.css'],
   ['/viewer.mjs', './viewer.mjs'],
+  ['/landing-rig.mjs', './landing-rig.mjs'],
+  ['/landing-rig.css', './landing-rig.css'],
   ['/shallow-bay.glb', '../shallow-bay.glb'],
   ['/receipt.json', '../receipt.json'],
   ['/shallow-bay-model.mjs', '../shallow-bay-model.mjs'],
-  ...['three.module.min.js','GLTFLoader.js','BufferGeometryUtils.js'].map(name =>
+  ...['three.module.min.js','GLTFLoader.js','BufferGeometryUtils.js','OrbitControls.js'].map(name =>
     ['/vendor/' + name, '../../../../dist/vendor/' + name]),
   ['/utils/BufferGeometryUtils.js', '../../../../dist/vendor/BufferGeometryUtils.js'],
+  ...['review-sound.js','room-lighting-desk.js','cell-sound-map.mjs','view-splitter.mjs','view-splitter.css','vtx-console.css'].map(name =>
+    ['/'+name,'../../../../dist/'+name]),
 ]);
+const siteAudio = /^\/media-review\/sound\/[a-z0-9-]+\.mp3$/;
 
 const port = Number(process.argv[2] ?? 4176);
 if (!Number.isInteger(port) || port < 0 || port > 65535) throw new RangeError('Supply a port number from 0 to 65535');
@@ -34,7 +39,7 @@ const server = createServer(async (request, response) => {
     response.writeHead(204).end();
     return;
   }
-  const route = routes.get(url.pathname);
+  const route = routes.get(url.pathname) ?? (siteAudio.test(url.pathname) ? '../../../../dist' + url.pathname : null);
   if (!route) {
     response.writeHead(404).end();
     return;

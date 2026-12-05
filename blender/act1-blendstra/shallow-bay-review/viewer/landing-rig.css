@@ -1,0 +1,90 @@
+#landing-rig {
+  margin-top: .9rem;
+  border-top: 1px solid var(--line);
+}
+
+#landing-rig > summary {
+  min-height: 44px;
+  padding: .75rem 0 .55rem;
+  color: var(--accent);
+  font-size: .88rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#landing-rig > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+#landing-rig-controls, .landing-rig__sound,
+.landing-rig__lighting .room-lighting-desk {
+  display: grid;
+  gap: .65rem;
+  min-width: 0;
+}
+
+#landing-rig-controls {
+  padding: .3rem 0 .15rem;
+  font-size: .82rem;
+}
+
+.landing-rig__lighting {
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+}
+
+#landing-rig-controls .panel-head, #landing-rig-controls .row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .55rem;
+}
+
+#landing-rig-controls .panel-head h2 { font-size: .92rem; }
+
+#landing-rig-controls .chip { color: var(--quiet); font-size: .73rem; }
+
+#landing-rig-controls .field-group, #landing-rig-controls .room-lighting-field {
+  display: grid;
+  gap: .18rem;
+  align-content: start;
+  min-width: 0;
+}
+
+#landing-rig-controls select { width: 100%; min-width: 0; }
+
+.landing-rig__presets {
+  display: grid;
+  gap: .32rem;
+  padding: .55rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.landing-rig__presets label { font-weight: 650; }
+.landing-rig__preset-note { margin: 0; color: var(--quiet); font-size: .76rem; line-height: 1.32; }
+.landing-rig__preset-note:empty { display: none; }
+
+#landing-rig-controls .room-lighting-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(72px, 95px);
+  gap: .55rem .6rem;
+}
+
+#landing-rig-controls .room-lighting-field:has(#room-light-target) { grid-column: 1 / -1; }
+#landing-rig-controls .room-lighting-field:has(#room-light-level) { grid-column: 1 / -1; grid-row: 3; }
+#landing-rig-controls .room-lighting-field input[type='color'] {
+  min-height: 44px;
+  width: 100%;
+  padding: .2rem;
+  border: 1px solid #4b6a71;
+  border-radius: 6px;
+  background: #182c35;
+  cursor: pointer;
+}
+
+#landing-rig-controls .room-lighting-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
+#landing-rig-controls button:disabled { opacity: .5; cursor: default; }

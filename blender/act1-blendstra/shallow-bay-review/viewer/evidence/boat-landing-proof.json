@@ -1,0 +1,464 @@
+{
+  "kind": "Boat Landing preset, inward crossing and docking proof",
+  "assembledUtc": "2026-12-05T22:04:52.672640+00:00",
+  "movie": {
+    "name": "boat-landing-proof.mp4",
+    "sha256": "3d5efc620a8854f1dbf51fcba4fc7d6f0d1516997f5c94ddc7d07e50de2629e0",
+    "bytes": 1040506,
+    "durationSeconds": 45.941333,
+    "width": 1152,
+    "height": 864,
+    "fps": 25,
+    "audio": "Stereo live WebAudio master on the crossing clip; silence on the labelled final still."
+  },
+  "segments": [
+    {
+      "startSeconds": 0,
+      "endAtFirstHoldFrameSeconds": 42.741016,
+      "source": "Continuous recorded Chromium screen and actual page WebAudio master. Ice Pressure selected and applied across Bay F. Enabled sound and crossed inward.",
+      "lastVisiblePose": "Crossing threshold with 0.04 m remaining. This segment retains the original screen recording and audio."
+    },
+    {
+      "firstFrameSeconds": 42.741016,
+      "endSeconds": 45.941333,
+      "source": "Separate actual browser screenshot at the slider’s fully docked pose, visibly labelled. Same reviewed build bytes and fixed camera.",
+      "originalStill": "boat-landing-entry-arrival.png",
+      "originalStillSha256": "d77db8070b66f3ddde3c6192b8941e10b98eb1f9eb1891f93b224b2298cdc545",
+      "stageReadout": "Landed · board lowered",
+      "sternClearanceMm": 25.8,
+      "boardScale": 1,
+      "verificationReceiptSha256": "a927459b3a879f5e5437330e3bb9ad981c79d0873cbb829810e8c741f21d1c65",
+      "verificationReceipt": "browser-receipt.json"
+    }
+  ],
+  "identicalServedBytesAcrossChecks": {
+    "/viewer.mjs": "d34b40beb32d261b002757466b554cd57d9a93ce83728b26b1e5663f3c04c8ed",
+    "/viewer.css": "332712872ed2a80fa39e36b12a8819b705eebdff12e950e0d8b9e3e124abfa8a",
+    "/": "81c1998d681742a8eed39917ecd4a3a8013eddb40ad6feabc32210319d82409e",
+    "/view-splitter.mjs": "0beb35b06ad758eda265e50b82fcac560a2b40dc44be3eb41a9414682519e398",
+    "/vtx-console.css": "170551d803e40379c326724fc0321b70f73e921007dae9b9377ad86e4856917b",
+    "/shallow-bay.glb": "d66b096bf735a0fb674b69d279bdab56a0f751ffaa461a82c9ab66b93e375063"
+  },
+  "evidenceSha256": {
+    "ANT-021_Boat_Landing_Preset_Bay_F_Proof.mp4": "3d5efc620a8854f1dbf51fcba4fc7d6f0d1516997f5c94ddc7d07e50de2629e0",
+    "ANT-021_Boat_Landing_Preset_Bay_F.mp4": "d475cb6dd657ada414e093c76c2e7d10d0038dc068aeb140d4e543b4e965bb46",
+    "docked-original-browser-still.png": "d77db8070b66f3ddde3c6192b8941e10b98eb1f9eb1891f93b224b2298cdc545",
+    "docked-labelled-hold.png": "6ccf22d4c1d9f374c7e342d31471e0ff4fe5fe62b9dcecbbd6a3c5d010088b44",
+    "proof-final-frame.png": "33d4761a826484f9b0b517b18f1b118f237638070c30df010cb81350637b6120",
+    "capture-receipt.json": "f2c06d9066a70158117bfcd63dbbc5de4c1e4e726f2ad93f657e15e8f4e9fae8"
+  },
+  "sourceCapture": {
+    "url": "http://127.0.0.1:4191/",
+    "startUTC": "2026-12-05T22:00:59.266Z",
+    "clip": "Ice Pressure",
+    "actions": [
+      {
+        "label": "Expanded Sound & lighting",
+        "wallMs": 1796508066953,
+        "documentMs": 6461.70000000298
+      },
+      {
+        "label": "Selected Ice Pressure preset",
+        "wallMs": 1796508071102,
+        "documentMs": 10601.5
+      },
+      {
+        "label": "Clicked Apply across Bay F",
+        "wallMs": 1796508071804,
+        "documentMs": 11313.5
+      },
+      {
+        "label": "Clicked Enable sound",
+        "wallMs": 1796508074942,
+        "documentMs": 14442.90000000596
+      },
+      {
+        "label": "Set travel speed to 0.30 m/s using the visible slider",
+        "wallMs": 1796508075872,
+        "documentMs": 15371.40000000596
+      },
+      {
+        "label": "Clicked Approach",
+        "wallMs": 1796508075928,
+        "documentMs": 15427
+      }
+    ],
+    "errors": [],
+    "consoleWarnings": [],
+    "requests": [
+      {
+        "path": "/shallow-bay.glb",
+        "bodyException": "response.body: Protocol error (Network.getResponseBody): No data found for resource with given identifier\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation."
+      }
+    ],
+    "browser": "156.0.8078.79 on Cloud Linux Chromium/SwiftShader",
+    "proof": "Actual X11 recording of headed Chromium and a duplicate tap of the page WebAudio master bus. Recorded timing is the software-rendered Cloud rehearsal. No page source or geometry has been modified.",
+    "pageCreatedWallMs": 1796508060463,
+    "readyWallMs": 1796508064553,
+    "videoPath": "/workspace/scratch/ant021-live-preset-proof/live-x11-source.mkv",
+    "screenStartedWallMs": 1796508064553,
+    "screenWarnings": [
+      "[x11grab @ 0x55ba80715280] Stream #0: not enough frames to estimate rate; consider increasing probesize\n"
+    ],
+    "before": {
+      "entry": "outside",
+      "bowDepth": -0.088799771118164,
+      "boat": [
+        4.739999771118164,
+        0.8650000095367432,
+        -6.510000228881836
+      ],
+      "progress": 0,
+      "fieldSize": 800
+    },
+    "storageBefore": null,
+    "presetLibrary": [
+      "Quiet Landing",
+      "Exposed Bay",
+      "Ice Pressure",
+      "Working Crew",
+      "Penguin Shore"
+    ],
+    "assignment": {
+      "wallMs": 1796508074240,
+      "count": 100,
+      "firstFour": [
+        [
+          "F-00-00",
+          "ice-fracture"
+        ],
+        [
+          "F-00-01",
+          "brash-ice"
+        ],
+        [
+          "F-00-02",
+          "ice-fracture"
+        ],
+        [
+          "F-00-03",
+          "brash-ice"
+        ]
+      ],
+      "allAssignedBay": "F",
+      "clipCounts": {
+        "ice-fracture": 50,
+        "brash-ice": 50
+      }
+    },
+    "crossing": {
+      "wallMs": 1796508082973,
+      "entry": "crossing",
+      "bowDepth": 0.01620022888183642,
+      "sternDepth": -0.1741997711181636,
+      "progress": 0.3442624888412225,
+      "boat": [
+        4.739999771118164,
+        0.8650000095367432,
+        -6.615000228881836
+      ]
+    },
+    "after": {
+      "wallMs": 1796508105234,
+      "entry": "inside",
+      "bowDepth": 0.21620005722045904,
+      "sternDepth": 0.025800057220459027,
+      "boat": [
+        4.739999771118164,
+        0.8650000095367432,
+        -6.815000057220459
+      ],
+      "progress": 1,
+      "speed": 0.3,
+      "gearScale": [
+        1,
+        1,
+        1
+      ],
+      "frozenNeighbours": 797,
+      "sound": {
+        "enabled": true,
+        "mood": "Reflection",
+        "preset": "Ice Pressure",
+        "ambientMix": [
+          0.5036999999999999,
+          0.295,
+          0.09620000000000001
+        ],
+        "appliedPreset": "Ice Pressure",
+        "assignedBayNodes": 100,
+        "counts": {
+          "brash-ice": 3,
+          "landing-rope": 0,
+          "ice-fracture": 2
+        },
+        "cues": [
+          {
+            "event": "approach",
+            "clip": "ice-fracture",
+            "position": [
+              4.800000190734863,
+              0.8610000014305115,
+              -6.820620059967041
+            ],
+            "progress": 0.3442624888412225,
+            "startRequested": true
+          },
+          {
+            "event": "cell:F-09-00",
+            "clip": "brash-ice",
+            "position": [
+              4.714617729187012,
+              0.86,
+              -6.944653034210205
+            ],
+            "progress": 0.713115155456818,
+            "startRequested": true
+          },
+          {
+            "event": "cell:F-09-01",
+            "clip": "ice-fracture",
+            "position": [
+              4.713971138000488,
+              0.86,
+              -6.931588649749756
+            ],
+            "progress": 0.7868856887799371,
+            "startRequested": true
+          },
+          {
+            "event": "cell:F-09-02",
+            "clip": "brash-ice",
+            "position": [
+              4.739821434020996,
+              0.86,
+              -6.931072235107422
+            ],
+            "progress": 0.8606562221030563,
+            "startRequested": true
+          },
+          {
+            "event": "landing",
+            "clip": "brash-ice",
+            "position": [
+              4.7364999999999995,
+              0.871,
+              -6.915
+            ],
+            "progress": 1,
+            "startRequested": true
+          }
+        ]
+      }
+    },
+    "responded": {
+      "/": {
+        "bytes": 3636,
+        "sha256": "81c1998d681742a8eed39917ecd4a3a8013eddb40ad6feabc32210319d82409e",
+        "contentType": "text/html; charset=utf-8"
+      },
+      "/view-splitter.css": {
+        "bytes": 590,
+        "sha256": "f4fb1e089b5d3b21158212519db30d82586281eb9d2af648d2c204e56ef127e1",
+        "contentType": "text/css; charset=utf-8"
+      },
+      "/viewer.css": {
+        "bytes": 8251,
+        "sha256": "332712872ed2a80fa39e36b12a8819b705eebdff12e950e0d8b9e3e124abfa8a",
+        "contentType": "text/css; charset=utf-8"
+      },
+      "/landing-rig.css": {
+        "bytes": 2283,
+        "sha256": "972b6d8a3d32079f0a8ab7e19f2d053ec1e2a3c1f6c2eb2d4194d0cf6a23007a",
+        "contentType": "text/css; charset=utf-8"
+      },
+      "/vtx-console.css": {
+        "bytes": 1822,
+        "sha256": "170551d803e40379c326724fc0321b70f73e921007dae9b9377ad86e4856917b",
+        "contentType": "text/css; charset=utf-8"
+      },
+      "/viewer.mjs": {
+        "bytes": 16764,
+        "sha256": "d34b40beb32d261b002757466b554cd57d9a93ce83728b26b1e5663f3c04c8ed",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      "/shallow-bay-model.mjs": {
+        "bytes": 3226,
+        "sha256": "4457450c9211cd0a05daf4d309cdf9d90d0effeb3ecf0cb3ca53dae571d0001c",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      "/landing-rig.mjs": {
+        "bytes": 9385,
+        "sha256": "153a61fc6977a63c48e90d8598ac7f3a85b0e3b3863f193e9366fac454cf409a",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      "/view-splitter.mjs": {
+        "bytes": 3005,
+        "sha256": "0beb35b06ad758eda265e50b82fcac560a2b40dc44be3eb41a9414682519e398",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      "/cell-sound-map.mjs": {
+        "bytes": 3983,
+        "sha256": "88a71ee25605759ec8887991a59456fb7a0732f3ab3d000437b622883527d76b",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      "/review-sound.js": {
+        "bytes": 15836,
+        "sha256": "3ef65ee8dc82f81f964001f19ba66ae9d1ce736e81fd3c8bfe02df8f9c6f3cd0",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      "/media-review/sound/coastal-wind.mp3": {
+        "bytes": 35804,
+        "sha256": "7b6e99e4e7feaadef5700fd671b6818067181bae24694d820ca98c766dce264c",
+        "contentType": "audio/mpeg"
+      },
+      "/media-review/sound/open-bay.mp3": {
+        "bytes": 39980,
+        "sha256": "448d98e3511ef7f86060ab2da6bdb2d1f46fcde76b878da93497eea00d42e0a3",
+        "contentType": "audio/mpeg"
+      },
+      "/media-review/sound/sheltered-camp.mp3": {
+        "bytes": 32780,
+        "sha256": "d8b23ddeb07784ea81cb1384e777e84d0c3a35857ea8f69481461213d518c3b5",
+        "contentType": "audio/mpeg"
+      },
+      "/media-review/sound/ice-fracture.mp3": {
+        "bytes": 11828,
+        "sha256": "4e8732d9fc7cf41af2f9dcbc421c18af021a95452680b633c2a8a08ba08b3fd8",
+        "contentType": "audio/mpeg"
+      },
+      "/media-review/sound/brash-ice.mp3": {
+        "bytes": 9740,
+        "sha256": "11abf8a68402107b442f9507f0333df1da509f12ed49bb0dcc03e207665ee2d1",
+        "contentType": "audio/mpeg"
+      },
+      "/media-review/sound/boots-on-snow.mp3": {
+        "bytes": 10604,
+        "sha256": "ca30f4cddfb536ea64ee7d96c9bcbccc67f8db798b39dc0189f97b5d3b292116",
+        "contentType": "audio/mpeg"
+      },
+      "/media-review/sound/field-pencil.mp3": {
+        "bytes": 8228,
+        "sha256": "07867801a1473ac08e15dd524ef51bf5f54578ee7f456fa8c23b00710933abca",
+        "contentType": "audio/mpeg"
+      },
+      "/media-review/sound/timber-rigging.mp3": {
+        "bytes": 9092,
+        "sha256": "8822aea3ba632e946ff5120f1dbdc1a5b7ff66169d9178997a96c1e6bffbe7ab",
+        "contentType": "audio/mpeg"
+      },
+      "/media-review/sound/landing-rope.mp3": {
+        "bytes": 10604,
+        "sha256": "808f89257a6efaf5bb7d9ae4173cc113e093fbcc58a6ad69e2ffa0625bf31efe",
+        "contentType": "audio/mpeg"
+      },
+      "/media-review/sound/penguin-colony.mp3": {
+        "bytes": 12404,
+        "sha256": "235fa3e2a9069b5b7433416b7eef76c8b0af5e368e9f21e1b852481b17d52dc9",
+        "contentType": "audio/mpeg"
+      },
+      "/shallow-bay.glb": {
+        "bytes": 4344388,
+        "sha256": "d66b096bf735a0fb674b69d279bdab56a0f751ffaa461a82c9ab66b93e375063",
+        "contentType": "model/gltf-binary",
+        "readback": "Exact same standalone loopback route after browser capture. CDP did not retain this body."
+      }
+    },
+    "sideRail": {
+      "viewport": {
+        "width": 1151,
+        "height": 776
+      },
+      "rect": {
+        "x": 794.21875,
+        "y": 138.46875,
+        "width": 322.265625,
+        "height": 623.9375
+      }
+    },
+    "audio": {
+      "masterMirrors": 1,
+      "voiceStarts": [
+        {
+          "wallMs": 1796508075270.9001,
+          "duration": 11.799977324263038,
+          "loop": true,
+          "channels": 1
+        },
+        {
+          "wallMs": 1796508075271.4001,
+          "duration": 13.2,
+          "loop": true,
+          "channels": 1
+        },
+        {
+          "wallMs": 1796508075271.7002,
+          "duration": 10.799977324263038,
+          "loop": true,
+          "channels": 1
+        },
+        {
+          "wallMs": 1796508082718.2002,
+          "duration": 3.7999773242630384,
+          "loop": false,
+          "channels": 1
+        },
+        {
+          "wallMs": 1796508095677,
+          "duration": 3.1,
+          "loop": false,
+          "channels": 1
+        },
+        {
+          "wallMs": 1796508097941.7002,
+          "duration": 3.7999773242630384,
+          "loop": false,
+          "channels": 1
+        },
+        {
+          "wallMs": 1796508099770.6,
+          "duration": 3.1,
+          "loop": false,
+          "channels": 1
+        },
+        {
+          "wallMs": 1796508104576.4001,
+          "duration": 3.1,
+          "loop": false,
+          "channels": 1
+        }
+      ],
+      "firstRecorderWallMs": 1796508075170.4001,
+      "lastRecorderWallMs": 1796508106907.3,
+      "mime": "audio/webm;codecs=opus",
+      "failure": null,
+      "encodedBytes": 434534,
+      "muxedMasterMeanVolumeDb": -45.1,
+      "muxedAlignment": "Estimated from browser audio marker, Playwright video duration and the wall clock at context close. No replacement soundtrack.",
+      "muxedOffsetMs": 10684
+    },
+    "closeWallMs": 1796508107206,
+    "screenExitCode": 0,
+    "completedUTC": "2026-12-05T22:01:47.724Z",
+    "movie": {
+      "name": "ANT-021_Boat_Landing_Preset_Bay_F.mp4",
+      "durationSeconds": 42.72,
+      "trimmedLoadingSeconds": 0,
+      "videoRecording": "FFmpeg X11 capture of the exact live headed Chromium viewport at actual time",
+      "audioIncluded": true,
+      "bytes": 974684,
+      "sha256": "d475cb6dd657ada414e093c76c2e7d10d0038dc068aeb140d4e543b4e965bb46",
+      "visibleScope": "Actual visible preset application and powered audio state, followed by a continuous outside-to-inward approach. The last screen frame shows Crossing threshold, 0.04 m remaining, 28 mm of shoreline drop and 94% entry-light cue. The same browser run reports complete docking in the end-state values. Software display composition lagged behind that state as the recorder closed."
+    },
+    "screenshots": {
+      "preset-applied.png": "51bc67ccfda096cd6bc5134ce7a6eb463874aee845187e8f7327ee6102a37af1",
+      "threshold-crossing.png": "563373722e23bf2ddf39080d575b16eba399713bfa436d2b40db5ff9b5999675",
+      "inward-approach.png": "eb1e12220d48ac81f96415a541c1f4b528dbd9702c50aacf78c8689e8b6c296f"
+    },
+    "cameraScope": "Default fixed camera preset in the captured Boat Landing build. The free boat camera was added later and was outside this take."
+  },
+  "repositoryArtifactNames": {
+    "ANT-021_Boat_Landing_Preset_Bay_F_Proof.mp4": "boat-landing-proof.mp4",
+    "docked-original-browser-still.png": "boat-landing-entry-arrival.png"
+  }
+}

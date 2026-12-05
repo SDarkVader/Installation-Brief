@@ -14,6 +14,7 @@ import { ACT1_CALVING_CUES, ACT1_CALVING_START, act1CalvingAt } from './act1-cal
 import { ACT1_WATER_CAP, act1WaterEntryAt } from './act1-water-entry.js';
 import { createLedControls } from './led-controls.js';
 import { createReviewSound } from './review-sound.js';
+import { CELL_SOUND_CLIPS, CELL_SOUND_STORAGE_KEY, createCellSoundMap } from './cell-sound-map.mjs';
 import { step } from './walk-logic.mjs';
 import { TRUST_SHOW_BEATS, TRUST_SHOW_RECORDS, TRUST_SHOW_ZONES } from './trust-show-records.js';
 
@@ -84,6 +85,11 @@ const sliderCueFrame = document.getElementById('slider-cue-frame');
 const byId = id => document.getElementById(id);
 const cellBay = byId('cell-bay');
 const cellPicker = byId('cell-select');
+const cellSoundPicker = byId('cell-sound');
+const cellSoundPreview = byId('cell-sound-preview');
+const cellSoundBay = byId('cell-sound-bay');
+const cellSoundStatus = byId('cell-sound-status');
+for (const {id,label} of CELL_SOUND_CLIPS) cellSoundPicker.add(new Option(label,id));
 const iceOnlyButton = byId('btn-ice-only');
 const isolateButton = byId('btn-isolate-cell');
 const heightSlider = byId('slider-cell-height');
@@ -126,6 +132,7 @@ const planCamera = new THREE.OrthographicCamera(-1.65,1.65,.8,-.8,.01,20);
 planCamera.up.set(0,0,-1);
 const reviewSound = createReviewSound(byId('review-sound'));
 let roomRoot, ice, articulatedSea, wallWater, leds, captionRail, westBalance, act1Vessel, roomLighting, automation;
+let cellSounds;
 scene.background = new THREE.Color(MOODS.glacial.bgHex);
 
 const perspCamera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.03, 120);
@@ -612,7 +619,10 @@ for (const event of ['timeupdate', 'durationchange', 'play', 'pause', 'ended']) 
 }
 
 mediaSelector.addEventListener('change', () => bindMediaSlot(mediaSelector.value));
-for (const picker of scenePickers) picker.addEventListener('change', () => selectPerformanceScene(picker.value));
+for (const picker of scenePickers) picker.addEventListener('change', () => {
+  selectPerformanceScene(picker.value);
+  if (ice) applyArticulationState();
+});
 for (const id of ['play-ice-scene','play-archive-scene']) byId(id).addEventListener('click',playScenePreview);
 byId('bind-clip-scene').addEventListener('click', () => {
   const id = mediaSelector.value;
@@ -738,7 +748,7 @@ function updateTrustBeat(phase, seconds) {
   panoramaState.needsRedraw = true;
 }
 
-function updateShowTransport(forceFront = false) {
+function updateShowTransport(forceFront = false, playMappedSounds = false) {
   const seconds = state.showTime;
   const phase = SHOW_STARTS.findLastIndex(start => seconds >= start);
   const stamp = String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(Math.floor(seconds % 60)).padStart(2,'0');
@@ -755,7 +765,7 @@ function updateShowTransport(forceFront = false) {
   if (state.followShow) {
     const coastStart = SHOW_COAST_CUE_STARTS.findLast(start => start <= seconds);
     state.cueFrame = coastStart === undefined ? CUE_FIRST : Math.min(CUE_LAST,CUE_FIRST + (seconds - coastStart) * 30);
-    applyArticulationState();
+    applyArticulationState(playMappedSounds);
     syncApprovedFront(forceFront);
   }
 }
@@ -887,7 +897,7 @@ function updateCaptionRail(text) {
   captionRail.text = text;
 }
 
-function updateCoastMotion(now, force = false) {
+function updateCoastMotion(now, force = false, playMappedSounds = false) {
   if (!ice) return;
   const elapsed = cueSeconds();
   const performanceTime = scoreTime();
@@ -916,6 +926,11 @@ function updateCoastMotion(now, force = false) {
   const cues = state.isolated ? [] : waterEntry ? waterEntry.cues : calving ? [...ACT1_CALVING_CUES, ...visiting] : visiting;
   const field = !state.isolated && !waterEntry && !calving && currentPerformance.active ? currentPerformance.offsetAt : undefined;
   ice.update({ elapsed:waterEntry ? state.showTime : elapsed, epoch: 0 }, cues, field);
+  const driven = state.scenePreview?.driven && state.scenePreview.source.video;
+  const clipAdvancing = driven && !driven.paused && !driven.seeking && performanceTime >= lastCoastMotion.performanceTime &&
+    performanceTime - lastCoastMotion.performanceTime < 1;
+  const advancing = state.showRunning || state.cuePlaying || clipAdvancing || visiting.length > 0;
+  cellSounds?.sample({emit:playMappedSounds && state.loaded && !state.isolated && advancing});
   const cueLights = waterEntry?.lights ?? calving?.lights ?? [];
   ice.setCueLights(roomLighting?.iceCueLights(cueLights) ?? cueLights);
   lastCoastMotion = { elapsed, performanceTime, visitorActive: visiting.length > 0 };
@@ -955,9 +970,9 @@ function updateCoastLook(now) {
     tint: waterFields.follow.checked ? currentPerformance.scene.wall.colour : waterFields.tint.value });
 }
 
-function applyArticulationState() {
+function applyArticulationState(playMappedSounds = false) {
   const elapsed = cueSeconds();
-  updateCoastMotion(performance.now(), true);
+  updateCoastMotion(performance.now(), true, playMappedSounds);
   const chapter = currentPerformance.scene;
   const stamp = Math.floor(currentPerformance.seconds * 30);
   cueTimeLabel.textContent = `${elapsed.toFixed(1)} s`;
@@ -1011,8 +1026,12 @@ function planView() {
   const footprint = focus?.footprint ?? [];
   const halfWidth = focus ? 1.5 * Math.max(.022, ...footprint.map(point => Math.abs(point[0] - x))) : 1.48;
   const halfHeight = focus ? 1.5 * Math.max(.022, ...footprint.map(point => Math.abs(point[1] - z))) : .25;
-  // Reserve the desktop panel's exact fraction and fit every bay in the remaining width.
-  const rail = window.innerWidth > 760 ? Math.min(.44,byId('control-rail').getBoundingClientRect().right / canvas.clientWidth) : 0;
+  // The legacy left overlay occupies part of the canvas. A docked panel has its own column.
+  const bounds = canvas.getBoundingClientRect();
+  const railBounds = byId('control-rail').getBoundingClientRect();
+  const coveredLeft = railBounds.left < bounds.left + bounds.width * .1
+    ? Math.max(0, Math.min(railBounds.right, bounds.right) - bounds.left) : 0;
+  const rail = window.innerWidth > 760 && bounds.width ? Math.min(.44, coveredLeft / bounds.width) : 0;
   const fittedHalf = Math.max(halfHeight,halfWidth / (aspect * (1 - rail)));
   const width = fittedHalf * aspect;
   planCamera.left = -width * (1 + rail);
@@ -1031,6 +1050,7 @@ function populateCells(bay, preferred) {
   cellBay.value = bay;
   cellPicker.replaceChildren(...ids.map(id => new Option(id,id)));
   if (ids.includes(preferred)) cellPicker.value = preferred;
+  updateCellSoundControls();
   byId('cell-readout').textContent = `${ids.length} nodes in Bay ${bay} · ${ice.addresses(BAY_LETTERS).length} across A–H`;
 }
 
@@ -1039,7 +1059,18 @@ function chooseCell(id) {
   if (!detail) return;
   if (cellBay.value !== detail.bay) populateCells(detail.bay,id);
   cellPicker.value = id;
+  updateCellSoundControls();
   byId('cell-readout').textContent = `Selected ${id} · row ${detail.row}, column ${detail.column}`;
+}
+
+function updateCellSoundControls(message = '') {
+  const available = Boolean(cellSounds && cellPicker.value);
+  const clip = cellSounds?.get(cellPicker.value) ?? '';
+  cellSoundPicker.value = clip;
+  cellSoundPicker.disabled = cellSoundBay.disabled = !available;
+  cellSoundBay.textContent = clip ? 'Apply to bay' : 'Clear bay sound';
+  cellSoundPreview.disabled = !available || !clip;
+  cellSoundStatus.textContent = message;
 }
 
 function isolateCell(id) {
@@ -1433,6 +1464,7 @@ async function loadSceneGlb() {
     ice = connectAgyVerticalCells(THREE,root,{up:.065,down:.050,waterEntryCaps:true});
     scene.updateMatrixWorld(true);
     scene.attach(ice.group);
+    cellSounds = createCellSoundMap({getPosition:id=>ice.focus(id)?.center,play:reviewSound.playCell});
     articulatedSea = connectArticulatedSea(THREE,root);
     wallWater = createWallWater(THREE,scene,{mounts:AGY_WATER_MOUNTS,wallRoot:root});
     westBalance = createWestLightBalance(THREE,root,sceneHandles.wallLights);
@@ -1861,12 +1893,38 @@ cellPicker.addEventListener('change', () => {
   if (state.isolated) isolateCell(cellPicker.value);
   else chooseCell(cellPicker.value);
 });
+cellSoundPicker.addEventListener('change', () => {
+  if (cellSounds?.set(cellPicker.value,cellSoundPicker.value)) updateCellSoundControls();
+});
+cellSoundPreview.addEventListener('click', async () => {
+  const id = cellPicker.value;
+  const clip = cellSoundPicker.value;
+  const result = await cellSounds?.preview(id);
+  if (id !== cellPicker.value || clip !== cellSoundPicker.value) return;
+  const messages = {muted:'Enable headphone sound in Sound to hear the preview.', busy:'The previous preview is still playing.',
+    unavailable:'This sound is unavailable.', skipped:'Sound preview stopped.'};
+  updateCellSoundControls(messages[result] ?? '');
+});
+cellSoundBay.addEventListener('click', () => {
+  const bay = cellBay.value;
+  const clip = cellSoundPicker.value;
+  const cells = ice?.addresses(bay);
+  if (cellSounds?.setMany(cells,clip)) updateCellSoundControls(clip ? `Sound applied to ${cells.length} nodes in Bay ${bay}.` :
+    `Sound cleared from ${cells.length} nodes in Bay ${bay}.`);
+});
+window.addEventListener('storage', event => {
+  if (event.key === CELL_SOUND_STORAGE_KEY || event.key === null) {
+    cellSounds?.reload();
+    updateCellSoundControls();
+  }
+});
 heightSlider.addEventListener('input', () => {
   const mm = Number(heightSlider.value);
   if (!state.isolated) isolateCell(cellPicker.value);
   if (!state.isolated) return;
   heightSlider.value = String(mm);
   ice.setOverride(state.isolated,{height:mm / 1000,color:nodeColour.value});
+  cellSounds?.sample({emit:true,id:state.isolated});
   byId('cell-height-readout').textContent = mm + ' mm';
   applyArticulationState();
 });
@@ -2075,6 +2133,7 @@ function resizeRoom() {
   if (activeCamera === planCamera) planView();
 }
 window.addEventListener('resize',resizeRoom);
+new ResizeObserver(resizeRoom).observe(canvas);
 resizeRoom();
 
 // Animation Loop
@@ -2084,6 +2143,7 @@ function animate(now) {
   const elapsed = Math.max(0, (now - lastTime) / 1000);
   const dt = Math.min(0.1, elapsed);
   lastTime = now;
+  const playMappedSounds = elapsed > 0 && elapsed <= 1 && !document.hidden;
 
   // Smooth camera preset tween
   if (state.camTween.active && activeCamera === perspCamera) {
@@ -2111,7 +2171,7 @@ function animate(now) {
   if (state.showRunning) {
     state.showTime = showClockAt(now);
     if (state.showTime >= SHOW_LENGTH) state.showRunning = false;
-    updateShowTransport();
+    updateShowTransport(false,playMappedSounds);
   }
 
   // The local cue and rehearsal use the same 30 fps coordinate.
@@ -2123,9 +2183,9 @@ function animate(now) {
       state.cuePlaying = false;
       btnCuePlay.classList.remove('active');
     }
-    applyArticulationState();
+    applyArticulationState(playMappedSounds);
   }
-  updateCoastMotion(now);
+  updateCoastMotion(now,false,playMappedSounds);
   if (currentPerformance.scene !== syncedScene) {
     syncedScene = currentPerformance.scene;
     if (state.scenePreview?.driven) selectPerformanceScene(syncedScene.id);

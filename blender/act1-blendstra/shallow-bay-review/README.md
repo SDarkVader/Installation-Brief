@@ -1,28 +1,34 @@
 # Boat Landing · Bay F
 
-This illustrative review uses the existing 340 × 110 mm eight-mesh tender, the full 800-address coast and the fitted static sea. It models 82 mm of shallow water over a test bed with 57 mm draft and 25 mm minimum under-keel clearance. The depth is a test assumption. The source room, production show and approved front picture remain separate.
+The tender enters the exhibit from the viewer side and steers straight into Bay F at X 4.740 m, toward negative Z. The review asset scales the exact eight-piece native shape to 56%, making it 190.4 × 61.6 mm. The fitted basin has about 231 mm of useful fore-to-aft depth and a continuous front sill. The review uses a 142 mm entrance cut, a short shallow-water approach, and a low ice shelf to fit the full inward path. The original basin and full-size 340 × 110 mm tender remain in the production source.
 
-| Time | Position and response |
+| Clip time | Boat and ice |
 | --- | --- |
-| 00:00.0, frame 0 | Hull centre (4.240, 0.865, −6.859) m. F-09-02 is 28.6 mm above the water. |
-| 00:04.2, frame 126 | At X 4.450 m, Sheltered Passage leaves 25.9 mm visible. Strong Wake covers the cell by 7.0 mm. |
-| 00:09.8, frame 294 | At X 4.730 m, the selected cell is covered by 8.4 mm in Sheltered Passage and 26.4 mm in Strong Wake. The strong wake and brash spread visibly farther. |
-| 00:14.0, frame 420 | The tender reaches X 4.940 m. The cell stays lowered while the hull is near. Reversing the progress brings it back. |
+| 00:00 | The bow begins 88.8 mm outside the front plane. Three selected pieces stand 46–56 mm above the water. |
+| 00:04.08 | The bow reaches the opening. |
+| 00:09.8, frame 294 | The bow advances toward the low landing. Strong Wake has already lowered F-09-02 by 26.7 mm, with a wider visible wake and more loose brash movement. |
+| 00:12.82 | The stern crosses the opening and the whole hull is inside. |
+| 00:12.88–00:14.00 | The short board extends from the bow toward the low ice shelf. |
+| 00:14.00, frame 420 | The hull stops at (4.740, 0.865, −6.815) m, with its nose 4.80 mm from the shelf. All three landing pieces form a low step. |
 
-The GLB contains two 14-second clips, **Sheltered Passage** and **Strong Wake**. The nominal entry advances 50 mm/s toward world +X. Apply the selected clip at `progress × 14 seconds`. Holds and reversals follow that same coordinate. The cell responds to the longitudinal distance from the nearest edge of the hull to the nearest edge of its footprint. Sheltered Passage has a nearby 37 mm flex. Strong Wake begins farther ahead and lowers the cell by 55 mm with a longer return falloff. Both states use the same vessel lane. The cell, shoreline ripple, wake and brash respond to position while 799 actuator addresses hold their baseline pose.
+**Sheltered Passage** and **Strong Wake** both run for 14 seconds on the same lane. Apply the chosen animation at `progress × 14 seconds`. As the bow closes on each address, F-09-00, F-09-01 and F-09-02 lower in sequence. Strong Wake begins the sequence farther ahead and lowers the pieces farther. The other 797 addresses retain their fitted positions. The review board leaves a 2.0 mm separation from the bow and a 0.3 mm separation just above the shelf.
 
-The [owner-only Site](https://ant-021-complete-room.tawnyzinnia4.chatgpt.site) opens on Boat Landing. Use **Approach**, **Hold** or **Back away**, and change the bay condition while holding to compare the same boat position. A single amber entry LED responds to position and condition with fixed camera exposure. **Full room** opens the installation and its eight-scene controls. [Browser checks](viewer/evidence/browser-receipt.json) · [Live asset checks](../../../qa/boat-landing-site.json)
+| Model clearance | Minimum |
+| --- | ---: |
+| Hull to bed over the declared 63 mm depth | 33.28 mm |
+| Hull to either retained front sill edge | 40.20 mm |
+| Hull to nearest moving landing ice | 15.43 mm |
+| Hull to held ice | 16.28 mm |
+| Hull to loose brash | 9.00 mm |
+| Hull to landing shelf | 4.80 mm |
 
-The 30 fps check covers all 420 linearly interpolated intervals per state with swept hull bounds, exact cell bounds and full enclosing brash radii. Minimum simulated clearances are 11.68 mm to the selected cell, 11.49 mm to the other cells and 8.00 mm to loose brash. Maximum total brash displacement is approximately 116 mm sheltered and 136 mm strong, including the displacement needed to clear the beam. These figures describe the digital model.
+The digital checks include all 420 linearly interpolated intervals in each state. The 29.72 mm draft, modeled depth and clearance figures apply to this illustrative study. The verification also confirms matching vertex and index bytes for all 800 coast meshes, the main static sea, and all eight native vessel meshes. The 48° **Boat Landing · visitor oblique** and 51° **Boat Landing · waterline detail** cameras frame the route. `receipt.json` records the camera coordinates, pose keys and geometry. `geometry-validation.json` and `glb-validation.json` contain the saved-file checks.
 
-Start with the 49° **Shallow Bay · visitor oblique** camera, then use the 48° **Shallow Bay · waterline detail** camera to inspect the opening, low brash and the tender. World positions and the per-state touchpoints are in `receipt.json`. The Khronos result is in `glb-validation.json`.
-
-Rebuild using Node.js, Python and NumPy. Point the script at the native GLB if it is outside the default export location.
+Rebuild with Node.js, Python and NumPy. Point the script at the original native GLB if it is in another directory.
 
 ```sh
 python build-shallow-bay.py --native /path/to/ant021-source.glb
 node verify-shallow-bay.mjs /path/to/ant021-source.glb
-node viewer/serve.mjs
 ```
 
-Open `http://127.0.0.1:4176/` for the local viewer. The geometry verifier compares against `../act1-focus.glb`, rebuilt with the parent README's `--focus` command.
+The [alongshore archive branch](https://github.com/SDarkVader/Installation-Brief/tree/archive/boat-landing-alongshore-306ae97/blender/act1-blendstra/shallow-bay-review) preserves the earlier model and all of its receipts. [Browser launch and verification](viewer/README.md)

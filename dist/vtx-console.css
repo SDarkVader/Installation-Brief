@@ -1,0 +1,44 @@
+body.vtx-console {
+  --console-accent: #d8eb8a;
+  --console-divider: #7c8d77;
+  --console-font: 'Segoe UI', Roboto, system-ui, sans-serif;
+  --console-mono: 'Cascadia Mono', 'Roboto Mono', ui-monospace, monospace;
+  --background: #171b1b;
+  --panel: #202525;
+  --line: #464f4d;
+  --paper: #e5ebe7;
+  --quiet: #aab7b4;
+  --accent: var(--console-accent);
+  --bg-deep: var(--background);
+  --bg-panel: var(--panel);
+  --bg-panel-solid: #1b2020;
+  --border-subtle: var(--line);
+  --border-bright: #798775;
+  --text-primary: var(--paper);
+  --text-muted: var(--quiet);
+  --accent-ice: var(--console-accent);
+  --accent-cyan: #bbd7a0;
+  --accent-ok: #a8c884;
+  --font-sans: var(--console-font);
+  --font-mono: var(--console-mono);
+  --radius: 4px;
+  background: var(--background);
+  color: var(--paper);
+  font-family: var(--console-font);
+}
+
+.vtx-console :is(h1, h2, .exhibit-title, .classification) { font-family: var(--console-font); }
+.vtx-console h1 { font-weight: 650; letter-spacing: -.025em; }
+.vtx-console :is(output, .mono, .stage-readout strong) { font-family: var(--console-mono); }
+.vtx-console :is(.topbar, .desk, .panel-card, .review-tabs, .stage, .stage-readout) { border-radius: 4px; }
+.vtx-console :is(.topbar, .desk, .panel-card, .review-tabs) { border-color: var(--line); }
+.vtx-console .topbar { backdrop-filter: none; }
+.vtx-console :is(button, select, .btn) { background: #272e2d; border: 1px solid var(--line); border-radius: 3px; }
+.vtx-console :is(button[aria-pressed='true'], .btn.active, .btn-primary) {
+  color: #171d14;
+  background: var(--console-accent);
+  border-color: #c4d77f;
+}
+.vtx-console input[type='range'] { accent-color: var(--console-accent); }
+.vtx-console .site-return a { color: var(--console-accent); }
+.vtx-console .stage-readout { background: #202725ed; border-color: #5a665a; }

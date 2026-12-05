@@ -14,6 +14,8 @@ GitHub Actions runs the same command for pull requests to `main` and pushes to `
 | Dimensions | The approved picture and film aspect, fitted entrance, and West and Perspex clearances against the reviewed limits. |
 | Motion mathematics | Full 30 fps sweep, footage cue alignment, signed vertical travel, exact returns and per-node isolation. The water-entry, sea and vessel checks cover real mesh contact, basin fit and digital registration. [Actuator logic and math](ACTUATOR-TESTS.md) |
 | Approval-film timing | Production clock under simulated ideal and offset presentation callbacks, one launch seek, trim boundaries, late callbacks and an explicit pause/seek. [Clock regression](verify-act1-film-clock.mjs) |
+| Inward Boat Landing | Shipped GLB, 800 ice addresses, both 30 fps clips, three moving shoreline pieces, threshold crossing and model clearances. [Bundled geometry regression](../blender/act1-blendstra/shallow-bay-review/verify-shallow-bay.mjs) |
+| Cell sound mapping | Per-piece and 100-piece bay assignment, shared storage, onset gating, drop and rise, and cue limits. [Sound mapping tests](verify-cell-sound-map.mjs) |
 | Automation and lighting | Saved-run decoding, cue editing and replay logic, and the RGBW lighting patch in a dry run. |
 
 To add a check, add its command to `checks` in [run-regressions.mjs](run-regressions.mjs). Use temporary paths for generated data and keep the check independent of live devices and credentials. Browser rendering, physical dimensions and bench measurements have their own evidence below.
@@ -29,6 +31,9 @@ To add a check, add its command to `checks` in [run-regressions.mjs](run-regress
 | Whole room and normal controls | [Earlier complete-room regression](previous-room-mainline/browser-qa.json) | Passed 12 groups on the preceding version. The new sea and archive changes have separate scoped checks above. |
 | Approved front film | [Playback receipt](previous-room-mainline/complete-room-front-browser.json) | Passed native playback, seek, wrap and local replacement on the preceding version. The approved film and model hashes match. |
 | Local launcher and video seeking | [HTTP smoke test](local-server-smoke.json) | Passed the room, manifest, records, GLB parts and MP4 byte-range responses. |
+| Individual and bay sound | [Native Chromium receipt](cell-sound-in-room.json) · [Ice control screenshot](cell-sound-in-room.png) | Confirmed all 800 addresses, exact assignment to the 100 pieces in Bay F, and audio from the selected piece on preview and motion. |
+| Resizable full-room side rail | [Live canvas and control measurements](room-side-splitter/receipt.json) · [Phone](room-side-splitter/phone-390-resized.png) · [Desktop](room-side-splitter/desktop-1280-resized.png) | Chromium updated both layout and WebGL drawing size after touch, mouse and keyboard resize. Scrolling stayed within the controls. |
+| Boat Landing camera and audio | [Independent camera test](../blender/act1-blendstra/shallow-bay-review/viewer/evidence/camera-motion/receipt.json) · [Crossing with stereo sound and separate docked still](../blender/act1-blendstra/shallow-bay-review/viewer/evidence/boat-landing-proof.mp4) | Mouse and touch moved the camera independently while the boat advanced. The earlier fixed camera recording shows the preset, threshold crossing, ice and single entry LED. |
 | Editable master and assets | [Blender open and hash receipt](native-blender.json) | Blender 5.2.3 LTS opened 612 objects at 30 fps with the approved screen object and packed assets. |
 | Integrated Act 1 and physical acceptance | [Current acceptance table](ACT1-INTEGRATED-REVIEW.md) | Installed sightlines, venue clearances, loaded motion, guarding, acoustic routing and fabrication checks remain open. |
 

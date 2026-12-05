@@ -1,0 +1,23 @@
+.view-splitter {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 4px;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.view-splitter::before {
+  content: '';
+  width: 4px;
+  height: clamp(32px, 13vh, 60px);
+  border-radius: 2px;
+  background: var(--console-divider, #8fa6a0);
+  pointer-events: none;
+}
+
+.view-splitter:is(:hover, :focus-visible)::before { background: var(--console-accent, #d7eb8b); }
+.view-splitter:focus-visible { outline: 1px solid var(--console-accent, #d7eb8b); outline-offset: 1px; }

@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Boat Landing · A Place in Time</title>
+  <link rel="stylesheet" href="/view-splitter.css">
   <link rel="stylesheet" href="./viewer.css">
+  <link rel="stylesheet" href="./landing-rig.css">
+  <link rel="stylesheet" href="/vtx-console.css">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
   <script type="module" src="./viewer.mjs"></script>
 </head>
-<body>
+<body class="vtx-console">
   <header class="topbar">
     <div class="title">
       <span class="exhibit-title">A Place in Time</span>
@@ -18,17 +21,21 @@
   </header>
   <main class="review">
     <div class="stage">
-      <canvas id="bay-view" aria-label="Close visitor view of the boat and ice fragment in the shallow bay"></canvas>
+      <canvas id="bay-view" tabindex="0" aria-label="Boat Landing 3D view" aria-describedby="bay-view-hint"></canvas>
       <p id="loading" class="stage-message" role="status">Loading the authored bay…</p>
+      <div id="bay-view-tools" class="view-tools" hidden>
+        <button id="reset-bay-view" type="button">Reset view</button>
+        <span id="bay-view-hint">Drag to turn. Wheel or pinch to zoom. Right drag or use two fingers to pan.</span>
+      </div>
       <div id="stage-readout" class="stage-readout" aria-hidden="true" hidden>
-        <span>Longitudinal gap</span>
+        <span>Display entry</span>
         <strong id="stage-distance">—</strong>
       </div>
     </div>
-    <section class="desk" aria-labelledby="control-title">
+    <section id="landing-controls" class="desk" aria-labelledby="control-title">
       <div class="desk-head">
         <h2 id="control-title">Move the boat</h2>
-        <p>The nearby ice, brash and wake respond to the hull. The other 799 ice nodes remain fixed.</p>
+        <p>Guide the boat through the display opening. Three shoreline pieces lower toward the landing while the other 797 ice nodes hold.</p>
       </div>
       <fieldset id="controls" disabled>
         <div class="scenario-field">
@@ -43,21 +50,29 @@
           <button type="button" data-drive="hold" aria-pressed="true">Hold</button>
           <button type="button" data-drive="reverse" aria-pressed="false">Back away</button>
         </div>
-        <div class="range-field">
-          <div class="range-label"><label for="boat-distance">Boat distance</label><output id="distance-readout" for="boat-distance" aria-live="off">—</output></div>
-          <input id="boat-distance" type="range" min="0" max=".7" step=".001" value=".7">
-        </div>
-        <div class="range-field">
-          <div class="range-label"><label for="boat-speed">Travel speed</label><output id="speed-readout" for="boat-speed" aria-live="off">—</output></div>
-          <input id="boat-speed" type="range" min="0.03" max="0.30" step=".01" value=".13">
+        <div class="range-controls">
+          <div class="range-field">
+            <div class="range-label"><label for="boat-distance">Boat distance</label><output id="distance-readout" for="boat-distance" aria-live="off">—</output></div>
+            <input id="boat-distance" type="range" min="0" max="1" step=".001" value="1">
+          </div>
+          <div class="range-field speed-field">
+            <div class="range-label"><label for="boat-speed">Travel speed</label><output id="speed-readout" for="boat-speed" aria-live="off">—</output></div>
+            <input id="boat-speed" type="range" min="0.03" max="0.30" step=".01" value=".07">
+          </div>
         </div>
       </fieldset>
       <p id="drive-status" class="drive-status" role="status">Waiting for the bay</p>
       <dl id="response" class="response" hidden>
-        <div><dt>Selected ice</dt><dd id="ice-response">—</dd></div>
+        <div><dt>Shoreline ice</dt><dd id="ice-response">—</dd></div>
         <div><dt>Free brash</dt><dd id="brash-response">—</dd></div>
         <div><dt>Entry LED</dt><dd id="entry-response">—</dd></div>
       </dl>
+      <div class="rig-scroll" role="region" aria-label="Scrollable sound and lighting controls" tabindex="0">
+        <details id="landing-rig">
+          <summary>Sound &amp; lighting</summary>
+          <div id="landing-rig-controls"></div>
+        </details>
+      </div>
     </section>
   </main>
 </body>

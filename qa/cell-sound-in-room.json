@@ -1,0 +1,91 @@
+{
+  "status": "pass",
+  "browser": "Chromium native Web Audio / HRTF",
+  "scope": "local full room",
+  "nativeCells": 800,
+  "bulkBay": "F",
+  "bulkWrites": 100,
+  "outsideBayWrites": 0,
+  "sameBayOverride": {
+    "address": "F-09-02",
+    "clip": "ice-fracture",
+    "neighborsKept": 99
+  },
+  "individualOverride": {
+    "address": "H-09-09",
+    "clip": "landing-rope"
+  },
+  "nativePreview": {
+    "model": "HRTF",
+    "loop": false,
+    "duration": 3.4,
+    "gain": 0.699999988079071,
+    "position": [
+      5.6337690353393555,
+      1.2215179204940796,
+      -6.939365863800049
+    ],
+    "modeledPosition": [
+      5.6337689742458705,
+      1.2215179624706618,
+      -6.939365944925358
+    ]
+  },
+  "nativeMovementOnset": {
+    "model": "HRTF",
+    "loop": false,
+    "duration": 3.4,
+    "gain": 0.699999988079071,
+    "position": [
+      5.6337690353393555,
+      1.2315179109573364,
+      -6.939365863800049
+    ],
+    "modeledPosition": [
+      5.6337689742458705,
+      1.2315179624706618,
+      -6.939365944925358
+    ],
+    "measuredOffsetM": 0.01
+  },
+  "nativeAfterReturn": {
+    "model": "HRTF",
+    "loop": false,
+    "duration": 3.4,
+    "gain": 0.699999988079071,
+    "position": [
+      5.6337690353393555,
+      1.2135179042816162,
+      -6.939365863800049
+    ],
+    "modeledPosition": [
+      5.6337689742458705,
+      1.2135179624706618,
+      -6.939365944925358
+    ],
+    "measuredOffsetM": -0.008
+  },
+  "noRepeatWhileHeldOrScrubbed": true,
+  "ambientLoopsWhenEnabled": 3,
+  "mutedOnInitialLoad": true,
+  "clipResponses": {
+    "coastal-wind.mp3": 200,
+    "open-bay.mp3": 200,
+    "sheltered-camp.mp3": 200,
+    "ice-fracture.mp3": 200,
+    "brash-ice.mp3": 200,
+    "boots-on-snow.mp3": 200,
+    "field-pencil.mp3": 200,
+    "timber-rigging.mp3": 200,
+    "landing-rope.mp3": 200,
+    "penguin-colony.mp3": 200
+  },
+  "pageErrors": [],
+  "screenshot": "cell-sound-in-room.png",
+  "sameOriginFreshDocumentReadback": {
+    "saved": "landing-rope",
+    "muted": true,
+    "cleared": true
+  },
+  "screenshotScope": "Cropped actual Chromium Ice panel, Bay F / F-00-00 / Brash ice."
+}
