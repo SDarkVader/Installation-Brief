@@ -1,7 +1,7 @@
 {
   "scope": "Local integrated candidate in Chromium with iPhone 13 touch emulation at 390 × 664. Software WebGL rendering was throttled for headless test repeatability. No iPhone hardware was tested.",
-  "baseCommit": "3d258bdf7dc570c36321c594f96a76f4c84c13dd",
-  "candidate": "Working tree on review/act1-integrated",
+  "baseCommit": "8e776313d91680e4ad66e63c25d815a3804f8220",
+  "candidate": "Exact dist tree at 8e776313 on review/act1-integrated",
   "sourceSha256": {
     "blender": "5d4d880e340739859c784fbbab35cf8795f575b5825aa8bc9fab3add76ee585f",
     "agyGlb": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1",
@@ -85,7 +85,7 @@
       "master": {
         "name": "mobile-master.webm",
         "ready": 4,
-        "time": 3.4483,
+        "time": 3.8285,
         "paused": true
       },
       "A": {
@@ -109,7 +109,7 @@
       "D": {
         "name": "mobile-D.webm",
         "ready": 4,
-        "time": 2.2221,
+        "time": 2.213,
         "paused": true
       },
       "E": {
@@ -168,12 +168,12 @@
         "width": 371,
         "height": 512
       },
-      "mobile-G.webm": {
-        "width": 371,
-        "height": 512
-      },
       "mobile-master.webm": {
         "width": 2048,
+        "height": 512
+      },
+      "mobile-G.webm": {
+        "width": 371,
         "height": 512
       },
       "mobile-H.webm": {
@@ -223,6 +223,38 @@
       "restoredManualControls": true
     }
   },
-  "verifiedAt": "2026-12-05T20:29:14.935Z",
-  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)"
+  "verifiedAt": "2026-12-05T20:42:29.820Z",
+  "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "environment": {
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "visit": "Local Cloud Linux, 390 × 664 iPhone 13 emulation",
+    "stylesheetHref": "./style.css",
+    "softwareFrameDelayMs": {
+      "scenesRetry": 1600,
+      "transports": 8000
+    },
+    "firstSceneRun": "While both software browser suites ran in parallel, preview movement did not satisfy the assertion within 90 seconds. The independent retry passed the full scene suite."
+  },
+  "exactNativeSceneCheck": {
+    "sceneCount": 8,
+    "cellCount": 800,
+    "checkedFrameRate": 30
+  },
+  "subsequentStartupAndRestore": {
+    "revision": "f60f99658a1eea6ad9b60644a2b2739b10b3c141",
+    "viewport": [
+      390,
+      664
+    ],
+    "readyMs": 16122,
+    "ready": "Room ready · 800 ice nodes",
+    "assets": {
+      "/style.css": 200,
+      "/app.js": 200
+    },
+    "isolated": "E-00-00",
+    "restoredCellCount": 800,
+    "restoredCamera": "PerspectiveCamera",
+    "errors": []
+  }
 }

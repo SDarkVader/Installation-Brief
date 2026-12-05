@@ -22,11 +22,11 @@ async function main() {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     // Leave headless software WebGL time to process touch events between renders.
-    if (!process.env.ANT021_GPU) await page.addInitScript(() => {
+    if (!process.env.ANT021_GPU) await page.addInitScript(frameDelay => {
       const requestFrame = requestAnimationFrame.bind(window);
-      window.requestAnimationFrame = callback => setTimeout(() => requestFrame(callback), 8000);
+      window.requestAnimationFrame = callback => setTimeout(() => requestFrame(callback), frameDelay);
       window.cancelAnimationFrame = clearTimeout;
-    });
+    }, Number(process.env.ANT021_SOFTWARE_FRAME_MS) || 8000);
     const tab = name => page.locator(`[data-review-tab="${name}"]`);
     const isolate = page.locator('#btn-isolate-cell');
     const snapshot = () => page.evaluate(() => window.ant021Review.snapshot());
@@ -69,10 +69,16 @@ async function main() {
     assert.equal(new Set(choices).size, 8);
     await scenes.selectOption(choices.at(-1));
     await page.locator('#play-archive-scene').tap();
-    await waitFor(() => {
-      const state = window.ant021Review.snapshot();
-      return state.performance?.sceneIndex === 7 && state.ice.movedCount > 0;
-    });
+    try {
+      await waitFor(() => {
+        const state = window.ant021Review.snapshot();
+        return state.performance?.sceneIndex === 7 && state.ice.movedCount > 0;
+      });
+    } catch (error) {
+      const state = await snapshot();
+      throw Error(`Scene preview stopped at ${state.performance?.id}, cue frame ${state.cueFrame}, ` +
+        `film ${state.frontFilm.time}s and ${state.ice.movedCount} moving pieces`, { cause: error });
+    }
     const scene = await snapshot();
     assert.equal(scene.ice.solo, null);
     assert.equal(scene.roomVisible, true);
