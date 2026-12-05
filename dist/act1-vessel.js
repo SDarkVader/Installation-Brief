@@ -370,6 +370,20 @@ export function createAct1Vessel(THREE, {root}) {
 
   return {
     update, drawRearPicture, status,
+    async prepareShaders(renderer, camera, scene) {
+      // Each layer can first appear in the middle of a timed cue. Compile both
+      // clipping and blend variants before the room exposes its show controls.
+      for (const [group, materials] of [[native,parts],[projection,projectedParts]]) {
+        try {
+          for (const weight of [1,.5]) {
+            materials.weight(weight);
+            await renderer.compileAsync(group,camera,scene);
+          }
+        } finally {
+          materials.weight(1);
+        }
+      }
+    },
     dispose() {
       if (disposed) return;
       disposed = true;

@@ -254,6 +254,7 @@ let approvedFrontPlayRequest = null;
 let approvedFrontPlaybackBlocked = false;
 let approvedFrontManual = false;
 let frontLaunch = null;
+let frontPhaseLock = null;
 let frontPresented = null;
 let frontUploaded = null;
 let frontDrawn = null;
@@ -508,6 +509,22 @@ function wrappedError(actual, expected, duration) {
   return ((actual - expected + duration * 1.5) % duration) - duration / 2;
 }
 
+function correctFrontPhase(now, metadata) {
+  if (!frontPhaseLock || !state.showRunning || !state.followShow || approvedFrontManual ||
+      mediaSource('front') !== approvedFront || approvedFrontVideo.paused || approvedFrontVideo.seeking ||
+      !approvedFront.duration || now - metadata.expectedDisplayTime > 50) return;
+  const error = wrappedError(metadata.mediaTime, showClockAt(metadata.expectedDisplayTime) % approvedFront.duration,
+    approvedFront.duration);
+  if (Math.abs(error) > 1 / 12) return;
+  frontPhaseLock.error += (error - frontPhaseLock.error) * .04;
+  if (now - frontPhaseLock.at < 350) return;
+  frontPhaseLock.at = now;
+  const bounded = Math.max(-.004, Math.min(.004, -frontPhaseLock.error / 3));
+  const trim = Math.abs(frontPhaseLock.error) < .004 ? 0 : Math.round(bounded * 2000) / 2000;
+  const rate = state.showRate * (1 + trim);
+  if (approvedFrontVideo.playbackRate !== rate) approvedFrontVideo.playbackRate = rate;
+}
+
 function onFrontPresentation(now, metadata) {
   frontPresented = {mediaTime:metadata.mediaTime,presentedFrames:metadata.presentedFrames,
     expectedDisplayTime:metadata.expectedDisplayTime,presentationTime:metadata.presentationTime,presentedAt:now};
@@ -527,8 +544,9 @@ function onFrontPresentation(now, metadata) {
       showAnchor = {time,at};
       showJournal.startEpochMs = performance.timeOrigin + at;
       frontLaunch = null;
+      frontPhaseLock = {error:0,at:now};
     }
-  }
+  } else correctFrontPhase(now, metadata);
   window.dispatchEvent(new CustomEvent('ant021:video-frame',{detail:{...frontPresented,
     showAtPresentation:showClockAt(metadata.expectedDisplayTime),launchPending:Boolean(frontLaunch)}}));
   frontPresentationHandle = approvedFrontVideo.requestVideoFrameCallback(onFrontPresentation);
@@ -548,16 +566,17 @@ function approvedFrontTiming() {
 
 function syncApprovedFront(force = false) {
   const timing = approvedFrontTiming();
-  if (!timing) { frontLaunch = null; return; }
+  if (!timing) { frontLaunch = frontPhaseLock = null; return; }
   const video = approvedFrontVideo;
-  if (video.playbackRate !== state.showRate) video.playbackRate = state.showRate;
+  if ((force || !frontPhaseLock) && video.playbackRate !== state.showRate) video.playbackRate = state.showRate;
   if (!state.showRunning) {
-    frontLaunch = null;
+    frontLaunch = frontPhaseLock = null;
     if (!video.paused) video.pause();
     if (force && Math.abs(video.currentTime - timing.expected) > 1 / 48) seekApprovedFront(timing.expected);
     return;
   }
   if (force) {
+    frontPhaseLock = null;
     if (video.requestVideoFrameCallback) {
       frontLaunch = {target:timing.expected,rate:state.showRate,time:state.showTime,deadline:performance.now()+2000};
       showJournal.startEpochMs = null;
@@ -568,7 +587,7 @@ function syncApprovedFront(force = false) {
 }
 
 function takeManualFrontControl() {
-  frontLaunch = null;
+  frontLaunch = frontPhaseLock = null;
   approvedFrontManual = true;
   approvedFrontPlaybackBlocked = false;
   approvedFrontVideo.playbackRate = 1;
@@ -1411,6 +1430,7 @@ async function loadSceneGlb() {
     updateWater(1);
     updateTrustBeat(0,0);
     await initPanoramaCompositor();
+    await act1Vessel.prepareShaders?.(renderer,perspCamera,scene);
     state.loaded = true;
     applyArticulationState();
     loadingOverlay.classList.add('hidden');
