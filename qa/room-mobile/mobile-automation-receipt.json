@@ -1,0 +1,41 @@
+[
+  {
+    "stage": "recorded",
+    "details": {
+      "cues": 4,
+      "frames": [
+        0,
+        9
+      ],
+      "fixture": "ALL"
+    }
+  },
+  {
+    "stage": "saved and exported",
+    "details": {
+      "saved": [
+        "Hardware mobile QA"
+      ],
+      "bytes": 9814,
+      "version": 1,
+      "deltaCues": 4
+    }
+  },
+  {
+    "stage": "replayed and restored",
+    "details": {
+      "fixture": "ALL",
+      "sound": "100",
+      "wall": "43"
+    }
+  },
+  {
+    "stage": "imported",
+    "details": {
+      "saved": [
+        "Hardware mobile QA",
+        "Hardware mobile QA (2)"
+      ]
+    }
+  }
+]

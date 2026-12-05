@@ -1,0 +1,32 @@
+{
+  "source": "2a85f5278e847d15fd16f81cebb867202c615c7e",
+  "browser": "Headless Chrome via Playwright Core 1.56.1",
+  "renderer": "ANGLE / NVIDIA GeForce RTX 4070 Ti SUPER / Direct3D 11",
+  "viewport": [390, 664],
+  "touch": true,
+  "pass": true,
+  "exitCode": 0,
+  "elapsedSeconds": 15.88,
+  "isolated": "E-00-00",
+  "restoredBays": {"A":100,"B":100,"C":100,"D":100,"E":100,"F":100,"G":100,"H":100},
+  "frontFilm": "ANT-021_Approved_Panorama_Slower_Approach.mp4",
+  "frontSeekSeconds": 22,
+  "sceneClockRunningThroughIsolation": true,
+  "axis": "vertical",
+  "rotation": false,
+  "resetPreset": "visitor",
+  "scenes": [
+    {"id":"coast-in-view","moved":800,"finish":"clouded"},
+    {"id":"waters-edge","moved":800,"finish":"clear"},
+    {"id":"between-floes","moved":800,"finish":"clear"},
+    {"id":"light-through-ice","moved":800,"finish":"blue"},
+    {"id":"blue-at-the-shore","moved":800,"finish":"blue"},
+    {"id":"bright-face","moved":800,"finish":"blue"},
+    {"id":"white-over-blue","moved":800,"finish":"clouded"},
+    {"id":"quieter-coast","moved":800,"finish":"clouded"}
+  ],
+  "pageErrors": [],
+  "diagnosticNativePreloadCancellations": ["/videos/01_arrival_walk.mp4","/videos/03_fragment_isolation_test.mp4","/videos/03_continuous_calving_cue.mp4"],
+  "screenshot": "mobile-review.png",
+  "screenshotSHA256": "05f5bb03b9132269bdd5749f091749034ae31817c9058045265ec23348f199c0"
+}
