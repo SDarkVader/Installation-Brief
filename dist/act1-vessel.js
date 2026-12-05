@@ -226,6 +226,7 @@ function pictureSilhouette(THREE, native) {
   const bounds=new THREE.Box3().setFromPoints(points.flatMap(face=>face.vertices));
   const density=1400;
   const canvas=document.createElement('canvas');
+  canvas.dataset.act1Vessel='rear-native-hull';
   canvas.width=Math.ceil((bounds.max.x-bounds.min.x)*density)+4;
   canvas.height=Math.ceil((bounds.max.y-bounds.min.y)*density)+4;
   const ctx=canvas.getContext('2d');
@@ -358,6 +359,8 @@ export function createAct1Vessel(THREE, {root}) {
     return {
       ...pose, available:true, rearVisible:visible, rearPictureVisible:pictureVisible,
       rearExtensionVisible:projection.visible, normalFrontOverlay:false,
+      // Original recorder field aliases. Both fractions now belong to the rear display.
+      frontFraction:pose.pictureFraction,rearFraction:pose.reliefFraction,
       brashDisplaced:floes.filter(floe=>floe.z-floe.restZ>.0002).length,
       classification:ACT1_VESSEL_SCORE.classification,
       approvedFilmRelation:ACT1_VESSEL_SCORE.approvedFilmRelation,
