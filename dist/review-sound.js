@@ -278,6 +278,7 @@ export function createReviewSound(container) {
       }
     },
     audition(bay) { if (Object.hasOwn(bayEffects, bay)) spot(bayEffects[bay], [bayX(bay), 1.05, -6.9]); },
+    impact(clip,position) { spot(clip,position,.65); },
     update(camera, {cueFrame, cuePlaying, isolateEf02} = {}) {
       if (enabled && cuePlaying && !isolateEf02 && cueFrame - previousFrame < 45) {
         calving.forEach(([frame, clip], i) => {

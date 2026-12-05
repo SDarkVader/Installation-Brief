@@ -11,6 +11,7 @@ import { createAutomationConsole } from './automation-console.js';
 import { createWestLightBalance } from './west-light-balance.js';
 import { ACT1_VESSEL_SCORE, createAct1Vessel } from './act1-vessel.js';
 import { ACT1_CALVING_CUES, ACT1_CALVING_START, act1CalvingAt } from './act1-calving.js';
+import { ACT1_WATER_CAP, act1WaterEntryAt } from './act1-water-entry.js';
 import { createLedControls } from './led-controls.js';
 import { createReviewSound } from './review-sound.js';
 import { step } from './walk-logic.mjs';
@@ -33,6 +34,8 @@ const COAST_BAY_TRAVEL = [.026,-.023,.021,-.028,-.036,.031,-.025,.018];
 const coastBays = Object.fromEntries(BAY_LETTERS.map(bay => [bay,{lift:0,pulse:0,colour:'#5ac8fa'}]));
 const coastDesk = new Map();
 let lastCoastMotion = { elapsed: null, visitorActive: false };
+let waterEntry = null;
+let previousSoundShowTime = null;
 
 const MOODS = {
   glacial: { label: 'Glacial Blue', wallHex: 0x42b8ff, skyHex: 0x9cd4ff, groundHex: 0x0b1624, bgHex: 0x050a11, hemi: 1.05, wallMul: 1.0 },
@@ -250,6 +253,13 @@ let approvedFrontFailed = false;
 let approvedFrontPlayRequest = null;
 let approvedFrontPlaybackBlocked = false;
 let approvedFrontManual = false;
+let frontLaunch = null;
+let frontPresented = null;
+let frontUploaded = null;
+let frontDrawn = null;
+let frontPresentationHandle = null;
+let observedFrontMesh = null;
+const surfaceProbe = new THREE.Raycaster(new THREE.Vector3(),new THREE.Vector3(0,-1,0),0,4);
 let showAnchor = { time: 0, at: 0 };
 const clipBindings = new Map();
 let currentPerformance = icePerformanceAt(0);
@@ -359,7 +369,7 @@ function scoreTime() {
   const progress = (actual - marker.time) / Math.max(1 / 30,playable);
   return marker.scene.start + THREE.MathUtils.clamp(progress,0,1) * marker.scene.motionDuration;
 }
-const showJournal = { startEpochMs: null, startCount: 0, seekCount: 0 };
+const showJournal = { startEpochMs: null, startCount: 0, seekCount: 0, filmSeekCount: 0 };
 
 function mediaSource(id) {
   return mediaImporter.get(id) ?? (id === 'front' && !approvedFrontFailed ? approvedFront : null);
@@ -367,8 +377,22 @@ function mediaSource(id) {
 
 function updateFrontPicture() {
   const source = mediaSource('front');
-  frontVideoPreview.apply(sceneHandles.frontPicture,
+  const mesh = sceneHandles.frontPicture;
+  frontVideoPreview.apply(mesh,
     source?.video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA ? source : null);
+  const texture = mesh?.material?.map;
+  if (source !== approvedFront || !texture?.isVideoTexture) return;
+  texture.onUpdate = () => { frontUploaded = frontPresented; };
+  if (observedFrontMesh !== mesh) {
+    observedFrontMesh = mesh;
+    const original = mesh.onAfterRender;
+    mesh.onAfterRender = function (...args) {
+      original?.apply(this,args);
+      if (this.material?.map?.image !== approvedFrontVideo || !frontUploaded) return;
+      const now = performance.now();
+      frontDrawn = {...frontUploaded,drawTime:now,showTime:showClockAt(now)};
+    };
+  }
 }
 
 function readMediaControls() {
@@ -406,8 +430,9 @@ const mediaImporter = createMediaImporter({
   slots: ['front', 'master', ...BAY_LETTERS],
   onChange({id, source}) {
     if (id === 'front') {
+      frontUploaded = frontDrawn = null;
       updateFrontPicture();
-      if (source) approvedFrontVideo.pause();
+      if (source) { frontLaunch = null; approvedFrontVideo.pause(); }
       else {
         approvedFrontManual = false;
         approvedFrontPlaybackBlocked = false;
@@ -466,33 +491,76 @@ function playApprovedFront() {
 }
 
 function showClockAt(now) {
+  if (state.showRunning && frontLaunch) {
+    if (now < frontLaunch.deadline) return showAnchor.time;
+    // The exhibit remains operable if a browser cannot present the approved film.
+    // The proof will report this launch as unverified rather than infer video timing.
+    frontLaunch = null;
+    showAnchor = {time:showAnchor.time,at:now};
+    showJournal.startEpochMs = performance.timeOrigin + now;
+  }
   return state.showRunning
     ? Math.min(SHOW_LENGTH, showAnchor.time + Math.max(0, now - showAnchor.at) * state.showRate / 1000)
     : state.showTime;
+}
+
+function wrappedError(actual, expected, duration) {
+  return ((actual - expected + duration * 1.5) % duration) - duration / 2;
+}
+
+function onFrontPresentation(now, metadata) {
+  frontPresented = {mediaTime:metadata.mediaTime,presentedFrames:metadata.presentedFrames,
+    expectedDisplayTime:metadata.expectedDisplayTime,presentationTime:metadata.presentationTime,presentedAt:now};
+  if (frontLaunch && state.showRunning && approvedFront.duration && !approvedFrontVideo.seeking) {
+    const {target,rate,time} = frontLaunch;
+    const delta = wrappedError(metadata.mediaTime,target,approvedFront.duration);
+    if (Math.abs(delta) < 1 / 12) {
+      const at = metadata.expectedDisplayTime - delta * 1000 / rate;
+      showAnchor = {time,at};
+      showJournal.startEpochMs = performance.timeOrigin + at;
+      frontLaunch = null;
+    }
+  }
+  window.dispatchEvent(new CustomEvent('ant021:video-frame',{detail:{...frontPresented,
+    showAtPresentation:showClockAt(metadata.expectedDisplayTime),launchPending:Boolean(frontLaunch)}}));
+  frontPresentationHandle = approvedFrontVideo.requestVideoFrameCallback(onFrontPresentation);
+}
+
+function seekApprovedFront(time) {
+  showJournal.filmSeekCount += 1;
+  approvedFrontVideo.currentTime = time;
 }
 
 function approvedFrontTiming() {
   const duration = approvedFront.duration;
   if (!state.followShow || approvedFrontManual || mediaSource('front') !== approvedFront || !duration) return null;
   const expected = state.showTime % duration;
-  const offset = approvedFrontVideo.currentTime - expected;
-  const drift = ((offset + duration * 1.5) % duration) - duration / 2;
-  return { expected, drift };
+  return { expected, drift:wrappedError(approvedFrontVideo.currentTime,expected,duration) };
 }
 
 function syncApprovedFront(force = false) {
   const timing = approvedFrontTiming();
-  if (!timing) return;
+  if (!timing) { frontLaunch = null; return; }
   const video = approvedFrontVideo;
-  if (!state.showRunning && !video.paused) video.pause();
   if (video.playbackRate !== state.showRate) video.playbackRate = state.showRate;
-  const circulating = state.showRunning && !force;
-  const error = circulating ? Math.abs(timing.drift) : Math.abs(video.currentTime - timing.expected);
-  if (!video.seeking && error > (circulating ? 1 / 12 : 1 / 48)) video.currentTime = timing.expected;
+  if (!state.showRunning) {
+    frontLaunch = null;
+    if (!video.paused) video.pause();
+    if (force && Math.abs(video.currentTime - timing.expected) > 1 / 48) seekApprovedFront(timing.expected);
+    return;
+  }
+  if (force) {
+    if (video.requestVideoFrameCallback) {
+      frontLaunch = {target:timing.expected,rate:state.showRate,time:state.showTime,deadline:performance.now()+2000};
+      showJournal.startEpochMs = null;
+    }
+    if (Math.abs(video.currentTime - timing.expected) > 1 / 48) seekApprovedFront(timing.expected);
+  }
   if (state.showRunning && video.paused && !video.seeking && !approvedFrontPlaybackBlocked) void playApprovedFront();
 }
 
 function takeManualFrontControl() {
+  frontLaunch = null;
   approvedFrontManual = true;
   approvedFrontPlaybackBlocked = false;
   approvedFrontVideo.playbackRate = 1;
@@ -500,7 +568,7 @@ function takeManualFrontControl() {
 
 approvedFrontVideo.addEventListener('loadeddata', () => {
   updateFrontPicture();
-  syncApprovedFront(true);
+  syncApprovedFront(!state.showRunning);
   if (mediaSelector.value === 'front') readMediaControls();
 });
 approvedFrontVideo.addEventListener('error', () => {
@@ -550,7 +618,7 @@ mediaSeek.addEventListener('input', () => {
   syncSceneFromClip(id, mediaSource(id), time);
   if (mediaSource(id) === approvedFront) {
     takeManualFrontControl();
-    approvedFrontVideo.currentTime = time;
+    seekApprovedFront(time);
   } else mediaImporter.seek(id, time);
   if (id !== 'front') panoramaState.needsRedraw = true;
 });
@@ -558,11 +626,15 @@ window.addEventListener('pagehide', event => {
   if (event.persisted) return;
   frontVideoPreview.restore();
   mediaImporter.dispose();
+  if (frontPresentationHandle !== null) approvedFrontVideo.cancelVideoFrameCallback?.(frontPresentationHandle);
   approvedFrontVideo.pause();
   approvedFrontVideo.removeAttribute('src');
   approvedFrontVideo.load();
 });
 bindMediaSlot('master');
+if (approvedFrontVideo.requestVideoFrameCallback) {
+  frontPresentationHandle = approvedFrontVideo.requestVideoFrameCallback(onFrontPresentation);
+}
 approvedFrontVideo.src = new URL('./media/' + approvedFront.fileName, import.meta.url).href;
 void playApprovedFront();
 
@@ -772,6 +844,7 @@ function updateCoastMotion(now, force = false) {
   const elapsed = cueSeconds();
   const performanceTime = scoreTime();
   if (currentPerformance.seconds !== performanceTime) currentPerformance = icePerformanceAt(performanceTime);
+  waterEntry = state.followShow && !state.isolated ? act1WaterEntryAt(state.showTime) : null;
   const calving = !state.followShow && !state.scenePreview && !state.isolated && state.activePreset === 'ortho_section' ? act1CalvingAt(ACT1_CALVING_START + elapsed) : null;
   const visiting = [];
   for (const bay of BAY_LETTERS) {
@@ -792,10 +865,10 @@ function updateCoastMotion(now, force = false) {
   }
   if (!force && elapsed === lastCoastMotion.elapsed &&
       performanceTime === lastCoastMotion.performanceTime && !visiting.length && !lastCoastMotion.visitorActive) return;
-  const cues = state.isolated ? [] : calving ? [...ACT1_CALVING_CUES, ...visiting] : visiting;
-  const field = !state.isolated && !calving && currentPerformance.active ? currentPerformance.offsetAt : undefined;
-  ice.update({ elapsed, epoch: 0 }, cues, field);
-  const cueLights = calving?.lights ?? [];
+  const cues = state.isolated ? [] : waterEntry ? waterEntry.cues : calving ? [...ACT1_CALVING_CUES, ...visiting] : visiting;
+  const field = !state.isolated && !waterEntry && !calving && currentPerformance.active ? currentPerformance.offsetAt : undefined;
+  ice.update({ elapsed:waterEntry ? state.showTime : elapsed, epoch: 0 }, cues, field);
+  const cueLights = waterEntry?.lights ?? calving?.lights ?? [];
   ice.setCueLights(roomLighting?.iceCueLights(cueLights) ?? cueLights);
   lastCoastMotion = { elapsed, performanceTime, visitorActive: visiting.length > 0 };
 
@@ -805,7 +878,7 @@ function updateCoastMotion(now, force = false) {
     const age = zone.eventStartedAt === null ? Infinity : (now - zone.eventStartedAt) / 1000;
     const visitorPulse = state.isolated || !zone.localEvent ? 0 : smoothstep01(age / 1.2) * (1 - smoothstep01((age - 2.2) / 3.45));
     const lift = state.isolated ? 0 : ice.bayMotion(bay);
-    const releasePulse = bay === 'E' ? (calving?.waterPulse ?? 0) * .84 : 0;
+    const releasePulse = bay === 'E' ? (waterEntry?.waterPulse ?? calving?.waterPulse ?? 0) * .84 : 0;
     const pulse = Math.max(visitorPulse * .8, releasePulse, THREE.MathUtils.clamp(Math.abs(lift) / .038, 0, 1));
     if (lift !== response.lift || pulse !== response.pulse) {
       panoramaState.needsRedraw = true;
@@ -829,7 +902,7 @@ function updateCoastLook(now) {
     ice.setBayLight(bay,roomLighting?.look('ICE-'+bay,output) ?? output);
   }
   articulatedSea?.update({ time: state.followShow ? state.showTime : state.cuePlaying ? cueSeconds() : now / 1000,
-    bays: coastBays, level: state.waterLevel,
+    bays: coastBays, level: state.waterLevel, calvingCalm:waterEntry?.calm ?? 0,
     surge: waterFields.follow.checked ? currentPerformance.scene.wall.surge : Number(waterFields.surge.value) / 100,
     tint: waterFields.follow.checked ? currentPerformance.scene.wall.colour : waterFields.tint.value });
 }
@@ -843,12 +916,12 @@ function applyArticulationState() {
   captionTc.textContent = `f=${stamp} · 30 fps`;
   sliderCueFrame.max = String(localCueEnd());
   sliderCueFrame.value = String(Math.round(state.cueFrame));
-  captionPhasePill.textContent = state.isolated ? 'INSPECT' : `${chapter.index + 1} / 8`;
+  captionPhasePill.textContent = state.isolated ? 'INSPECT' : waterEntry ? 'BAY E' : `${chapter.index + 1} / 8`;
   captionPhasePill.className = 'phase-pill ' + (state.isolated ? 'isolated' : 'intact');
-  captionText.textContent = state.isolated ? `${state.isolated} · Vertical travel` : chapter.title;
+  captionText.textContent = state.isolated ? `${state.isolated} · Vertical travel` : waterEntry?.caption ?? chapter.title;
   byId('scene-archive-note').textContent = chapter.caption;
   const archiveRecord = state.selectedBay ? activeRecord(state.selectedBay) : null;
-  updateCaptionRail(!state.isolated && (archiveRecord?.caption ?? panoramaState.beat?.caption) || chapter.title);
+  updateCaptionRail(waterEntry?.caption ?? (!state.isolated && (archiveRecord?.caption ?? panoramaState.beat?.caption) || chapter.title));
 
 }
 
@@ -1309,7 +1382,7 @@ async function loadSceneGlb() {
     }
 
     mountCaptionRail(root);
-    ice = connectAgyVerticalCells(THREE,root,{up:.065,down:.050});
+    ice = connectAgyVerticalCells(THREE,root,{up:.065,down:.050,waterEntryCaps:true});
     scene.updateMatrixWorld(true);
     scene.attach(ice.group);
     articulatedSea = connectArticulatedSea(THREE,root);
@@ -1560,6 +1633,7 @@ function renderPanoramaComposite(now) {
     ctx.drawImage(panoramaState.scratchCanvas, drawX, 0);
   }
 
+  act1Vessel?.drawRearPicture?.(ctx,compW,compH);
   tex.needsUpdate = true;
   panoramaState.needsRedraw = false;
   panoramaState.lastDrawMs = now;
@@ -2013,20 +2087,31 @@ function animate(now) {
   }
   automation?.update();
   updateCoastLook(now);
+  if (waterEntry && state.showRunning && previousSoundShowTime !== null) {
+    for (const impact of waterEntry.impacts) {
+      if (impact.second > previousSoundShowTime && state.showTime - impact.second < .3) {
+        reviewSound.impact(impact.sound,impact.position);
+      }
+    }
+  }
+  previousSoundShowTime = state.showRunning ? state.showTime : null;
 
   // Refresh live 8-zone feathered rear panorama if pulsing, playing video, or dirty
+  const vesselWasVisible = act1Vessel?.status().rearPictureVisible;
+  act1Vessel?.update(state.followShow ? state.showTime : ACT1_VESSEL_SCORE.rear.berthSecond,{enabled:!state.iceOnly});
+  const vesselIsVisible = act1Vessel?.status().rearPictureVisible;
+  if (vesselWasVisible !== vesselIsVisible) panoramaState.needsRedraw = true;
   const hasLiveOverlay = mediaImporter.get('master')?.video.paused === false || BAY_LETTERS.some((id) => {
     const z = panoramaState.zones[id];
     return z.localEvent || mediaImporter.get(id)?.video.paused === false;
   });
-  if ((panoramaState.needsRedraw || hasLiveOverlay) && now - panoramaState.lastDrawMs >= 33) {
+  if ((panoramaState.needsRedraw || hasLiveOverlay || vesselIsVisible) && now - panoramaState.lastDrawMs >= 33) {
     renderPanoramaComposite(now);
   }
 
   updateWater(dt);
   leds?.update(dt);
   westBalance?.update();
-  act1Vessel?.update(state.followShow ? state.showTime : ACT1_VESSEL_SCORE.rear.berthSecond,{enabled:!state.iceOnly});
   if (activeCamera !== planCamera) controls.update();
   reviewSound.update(activeCamera,{cueFrame:state.cueFrame,cuePlaying:state.cuePlaying && state.activePreset === 'ortho_section' && !state.scenePreview});
   if (roomLighting) roomLighting.render(() => { westBalance?.update(); renderer.render(scene,activeCamera); });
@@ -2035,10 +2120,13 @@ function animate(now) {
 
 window.ant021Review = Object.freeze({
   snapshot() {
+    const activeEntry = waterEntry ? {number:waterEntry.number,activeId:waterEntry.activeId,waterPulse:waterEntry.waterPulse,
+      caption:waterEntry.caption,impacts:waterEntry.impacts,lights:waterEntry.lights,calm:waterEntry.calm} : null;
     return {
       loaded:state.loaded, preset:state.activePreset, iceOnly:state.iceOnly, isolated:state.isolated,
       selectedCell:cellPicker.value, tempo:state.tempo, cueFrame:state.cueFrame,
-      show:{seconds:state.showTime, phase:SHOW_PHASES[state.showPhase],rate:state.showRate,running:state.showRunning,...showJournal},
+      show:{seconds:state.showTime, phase:SHOW_PHASES[state.showPhase],rate:state.showRate,running:state.showRunning,
+        launchPending:Boolean(frontLaunch),...showJournal},
       roomVisible:roomRoot?.visible, scenePosition:activeCamera.position.toArray(), cameraType:activeCamera.type,
       ice:ice?.status(), water:wallWater?.status(), led:leds?.getState?.(), westLight:westBalance?.status(),
       vessel:act1Vessel?.status(), roomLighting:roomLighting?.status(), automation:automation?.status(),
@@ -2046,7 +2134,7 @@ window.ant021Review = Object.freeze({
         wallFinish:currentPerformance.scene.wall.finish,shotTime:currentPerformance.scene.footageSecond,elapsed:currentPerformance.elapsed,
         bindings:Object.fromEntries([...clipBindings].map(([id,entries])=>[id,[...entries.values()]
           .map(entry=>({scene:entry.scene.id,time:entry.time}))]))},
-      calving:state.followShow ? act1CalvingAt(state.showTime) : null,
+      calving:activeEntry, waterEntry:activeEntry,
       coast:structuredClone(coastBays), sea:articulatedSea?.status(),
       records:Object.fromEntries(BAY_LETTERS.map(bay => [bay,activeRecord(bay)?.id ?? null])),
       media:Object.fromEntries(['master',...BAY_LETTERS].map(id => {
@@ -2062,11 +2150,23 @@ window.ant021Review = Object.freeze({
         width:mediaSource('front')?.video.videoWidth ?? 0,height:mediaSource('front')?.video.videoHeight ?? 0,
         paused:mediaSource('front')?.video.paused ?? true,
         transport:approvedFrontTiming(),
+        presented:mediaSource('front') === approvedFront ? frontPresented : null,
+        texturePresentedFrames:mediaSource('front') === approvedFront ? frontUploaded?.presentedFrames ?? null : null,
+        drawn:mediaSource('front') === approvedFront ? frontDrawn : null,
         mappedWithoutFlip:sceneHandles.frontPicture?.material?.map?.flipY === false
       }
     };
   },
-  iceProof(id) { return ice?.proof?.(id); }
+  iceProof(id) { return ice?.proof?.(id); },
+  waterProof(id) {
+    const cap = ice?.focus(id);
+    if (!cap?.waterEntryCap || !articulatedSea?.mesh) return null;
+    const [x,,z] = cap.center;
+    const travel = ice.proof(id)[0]?.[2] ?? 0;
+    surfaceProbe.ray.origin.set(x,2,z);
+    const hit = surfaceProbe.intersectObject(articulatedSea.mesh,false)[0];
+    return {x,z,surfaceY:hit?.point.y ?? null,bottomY:ACT1_WATER_CAP.bottom+travel,topY:ACT1_WATER_CAP.top+travel};
+  },
 });
 
 // Boot

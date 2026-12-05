@@ -10,17 +10,21 @@ const os = require('node:os');
 const path = require('node:path');
 const {Readable} = require('node:stream');
 const {pipeline} = require('node:stream/promises');
+const {pathToFileURL} = require('node:url');
 
 const root = path.resolve(__dirname,'..');
 const site = path.resolve(process.env.ACT1_SOURCE || path.join(root,'dist'));
 const pilot = process.env.ACT1_PILOT === '1';
 const duration = Number(process.env.ACT1_SECONDS || (pilot ? 15 : 184));
-const deliveryFps = Number(process.env.ACT1_FPS || 15);
-const nativeByteLimit = 1024 * 1024 * 1024;
-const nativeFrameLimit = 7000;
+const deliveryFps = Number(process.env.ACT1_FPS || 30);
+const nativeByteLimit = 4 * 1024 * 1024 * 1024;
+const nativeFrameLimit = 30000;
+const nativePendingLimit = 96;
+const jpegQuality = Number(process.env.ACT1_JPEG_QUALITY || 70);
 const renderDpr = Number(process.env.ACT1_DPR || .45);
 assert.ok(pilot ? duration >= 8 && duration <= 60 : duration >= 182 && duration <= 190);
-assert.ok(Number.isInteger(deliveryFps) && deliveryFps >= 8 && deliveryFps <= 24);
+assert.ok(Number.isInteger(deliveryFps) && deliveryFps >= 8 && deliveryFps <= 30);
+assert.ok(Number.isInteger(jpegQuality) && jpegQuality >= 55 && jpegQuality <= 85);
 assert.ok(Number.isFinite(renderDpr) && renderDpr >= .3 && renderDpr <= 1);
 const viewport = {width:1280,height:820};
 const out = path.resolve(process.env.ACT1_OUT || path.join(root,'qa',`act1-${pilot?'pilot':'live'}-${new Date().toISOString().replace(/[:.]/g,'-')}`));
@@ -133,19 +137,23 @@ function pageActions(cdp) {
   return {evaluate,click};
 }
 
-function compactSample() {
+function compactSample(releaseIds) {
   const app=window.ant021Review.snapshot(), view=window.__ant021CaptureObserver.status();
   const {ice,led,sea}=app;
+  const contact=app.waterEntry ?? app.calving ?? app.releases ?? null;
   return {
     browserEpochMs:performance.timeOrigin+performance.now(),frame:view.lastFrame,transport:view.transport,
     frameNotes:window.__ant021CaptureObserver.drainFrames(),
+    mediaFrames:window.__ant021CaptureObserver.drainMediaFrames(),
     show:app.show,cueFrame:app.cueFrame,preset:app.preset,pose:app.scenePosition,records:app.records,coast:app.coast,sea,
     water:app.water,frontFilm:app.frontFilm,media:app.media,frontWrites:view.frontProgrammaticWrites,audio:view.audio,
     ice:ice&&{movedCount:ice.movedCount,cellCount:ice.cellCount,solo:ice.solo,axis:ice.axis,rotation:ice.rotation,
-      movedIds:app.calving?ice.cells.filter(cell=>Math.abs(cell.offset)>.0001).map(cell=>cell.id):[]},
+      cueLights:contact?ice.cueLights:[],waterEntryCapIds:ice.waterEntryCapIds,
+      movedIds:contact?ice.cells.filter(cell=>Math.abs(cell.offset)>.0001).map(cell=>cell.id):[],
+      waterEntryCaps:contact?ice.cells.filter(cell=>releaseIds.includes(cell.id)):[]},
     led:led&&{effective:led.effective,showPhase:led.showPhase,fixtureBindings:led.fixtureBindings},
-    vessel:app.vessel??app.ship??null,calving:app.calving??app.releases??null,westLight:app.westLight??null,
-    releaseVertices:app.calving?['E-04-00','E-08-06','E-07-08'].map(id=>window.ant021Review.iceProof(id)?.[0]):[],
+    vessel:app.vessel??app.ship??null,calving:contact,westLight:app.westLight??null,
+    releaseVertices:contact?releaseIds.map(id=>window.ant021Review.iceProof(id)?.[0]):[],
     caption:document.querySelector('#caption-text').textContent.trim(), story:document.querySelector('#show-story')?.textContent.trim(),
   };
 }
@@ -177,9 +185,11 @@ async function finishAudio(page) {
 }
 
 function frameMap(frames,startEpoch) {
-  return Array.from({length:duration*deliveryFps},(_,index)=>index/deliveryFps).map(seconds=>{
+  let chosen=-1;
+  return Array.from({length:duration*deliveryFps},(_,index)=>{
+    const seconds=index/deliveryFps;
     const target=startEpoch+seconds*1000;
-    const chosen=frames.findLastIndex(row=>row.epochMs<=target);
+    while (chosen+1<frames.length&&frames[chosen+1].epochMs<=target) chosen++;
     assert.ok(chosen>=0,'No native frame before movie start');
     return {seconds,nativeIndex:chosen,epochMs:frames[chosen].epochMs,ageMs:target-frames[chosen].epochMs};
   });
@@ -225,7 +235,7 @@ async function encode(frames, mapping, scratch, audio, start) {
 async function mediaHashes() {
   const identities={};
   for(const name of ['app.js','index.html','style.css','review-sound.js','articulated-sea.js','vertical-cells.js','led-controls.js',
-    'trust-show-records.js','act1-vessel.js','act1-calving.js','west-light-balance.js',
+    'trust-show-records.js','act1-vessel.js','act1-calving.js','act1-water-entry.js','west-light-balance.js','media-import.js','ice-performance.js',
     'ant021-model.00.bin','ant021-model.01.bin','media/ANT-021_Approved_Panorama_Slower_Approach.mp4']) {
     const data=await fsp.readFile(path.join(site,name)).catch(error=>{
       if(error.code==='ENOENT'&&['act1-vessel.js','act1-calving.js','west-light-balance.js'].includes(name))return null;
@@ -237,10 +247,11 @@ async function mediaHashes() {
   return identities;
 }
 
-function coverage(samples,start,mapping,frames) {
-  const live=samples.filter(row=>row.show.running && row.browserEpochMs>=start);
+function coverage(samples,start,mapping,frames,releaseScore) {
+  const live=samples.filter(row=>row.browserEpochMs>=start && row.browserEpochMs<=start+duration*1000+400);
   assert.ok(live.length>3,'Too few in-run samples');
-  const clean=live.every((row,index)=>row.show.rate===1 && (index===0 || row.show.seconds>=live[index-1].show.seconds));
+  const clean=live.every((row,index)=>row.show.running&&row.show.rate===1&&row.show.startCount===1&&row.show.seekCount===0&&
+    (index===0 || row.show.seconds>=live[index-1].show.seconds));
   const last=live.at(-1);
   const errors=live.map(row=>Math.abs(row.show.seconds-(row.browserEpochMs-start)/1000));
   const maxNativeGap=frames.slice(1).reduce((max,frame,i)=>Math.max(max,frame.epochMs-frames[i].epochMs),0);
@@ -253,14 +264,14 @@ function coverage(samples,start,mapping,frames) {
   const abs=phase.map(Math.abs).sort((a,b)=>a-b);
   const simultaneous=live.filter(row=>row.frame?.views && ['front','rear','visitor'].every(key=>row.frame.views[key]?.width>200));
   const eSamples=live.filter(row=>row.show.seconds>=120.5 && row.show.seconds<127.8 && Math.abs(row.coast?.E?.lift||0)>.002);
-  const globalLift=live.find(row=>row.show.seconds>=129 && row.show.seconds<=140 && row.ice?.movedCount>100);
+  const globalLift=live.find(row=>row.show.seconds<30 && row.ice?.movedCount>100);
   const seam=live.filter(row=>row.vessel?.available&&row.vessel.frontFraction>0&&row.vessel.rearFraction>0)
     .sort((a,b)=>Math.abs(a.show.seconds-66)-Math.abs(b.show.seconds-66))[0];
   const berth=live.find(row=>row.vessel?.stage==='berthed'&&row.vessel?.rearVisible);
-  const releases=[['E-04-00',130],['E-08-06',134],['E-07-08',138]].map(([id,time])=>{
+  const releases=releaseScore.map(({id,second:time,colour})=>{
     const current=live.filter(row=>row.show.seconds>=time&&row.show.seconds<time+4&&row.calving?.waterPulse>0).find(row=>
       row.releaseVertices.some(part=>part?.[0]===id&&part[2]<-.01)&&row.calving.lights?.some(light=>light.id===id));
-    return {id,time,verified:Boolean(current),measuredSecond:current?.show.seconds??null,caption:current?.caption??null,
+    return {id,time,colour,verified:Boolean(current),measuredSecond:current?.show.seconds??null,caption:current?.caption??null,
       vertexProbe:current?.releaseVertices.find(part=>part?.[0]===id)??null,
       waterPulse:current?.calving.waterPulse??null};
   });
@@ -277,7 +288,7 @@ function coverage(samples,start,mapping,frames) {
     globalLift:globalLift?.show.seconds??null,shipObserved:Boolean(berth),releaseDataObserved:releases.every(item=>item.verified),
     vessel:{seam:seam?.vessel??null,berth:berth?.vessel??null,normalFrontOverlay:live.some(row=>row.vessel?.normalFrontOverlay)},
     releases,otherCellsHeldDuringCalving:live.filter(row=>row.calving?.lights?.length).every(row=>
-      row.ice?.movedIds?.every(id=>['E-04-00','E-08-06','E-07-08'].includes(id))),
+      row.ice?.movedIds?.every(id=>releaseScore.some(release=>release.id===id))),
   };
 }
 
@@ -287,13 +298,15 @@ async function main() {
   const scratch=await fsp.mkdtemp(path.join(os.tmpdir(),'ant021-integrated-'));
   const profile=path.join(scratch,'profile');
   const source=await mediaHashes();
+  const {ACT1_WATER_RELEASES:releaseScore,ACT1_WATER_CAP:waterCap}=await import(pathToFileURL(path.join(site,'act1-water-entry.js')).href);
+  const {auditPresentation}=await import('./audit-act1-take.mjs');
   let gitCommit;
   try {gitCommit=execFileSync('git',['-C',site,'rev-parse','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();} catch {/* file hashes remain authoritative */}
-  const report={pilot,duration,deliveryFps,viewport,renderDpr,source,gitCommit:gitCommit??null,platform:process.platform,
-    nativeByteLimit,nativeFrameLimit,errors:[],actions:[],failures:[]};
+  const report={pilot,duration,deliveryFps,viewport,renderDpr,jpegQuality,source,gitCommit:gitCommit??null,platform:process.platform,
+    nativeByteLimit,nativeFrameLimit,nativePendingLimit,releaseScore,waterCap,errors:[],actions:[],failures:[]};
   const saveReport=()=>fsp.writeFile(path.join(out,'receipt.json'),JSON.stringify(report,null,2)+'\n');
   const journal=async(name,rows)=>fsp.writeFile(path.join(out,name),rows.map(row=>JSON.stringify(row)).join('\n')+'\n');
-  const frames=[],samples=[],composites=[],acks=new Set();
+  const frames=[],samples=[],composites=[],presentations=[],acks=new Set(),nativeWrites=new Set();
   const server=http.createServer((req,res)=>serve(req,res).catch(error=>{if(!res.headersSent)res.writeHead(error.code==='ENOENT'?404:500);res.end();}));
   let chrome,cdp,timer,sampleWork=null,recording=false,storedBytes=0;
   try {
@@ -308,6 +321,7 @@ async function main() {
       `--window-size=${viewport.width},${viewport.height}`,'--autoplay-policy=no-user-gesture-required',
       '--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'];
     if(process.platform==='linux')flags.push('--no-sandbox','--disable-dev-shm-usage');
+    if(process.platform==='win32')flags.push('--use-gl=angle','--use-angle=d3d11');
     if(process.env.ACT1_SWIFTSHADER==='1')flags.push('--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader');
     chrome=spawn(chromePath,[...flags,'about:blank'],{stdio:'ignore',windowsHide:true});
     let launchError;chrome.on('error',error=>{launchError=error;});
@@ -347,23 +361,29 @@ async function main() {
       acks.add(ack);void ack.finally(()=>acks.delete(ack));
       if(!recording)return;
       const epochMs=event.metadata.timestamp*1000;
-      if(!Number.isFinite(epochMs)||epochMs-(frames.at(-1)?.epochMs??0)<1000/(deliveryFps*2))return;
+      if(!Number.isFinite(epochMs)||epochMs<=(frames.at(-1)?.epochMs??0))return;
       const data=Buffer.from(event.data,'base64');
-      if(frames.length>=nativeFrameLimit||storedBytes+data.length>nativeByteLimit){recording=false;report.errors.push('Native capture exceeded its 1024 MiB / 7000-image budget');return;}
+      if(frames.length>=nativeFrameLimit||storedBytes+data.length>nativeByteLimit||nativeWrites.size>=nativePendingLimit){
+        recording=false;report.errors.push('Native capture exceeded the bounded storage or write queue');return;
+      }
       const file=path.join(scratch,`frame-${String(frames.length).padStart(6,'0')}.jpg`);
-      fs.writeFileSync(file,data);storedBytes+=data.length;
+      const write=fsp.writeFile(file,data).catch(error=>{recording=false;report.errors.push(String(error));});
+      nativeWrites.add(write);void write.finally(()=>nativeWrites.delete(write));
+      storedBytes+=data.length;
       frames.push({epochMs,receivedMs:now(),sha256:digest(data),file,bytes:data.length});
     });
     recording=true;
-    await cdp.send('Page.startScreencast',{format:'jpeg',quality:80,maxWidth:viewport.width,maxHeight:viewport.height,everyNthFrame:1});
+    await cdp.send('Page.startScreencast',{format:'jpeg',quality:jpegQuality,maxWidth:viewport.width,maxHeight:viewport.height,everyNthFrame:1});
     await poll(()=>frames.length>=1,13000,'first composited native frame');
     await beginAudio(page);
-    const sample=()=>{if(!sampleWork)sampleWork=page.evaluate(compactSample).then(row=>{
-      composites.push(...row.frameNotes);delete row.frameNotes;samples.push(row);
+    const sample=()=>{if(!sampleWork)sampleWork=page.evaluate(compactSample,releaseScore.map(({id})=>id)).then(row=>{
+      composites.push(...row.frameNotes);delete row.frameNotes;
+      presentations.push(...row.mediaFrames);delete row.mediaFrames;samples.push(row);
     }).catch(error=>report.errors.push(String(error))).finally(()=>sampleWork=null);return sampleWork;};
     await sample();timer=setInterval(()=>void sample(),300);
     await page.click('#show-run');
-    const transport=await poll(()=>page.evaluate(()=>{const s=window.__ant021CaptureObserver.status().transport;return s.running&&s.startEpochMs&&s;}),12000,'one trusted Play show click');
+    const transport=await poll(()=>page.evaluate(()=>{const s=window.__ant021CaptureObserver.status().transport;
+      return s.running&&!s.launchPending&&s.startEpochMs&&s;}),12000,'one trusted Play show click and browser presentation epoch');
     const start=transport.startEpochMs;
     report.startEpochMs=start;
     report.stage='live take running';
@@ -376,18 +396,24 @@ async function main() {
     }})();
     await sleepUntil(start+duration*1000+250);
     await operate;await sample();clearInterval(timer);
-    recording=false;await cdp.send('Page.stopScreencast');await Promise.all(acks);
+    recording=false;await cdp.send('Page.stopScreencast');await Promise.all([...acks,...nativeWrites]);
     report.nativeBytesStored=storedBytes;
     const audio=await finishAudio(page);
-    const observed=await page.evaluate(()=>window.__ant021CaptureObserver.status().actions);
-    report.observedActions=observed;
+    const observed=await page.evaluate(()=>window.__ant021CaptureObserver.status());
+    report.observedActions=observed.actions;
+    report.frontSeekNotes=observed.frontSeekNotes;
+    report.audioStarts=observed.audioStarts;
+    report.droppedMediaNotes=observed.droppedMediaNotes;
+    report.droppedFrameNotes=observed.droppedFrameNotes;
     await journal('native-frames.ndjson',frames.map(({file,...frame})=>frame));
     await journal('scene-composites.ndjson',composites);
     await journal('show-state.ndjson',samples);
+    await journal('video-presented.ndjson',presentations);
     assert.ok(frames.length>5&&frames[0].epochMs<start&&frames.at(-1).epochMs>start+duration*1000-1500,'Native frames did not bracket the take');
     const mapping=frameMap(frames,start);
     await journal('frame-map.ndjson',mapping);
-    report.coverage=coverage(samples,start,mapping,frames);
+    report.coverage=coverage(samples,start,mapping,frames,releaseScore);
+    report.presentation=auditPresentation(report,frames,composites,presentations);
     report.audio={started:audio.started,ended:audio.ended};
     await cdp.send('Page.navigate',{url:'about:blank'});
     report.movie=await encode(frames,mapping,scratch,audio,start);
@@ -395,19 +421,22 @@ async function main() {
     report.capturePass=report.coverage.realOneTimes&&report.coverage.sameSceneSamples>5&&report.movie.audioChannels===2&&
       report.movie.meanVolumeDb!==null&&report.movie.meanVolumeDb>-70&&report.coverage.maxPresentedFrameAgeMs<1500&&
       report.coverage.transport.startCount===1&&report.coverage.transport.seekCount===0&&report.failures.length===0&&report.errors.length===0;
+    report.presentationPass=report.presentation.pass;
     report.installationProof={scope:'Measured integrated browser capture; missing authored verbs remain open',
       shipObserved:report.coverage.shipObserved,shipVisibleOnNormalFront:report.coverage.vessel.normalFrontOverlay,
       releasesObserved:report.coverage.releaseDataObserved};
     await saveReport();
-    console.log(JSON.stringify({capturePass:report.capturePass,movie:report.movie,coverage:report.coverage},null,2));
-    if(!report.capturePass)process.exitCode=1;
+    console.log(JSON.stringify({capturePass:report.capturePass,presentationPass:report.presentationPass,movie:report.movie,
+      coverage:report.coverage,presentation:report.presentation},null,2));
+    if(!report.capturePass||!report.presentationPass)process.exitCode=1;
   } catch(error) {
     report.capturePass=false;report.error=String(error.stack||error);
     await Promise.all([saveReport(),journal('native-frames-partial.ndjson',frames.map(({file,...row})=>row)),
-      journal('show-state-partial.ndjson',samples),journal('scene-composites-partial.ndjson',composites)]);
+      journal('show-state-partial.ndjson',samples),journal('scene-composites-partial.ndjson',composites),
+      journal('video-presented-partial.ndjson',presentations)]);
     throw error;
   } finally {
-    recording=false;if(timer)clearInterval(timer);cdp?.close();
+    recording=false;if(timer)clearInterval(timer);cdp?.close();await Promise.all(nativeWrites);
     if(chrome&&chrome.exitCode===null){chrome.kill();await Promise.race([once(chrome,'exit'),delay(1400)]);}
     server.closeAllConnections();server.close();
     await fsp.rm(scratch,{recursive:true,force:true,maxRetries:4,retryDelay:100}).catch(()=>{});
