@@ -129,5 +129,27 @@
     "emphasisKeepsAllThreeLayersVisible": true,
     "manualFinishIsolatesSelectedLayer": true,
     "fixtureGroupCanDimIndependently": true
+  },
+  "neutralRoomViews": {
+    "cameraPreset": "Perspex Water Wall",
+    "position": [
+      2.4,
+      1.48,
+      -4.25
+    ],
+    "target": [
+      0.72,
+      1.18,
+      -3.73
+    ],
+    "verticalFovDegrees": 53,
+    "fixtureView": "Full room app in Neutral, concealed fissure lights on, default fixture outputs, all Perspex finishes visible, manual water control",
+    "exposure": 1.05,
+    "toneMapping": "ACESFilmic",
+    "surge": 0.08,
+    "waterlineM": {
+      "neutral-room-low.jpg": 0.7856,
+      "neutral-room-high.jpg": 1.3007
+    }
   }
 }
