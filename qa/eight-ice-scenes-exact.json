@@ -1,0 +1,301 @@
+{
+  "scope": "Digital movement sampled at 30 fps on all 800 irregular source-model polygons; production vertex buffers checked twice per scene.",
+  "sourceSha256": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1",
+  "footageSha256": "b8dafefa0c2bc03ba037a6960060ae6ff0429d0ee99603f1308ea2f7f6aef7be",
+  "scoreSha256": "7affd6dfbea08fa365a722ca215d924b37cbc31acec5dcd6b44d779eac0712be",
+  "adapterSha256": "49c9ee4decda3f055c25bfd06f232abc1bf7970729c2933adc5b8259c4bf939b",
+  "frameRate": 30,
+  "checkedNodes": 800,
+  "checkedSharedEdges": 2228,
+  "bays": {
+    "A": 100,
+    "B": 100,
+    "C": 100,
+    "D": 100,
+    "E": 100,
+    "F": 100,
+    "G": 100,
+    "H": 100
+  },
+  "closestScenePairMm": 8.04,
+  "scenes": [
+    {
+      "id": "coast-in-view",
+      "title": "The coast in view",
+      "showSecond": 0,
+      "footageSecond": 0,
+      "movedByBay": {
+        "A": 100,
+        "B": 100,
+        "C": 100,
+        "D": 100,
+        "E": 100,
+        "F": 100,
+        "G": 100,
+        "H": 100
+      },
+      "positiveNodes": 800,
+      "negativeNodes": 800,
+      "maxActiveNodes": 800,
+      "minExcursionMm": 28.41,
+      "fullRangeMm": [
+        -18,
+        27.65
+      ],
+      "maxFrameStepMm": 0.42,
+      "returnedToExactRest": true,
+      "maxHorizontalDriftM": 0,
+      "maxVerticalErrorM": 5.959586339004952e-8,
+      "renderedMovingNodes": 800,
+      "vertexProofFrames": [
+        154,
+        422
+      ],
+      "sharedEdgeChangeRatio": 0.259
+    },
+    {
+      "id": "waters-edge",
+      "title": "At the water’s edge",
+      "showSecond": 120,
+      "footageSecond": 3,
+      "movedByBay": {
+        "A": 100,
+        "B": 100,
+        "C": 100,
+        "D": 100,
+        "E": 100,
+        "F": 100,
+        "G": 100,
+        "H": 100
+      },
+      "positiveNodes": 800,
+      "negativeNodes": 800,
+      "maxActiveNodes": 800,
+      "minExcursionMm": 30.85,
+      "fullRangeMm": [
+        -45.5,
+        17.85
+      ],
+      "maxFrameStepMm": 0.98,
+      "returnedToExactRest": true,
+      "maxHorizontalDriftM": 0,
+      "maxVerticalErrorM": 5.956916976530835e-8,
+      "renderedMovingNodes": 800,
+      "vertexProofFrames": [
+        487,
+        216
+      ],
+      "sharedEdgeChangeRatio": 0.269
+    },
+    {
+      "id": "between-floes",
+      "title": "Between the floes",
+      "showSecond": 180,
+      "footageSecond": 7,
+      "movedByBay": {
+        "A": 100,
+        "B": 100,
+        "C": 100,
+        "D": 100,
+        "E": 100,
+        "F": 100,
+        "G": 100,
+        "H": 100
+      },
+      "positiveNodes": 800,
+      "negativeNodes": 800,
+      "maxActiveNodes": 800,
+      "minExcursionMm": 27.21,
+      "fullRangeMm": [
+        -46.85,
+        16.07
+      ],
+      "maxFrameStepMm": 0.8,
+      "returnedToExactRest": true,
+      "maxHorizontalDriftM": 0,
+      "maxVerticalErrorM": 5.9538226860819665e-8,
+      "renderedMovingNodes": 800,
+      "vertexProofFrames": [
+        487,
+        668
+      ],
+      "sharedEdgeChangeRatio": 0.415
+    },
+    {
+      "id": "light-through-ice",
+      "title": "Light through the ice",
+      "showSecond": 480,
+      "footageSecond": 11,
+      "movedByBay": {
+        "A": 100,
+        "B": 100,
+        "C": 100,
+        "D": 100,
+        "E": 100,
+        "F": 100,
+        "G": 100,
+        "H": 100
+      },
+      "positiveNodes": 800,
+      "negativeNodes": 800,
+      "maxActiveNodes": 800,
+      "minExcursionMm": 52,
+      "fullRangeMm": [
+        -38,
+        34.3
+      ],
+      "maxFrameStepMm": 1.05,
+      "returnedToExactRest": true,
+      "maxHorizontalDriftM": 0,
+      "maxVerticalErrorM": 5.954949865855097e-8,
+      "renderedMovingNodes": 800,
+      "vertexProofFrames": [
+        188,
+        384
+      ],
+      "sharedEdgeChangeRatio": 0.344
+    },
+    {
+      "id": "blue-at-the-shore",
+      "title": "Blue at the shore",
+      "showSecond": 540,
+      "footageSecond": 15,
+      "movedByBay": {
+        "A": 100,
+        "B": 100,
+        "C": 100,
+        "D": 100,
+        "E": 100,
+        "F": 100,
+        "G": 100,
+        "H": 100
+      },
+      "positiveNodes": 800,
+      "negativeNodes": 800,
+      "maxActiveNodes": 800,
+      "minExcursionMm": 27.65,
+      "fullRangeMm": [
+        -48.5,
+        18.9
+      ],
+      "maxFrameStepMm": 0.82,
+      "returnedToExactRest": true,
+      "maxHorizontalDriftM": 0,
+      "maxVerticalErrorM": 5.959073258107739e-8,
+      "renderedMovingNodes": 800,
+      "vertexProofFrames": [
+        176,
+        438
+      ],
+      "sharedEdgeChangeRatio": 0.2
+    },
+    {
+      "id": "bright-face",
+      "title": "The bright face",
+      "showSecond": 900,
+      "footageSecond": 19,
+      "movedByBay": {
+        "A": 100,
+        "B": 100,
+        "C": 100,
+        "D": 100,
+        "E": 100,
+        "F": 100,
+        "G": 100,
+        "H": 100
+      },
+      "positiveNodes": 800,
+      "negativeNodes": 800,
+      "maxActiveNodes": 800,
+      "minExcursionMm": 32.57,
+      "fullRangeMm": [
+        -42.5,
+        35
+      ],
+      "maxFrameStepMm": 1.33,
+      "returnedToExactRest": true,
+      "maxHorizontalDriftM": 0,
+      "maxVerticalErrorM": 5.953839498154534e-8,
+      "renderedMovingNodes": 800,
+      "vertexProofFrames": [
+        176,
+        464
+      ],
+      "sharedEdgeChangeRatio": 0.215
+    },
+    {
+      "id": "white-over-blue",
+      "title": "White over blue",
+      "showSecond": 960,
+      "footageSecond": 24,
+      "movedByBay": {
+        "A": 100,
+        "B": 100,
+        "C": 100,
+        "D": 100,
+        "E": 100,
+        "F": 100,
+        "G": 100,
+        "H": 100
+      },
+      "positiveNodes": 800,
+      "negativeNodes": 800,
+      "maxActiveNodes": 800,
+      "minExcursionMm": 54.6,
+      "fullRangeMm": [
+        -49.06,
+        30.1
+      ],
+      "maxFrameStepMm": 1.24,
+      "returnedToExactRest": true,
+      "maxHorizontalDriftM": 0,
+      "maxVerticalErrorM": 5.9597793793803033e-8,
+      "renderedMovingNodes": 800,
+      "vertexProofFrames": [
+        138,
+        384
+      ],
+      "sharedEdgeChangeRatio": 0.295
+    },
+    {
+      "id": "quieter-coast",
+      "title": "A quieter coast",
+      "showSecond": 1080,
+      "footageSecond": 30,
+      "movedByBay": {
+        "A": 100,
+        "B": 100,
+        "C": 100,
+        "D": 100,
+        "E": 100,
+        "F": 100,
+        "G": 100,
+        "H": 100
+      },
+      "positiveNodes": 800,
+      "negativeNodes": 800,
+      "maxActiveNodes": 800,
+      "minExcursionMm": 25.3,
+      "fullRangeMm": [
+        -20,
+        20.65
+      ],
+      "maxFrameStepMm": 0.44,
+      "returnedToExactRest": true,
+      "maxHorizontalDriftM": 0,
+      "maxVerticalErrorM": 5.9603938165272985e-8,
+      "renderedMovingNodes": 800,
+      "vertexProofFrames": [
+        190,
+        489
+      ],
+      "sharedEdgeChangeRatio": 0.152
+    }
+  ],
+  "visitorMotionRouting": {
+    "timedFieldOwnsSharedTravel": true,
+    "visitorOnlyMovingBay": "E",
+    "visitorOnlyMovingNodes": 100
+  },
+  "limitation": "Physical actuation was not tested."
+}

@@ -1,3 +1,5 @@
+import { icePlanPosition } from './ice-performance.js';
+
 /** Deterministic vertical translation on the existing relief's independent cells. */
 
 const clamp01 = value => Math.max(0, Math.min(1, value));
@@ -107,7 +109,7 @@ export function createVerticalCells({ cells, applyOffset, up = 0, down = 0 }) {
     return [];
   }
 
-  function update(clock, cues = []) {
+  function update(clock, cues = [], field) {
     const now = clock?.elapsed ?? clock?.time ?? clock?.seconds ?? clock;
     if (!Number.isFinite(now)) throw new TypeError('Vertical cells require a finite show-clock time.');
     candidates.clear();
@@ -137,7 +139,9 @@ export function createVerticalCells({ cells, applyOffset, up = 0, down = 0 }) {
       }
     }
     for (const cell of catalogue) {
-      const offset = candidates.get(cell)?.offset ?? 0;
+      const cue = candidates.get(cell);
+      const timedOffset = cue?.priority >= 0 ? cue.offset : field?.(cell);
+      const offset = Math.max(-cell.down, Math.min(cell.up, timedOffset ?? cue?.offset ?? 0));
       if (offset !== cell.offset) {
         applyOffset(cell, offset);
         cell.offset = offset;
@@ -479,13 +483,16 @@ export function connectAgyVerticalCells(THREE, root, {up=AGY_ICE_TRAVEL.up,down=
     dirty.add(attr);
     activeOffsets.set(cell.id,offset);
   }
+  for (const cell of cells) {
+    cell.fieldPosition=icePlanPosition(cell.planCenter,prepared.bounds);
+  }
   const controller=createVerticalCells({cells,up,down,applyOffset});
   function commit(){
     for(const attr of dirty) attr.needsUpdate=true;
     dirty.clear();
   }
-  function update(clock,cues){
-    if (!held) controller.update(clock,cues);
+  function update(clock,cues,field){
+    if (!held) controller.update(clock,cues,field && (cell => field(...cell.fieldPosition)));
     commit();
   }
   const lightColor=new THREE.Color();

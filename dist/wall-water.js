@@ -1,20 +1,23 @@
 /** Three separately modelled Perspex layers and a shared moving water datum. */
 
 const LAYERS = [
-  {id:'blue', title:'Blue optical backing', start:.024,end:.972,low:.020,high:.032,depth:.0012,thickness:.0023},
-  {id:'clouded',title:'Cloudy white diffusion',start:.073,end:.924,low:.033,high:.102,depth:.0041,thickness:.0023},
-  {id:'clear',title:'Clear cast acrylic',start:.006,end:.993,low:.009,high:.013,depth:.0068,thickness:.0028},
+  {id:'blue',title:'Blue optical backing',start:.15,end:.94,low:.020,high:.090,depth:.0012,thickness:.0032,fold:.25},
+  {id:'clouded',title:'Clouded white diffuser',start:.018,end:.68,low:.043,high:.021,depth:.0054,thickness:.0032,fold:1.80},
+  {id:'clear',title:'Clear cast acrylic',start:.10,end:.991,low:.009,high:.010,depth:.0100,thickness:.0038,fold:3.15},
 ];
+const FINISHES=['all',...LAYERS.map(layer=>layer.id)];
 
 const vertexShader=`
+  attribute float wallBearing;
   varying vec2 fieldUv;
+  varying float bearing;
   varying vec3 faceNormal;
   varying vec3 fromCamera;
   varying vec3 scenePoint;
   void main(){
     fieldUv=uv;
-    vec4 world=modelMatrix*vec4(position,1.);
-    scenePoint=world.xyz;
+    bearing=wallBearing;
+    scenePoint=(modelMatrix*vec4(position,1.)).xyz;
     vec4 view=modelViewMatrix*vec4(position,1.);
     fromCamera=view.xyz;
     faceNormal=normalize(normalMatrix*normal);
@@ -32,7 +35,9 @@ const fragmentShader=`
   uniform vec3 fixtureTint;
   uniform float fixtureLevel;
   uniform float frostWhite;
+  uniform float emphasis;
   varying vec2 fieldUv;
+  varying float bearing;
   varying vec3 faceNormal;
   varying vec3 fromCamera;
   varying vec3 scenePoint;
@@ -43,51 +48,63 @@ const fragmentShader=`
     return mix(mix(hash2(i),hash2(i+vec2(1,0)),s.x),mix(hash2(i+vec2(0,1)),hash2(i+vec2(1,1)),s.x),s.y);
   }
   void main(){
-    vec3 viewRay=normalize(-fromCamera);
-    vec3 n=normalize(faceNormal);
-    float grazing=pow(1.-abs(dot(n,viewRay)),2.8);
-    float broad=noise2(fieldUv*vec2(8.,5.)+vec2(.2,1.8));
-    float grains=noise2(fieldUv*vec2(216.,184.));
-    float vein=noise2(vec2(fieldUv.x*7.+fieldUv.y*1.8,fieldUv.y*62.+broad*4.));
-    float fine=sin(330.*fieldUv.x+fieldUv.y*46.+vein*.46)*.5+.5;
+    float grazing=pow(1.-abs(dot(normalize(faceNormal),normalize(-fromCamera))),2.8);
+    float y=scenePoint.y;
+    float scallop=noise2(vec2(bearing*9.+bearingPhase,y*11.));
+    float broad=noise2(vec2(bearing*5.+bearingPhase,y*8.));
+    float grains=noise2(vec2(bearing*173.,y*174.));
+    float vein=noise2(vec2(bearing*7.+y*2.,y*58.+broad*5.));
     float width=min(fieldUv.x,1.-fieldUv.x);
     float height=min(fieldUv.y,1.-fieldUv.y);
-    float polishedEdge=1.-smoothstep(.0005,.025,min(width,height));
+    float edge=1.-smoothstep(.001,.024,min(width,height*2.));
 
-    float wavePhase=seconds*1.54+fieldUv.x*4.+bearingPhase;
-    float wake=surge*(.062*sin(wavePhase)+.024*sin(seconds*2.1-fieldUv.x*7.+bearingPhase*1.9));
-    float skinWave=.0028*sin(fieldUv.x*13.+seconds*.7);
-    float shore=scenePoint.y-(levelM+wake+skinWave);
-    float submerged=1.-smoothstep(-.010,.008,shore);
-    float meniscus=exp(-pow(shore/.0095,2.));
-    float lowLight=.42+.34*fixtureLevel;
-    vec3 showColour=mix(vec3(1.),mix(fixtureTint,vec3(1.),frostWhite),min(.41,fixtureLevel*.30));
+    // The same surveyed wall bearing and world elevation drive every sheet.
+    float wavePhase=seconds*1.54+bearing*4.+bearingPhase;
+    float wake=surge*(.062*sin(wavePhase)+.024*sin(seconds*2.1-bearing*7.+bearingPhase*1.9));
+    float skinWave=.0028*sin(bearing*13.+seconds*.7);
+    float shore=y-(levelM+wake+skinWave);
+    float wet=1.-smoothstep(-.012,.010,shore);
+    float meniscus=exp(-pow(shore/.0085,2.));
+    float ripple=pow(.5+.5*sin(shore*112.+seconds*2.3+scallop*4.+bearing*10.),5.);
+    ripple*=wet*exp(-abs(shore)*12.)*(.4+.6*scallop);
+    float abyss=smoothstep(.22,.74,fieldUv.x+(scallop-.5)*.15);
+    float lampFeather=.62+.38*noise2(vec2(y*9.+bearingPhase,2.4));
+    float reach=exp(-fieldUv.x*5.)*lampFeather;
+    float foldedLip=reach*(.67+.33*vein)+edge*(1.-abyss)*.36;
+    vec3 iceLight=mix(vec3(.10,.45,1.),fixtureTint,.33);
+    vec3 whiteLight=mix(fixtureTint,vec3(1.,.995,.973),.41+.54*frostWhite);
     vec3 tone;
     float alpha;
     if(layer<.5){
-      vec3 dry=vec3(.146,.236,.265)*(.87+.13*broad);
-      vec3 water=mix(vec3(.020,.077,.105),waterTint*.72,.46+(vein-.5)*.13);
-      water*=mix(.73,1.15,smoothstep(-.48,-.032,shore));
-      float ripple=(sin(scenePoint.y*109.+broad*4.+seconds*1.8+fieldUv.x*5.)*.5+.5)*.018;
-      tone=mix(dry,water+ripple,submerged);
-      tone+=meniscus*vec3(.164,.249,.264)*(.8+.2*vein);
-      alpha=mix(.57,.73,submerged)+meniscus*.045;
+      vec3 dry=mix(vec3(.015,.060,.136),vec3(.0015,.005,.016),abyss)*(.69+.31*vein);
+      vec3 flooded=mix(vec3(.0025,.013,.039),waterTint*.32,.30);
+      flooded*=mix(.75,.14,abyss)*mix(.31,1.,smoothstep(-.62,-.025,shore));
+      tone=mix(dry,flooded,wet);
+      float blueReturn=exp(-pow((fieldUv.x-.51)/.28,2.));
+      tone+=fixtureLevel*iceLight*(.15*foldedLip+.095*blueReturn);
+      tone+=iceLight*(meniscus*.18+ripple*.13);
+      alpha=.85+.08*abyss;
     }else if(layer<1.5){
-      vec3 frost=mix(vec3(.258,.375,.400),vec3(.64,.72,.69),broad*.83+.16*frostWhite);
-      tone=frost*(.8+vein*.20)+polishedEdge*vec3(.080,.117,.120);
-      float cloud=pow(broad,.8)*.31+vein*.07;
-      alpha=(.21+cloud+polishedEdge*.11)*(1.-submerged*.50);
+      float clouds=pow(.47*broad+.30*scallop+.23*vein,1.25);
+      vec3 opal=mix(vec3(.12,.20,.24),vec3(.66,.72,.73),.27+clouds*.62);
+      opal*=mix(.92,.29,abyss);
+      vec3 flooded=mix(vec3(.024,.058,.089),waterTint*.45,.20)*(1.-abyss*.80);
+      tone=mix(opal,flooded,wet*.84);
+      tone+=fixtureLevel*(whiteLight*foldedLip*.81+iceLight*(1.-abyss)*.064);
+      tone+=iceLight*(meniscus*.16+ripple*.065);
+      alpha=mix(.35+clouds*.43+foldedLip*.16,.22+clouds*.25+foldedLip*.30,wet);
     }else{
-      float topGlint=exp(-pow((fieldUv.y-.94)/.047,2.))*(.25+.75*broad);
-      vec3 clearDry=vec3(.53,.635,.617)*(1.+grazing*.26);
-      vec3 wetFilm=mix(vec3(.022,.093,.128),waterTint*.72,.51);
-      wetFilm*=mix(.69,1.12,smoothstep(-.65,-.025,shore));
-      tone=mix(clearDry,wetFilm,submerged)+polishedEdge*.12;
-      tone+=meniscus*vec3(.18,.29,.30)*(.77+.23*vein);
-      alpha=.044+grazing*.145+polishedEdge*.20+topGlint*.037+max(0.,grains-.87)*fine*.21;
-      alpha=mix(alpha,.66+grazing*.12,submerged)+meniscus*.12;
+      vec3 dry=vec3(.47,.63,.71)*(.7+.3*broad);
+      vec3 flooded=mix(vec3(.004,.030,.053),waterTint*.57,.41);
+      tone=mix(dry,flooded,wet)*(.74+.38*grazing);
+      tone+=fixtureLevel*(iceLight*foldedLip*.17+whiteLight*edge*.51);
+      tone+=iceLight*(meniscus*.35+ripple*.23);
+      alpha=.051+grazing*.22+edge*.39+max(0.,grains-.81)*vein*.23;
+      alpha+=wet*(.10+grazing*.12)+meniscus*.41+ripple*.14;
     }
-    gl_FragColor=vec4(tone*showColour*lowLight,clamp(alpha,.0,.96));
+    tone*=1.+emphasis*.24;
+    alpha+=emphasis*(1.-alpha)*.11;
+    gl_FragColor=vec4(tone,clamp(alpha,.0,.97));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
@@ -97,6 +114,7 @@ const clamp=(value,min=0,max=1)=>Math.max(min,Math.min(max,value));
 const mix=(a,b,t)=>a+(b-a)*t;
 const number=(value,fallback)=>Number.isFinite(value)?value:fallback;
 const round=value=>Math.round(value*10000)/10000;
+const FRONT=LAYERS.at(-1);
 
 // Polar section rays from the installed AGY GLB. Vertical samples are 0.50 to
 // 1.80 m at 130 mm spacing. Ten equal bearing intervals cover each aperture.
@@ -206,33 +224,56 @@ function traceFor(THREE,mount){
 function sectionBounds(mount,spec,t){
   const wave=Math.PI*t;
   const slope=number(mount.slopeM,.075);
-  const b=mount.bottomM+spec.low + .019*Math.sin(wave*2+.35) + .013*Math.sin(wave*5+.17);
-  const h=mount.topM-spec.high + slope*(t-.47) + .029*Math.sin(wave*3-.3) + .012*Math.sin(wave*7+.6);
+  const b=mount.bottomM+spec.low+.020*Math.sin(wave*2+.35)+.025*Math.sin(wave*5+spec.fold);
+  const h=mount.topM-spec.high+slope*(t-.47)+.040*Math.sin(wave*3-.3)+.025*Math.sin(wave*7+spec.fold);
   return [b,h];
 }
 
+function sheetBearing(spec,t,v){
+  const root=Math.max(0,.22-v)*.43+Math.max(0,v-.75)*.29;
+  const serration=.031*Math.sin(11*v+spec.fold)+.016*Math.sin(31*v+spec.fold);
+  const beginning=clamp(spec.start+root+serration);
+  const end=clamp(spec.end-root+.76*serration+.021*Math.sin(22*v+spec.fold));
+  return mix(beginning,end,t);
+}
+
+function foldedSurface(t,elevation,phase){
+  const crest=.5+.5*Math.sin(7.8*t+8.2*elevation+phase);
+  const ridge=.5+.5*Math.sin(19.4*t-13.1*elevation);
+  return .006*crest**2+.003*ridge;
+}
+
+function lapOverHost(mount,bearing,elevation){
+  if(mount.id!=='West'||!mount.section)return bearing;
+  // The West cassette crosses the raw fitted section around this height.
+  // Bring the acrylic trace in around that shoulder to fit both wall profiles.
+  const taper=clamp((Math.abs(elevation-1.32)-.13)/.10);
+  const lap=1-taper*taper*(3-2*taper);
+  return bearing-.32*lap*clamp((bearing-.52)/.48);
+}
+
 function pane(THREE,mount,trace,spec,sample){
-  const across=Math.max(16,Math.ceil(trace.length/.038)), vertical=12;
+  const across=Math.max(22,Math.ceil(trace.length/.018)), vertical=34;
   const stride=across+1, offset=stride*(vertical+1);
-  const vertices=[],uv=[],triangles=[];
+  const vertices=[],uv=[],bearings=[],triangles=[];
   const sampleOffsets=[], absoluteDepth=[];
   let setBack=0;
   for(const inside of [false,true]){
     for(let y=0;y<=vertical;y++)for(let x=0;x<=across;x++){
       const r=x/across,v=y/vertical;
-      const edgeTaper=(.006+.012*Math.sin(v*Math.PI*2.1+.46)**2)*(v<.22?(.22-v)*3.5:0);
-      const t=mix(spec.start+edgeTaper,spec.end-edgeTaper,r);
-      const [b,h]=sectionBounds(mount,spec,t);
+      const bearing=sheetBearing(spec,r,v);
+      const [b,h]=sectionBounds(mount,spec,bearing);
       const elevation=mix(b,h,v);
-      const offsetM=number(mount.surfaceOffsetM,0);
+      const t=lapOverHost(mount,bearing,elevation);
+      const offsetM=number(mount.surfaceOffsetM,0)+foldedSurface(t,elevation,number(mount.waveOffset,0));
       const layerOffset=offsetM+spec.depth+(inside?0:spec.thickness);
       let finished, actualOffset=layerOffset;
       if(mount.section){
         const angle=mix(...mount.section.angles,t);
         const host=fittedRadius(mount.section,t,elevation);
         const datum=datumRadius(angle);
-        const allowance=datum-number(mount.wallDatumLimitM,.090);
-        const maxFace=offsetM+LAYERS[2].depth+LAYERS[2].thickness;
+        const allowance=datum-clamp(number(mount.wallDatumLimitM,.090),0,.090);
+        const maxFace=offsetM+FRONT.depth+FRONT.thickness;
         const datumSetback=Math.max(0,allowance+maxFace-host);
         if(datumSetback>0&&!inside)setBack++;
         actualOffset=layerOffset-datumSetback;
@@ -246,6 +287,7 @@ function pane(THREE,mount,trace,spec,sample){
       }
       vertices.push(finished.x,finished.y,finished.z);
       uv.push(r,v);
+      bearings.push(t);
       if(!inside)sampleOffsets.push(actualOffset);
     }
   }
@@ -261,15 +303,18 @@ function pane(THREE,mount,trace,spec,sample){
   }
   for(let y=0;y<vertical;y++)for(const x of [0,across]){
     const a=index(y,x),b=index(y+1,x);
-    quad(b,a,a+offset,b+offset);
+    if(x===0)quad(a,b,b+offset,a+offset);
+    else quad(b,a,a+offset,b+offset);
   }
   for(let x=0;x<across;x++)for(const y of [0,vertical]){
     const a=index(y,x),b=index(y,x+1);
-    quad(a,b,b+offset,a+offset);
+    if(y===0)quad(b,a,a+offset,b+offset);
+    else quad(a,b,b+offset,a+offset);
   }
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
   geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geometry.setAttribute('wallBearing',new THREE.Float32BufferAttribute(bearings,1));
   geometry.setIndex(triangles);
   geometry.computeVertexNormals();
   geometry.computeBoundingSphere();
@@ -294,13 +339,13 @@ function createDepthSampler(THREE,wallRoot,statistics){
 
 /**
  * Each mount is {id, fixtureGroup, trace:[[x,z],...], inward:[x,z], bottomM, topM}.
- * A trace uses surveyed scene coordinates. With wallRoot, positions are re-probed
- * against the wall meshes before the thin stack is added. Install after the wall loads.
+ * A trace uses surveyed scene coordinates. AGY sections use the original radial
+ * survey. Custom traces can be re-probed against wallRoot after the wall loads.
  */
 export function createWallWater(THREE,scene,{mounts=AGY_WATER_MOUNTS,wallRoot=null,lowM=.62,highM=1.54}={}){
   const group=new THREE.Group();
   group.name='Waterline · layered Perspex inserts';
-  const water={level:.29,surge:.10,time:0,finish:'all',tint:new THREE.Color('#6798ac')};
+  const water={level:.29,surge:.10,time:0,finish:'all',emphasis:'all',tint:new THREE.Color('#6798ac')};
   const groups=new Map(),panels=[];
   const probe={tested:0,missed:0};
   const sample=createDepthSampler(THREE,wallRoot,probe);
@@ -318,7 +363,7 @@ export function createWallWater(THREE,scene,{mounts=AGY_WATER_MOUNTS,wallRoot=nu
       const lamp=groups.get(fixtureGroup);
       const uniforms={layer:{value:layer},levelM:{value:lowM},surge:{value:water.surge},seconds:{value:water.time},
         bearingPhase:{value:number(mount.waveOffset,i*1.85)},waterTint:{value:water.tint},fixtureTint:{value:lamp.colour},
-        fixtureLevel:{value:lamp.intensity},frostWhite:{value:lamp.white}};
+        fixtureLevel:{value:lamp.intensity},frostWhite:{value:lamp.white},emphasis:{value:0}};
       const material=new THREE.ShaderMaterial({vertexShader,fragmentShader,uniforms,
         transparent:true,depthWrite:false,side:THREE.FrontSide,toneMapped:true});
       material.forceSinglePass=true;
@@ -335,18 +380,20 @@ export function createWallWater(THREE,scene,{mounts=AGY_WATER_MOUNTS,wallRoot=nu
   }
   scene.add(group);
 
-  function setWater({level,surge,time,tint,finish}={}){
+  function setWater({level,surge,time,tint,finish,emphasis}={}){
     water.level=clamp(number(level,water.level));
     water.surge=clamp(number(surge,water.surge));
     water.time=number(time,water.time);
     if(tint!=null)water.tint.set(tint);
-    if(['all','clear','clouded','blue'].includes(finish))water.finish=finish;
+    if(FINISHES.includes(finish))water.finish=finish;
+    if(FINISHES.includes(emphasis))water.emphasis=emphasis;
     for(const panel of panels)for(const {mesh,spec} of panel.layers){
       mesh.visible=water.finish==='all'||water.finish===spec.id;
       const u=mesh.material.uniforms;
       u.levelM.value=mix(lowM,highM,water.level);
       u.surge.value=water.surge;
       u.seconds.value=water.time;
+      u.emphasis.value=Number(water.emphasis===spec.id);
     }
   }
 
@@ -371,7 +418,7 @@ export function createWallWater(THREE,scene,{mounts=AGY_WATER_MOUNTS,wallRoot=nu
 
   function status(){
     const height=mix(lowM,highM,water.level);
-    return {level:water.level,surge:water.surge,time:water.time,finish:water.finish,tint:'#'+water.tint.getHexString(),nominalWaterlineM:round(height),
+    return {level:water.level,surge:water.surge,time:water.time,finish:water.finish,emphasis:water.emphasis,tint:'#'+water.tint.getHexString(),nominalWaterlineM:round(height),
       panels:panels.map(({mount,fixtureGroup,trace,layers,probe:ray})=>({id:mount.id,fixtureGroup,
         widthM:round(trace.length),heightM:[mount.bottomM,mount.topM],probedVertices:ray.tested,missedVertices:ray.missed,
         layerThicknessM:layers.map(row=>row.spec.thickness),maximumProjectionM:round(Math.max(...layers.map(row=>row.maximumProjectionM))),

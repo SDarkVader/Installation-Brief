@@ -5,6 +5,9 @@ import { createFrontVideoPreview, createMediaImporter, drawContainedVideo } from
 import { connectAgyVerticalCells } from './vertical-cells.js';
 import { connectArticulatedSea } from './articulated-sea.js';
 import { createWallWater, AGY_WATER_MOUNTS } from './wall-water.js';
+import { ICE_SCENES, icePerformanceAt } from './ice-performance.js';
+import { createRoomLightingDesk } from './room-lighting-desk.js';
+import { createAutomationConsole } from './automation-console.js';
 import { createWestLightBalance } from './west-light-balance.js';
 import { ACT1_VESSEL_SCORE, createAct1Vessel } from './act1-vessel.js';
 import { ACT1_CALVING_CUES, ACT1_CALVING_START, act1CalvingAt } from './act1-calving.js';
@@ -24,14 +27,9 @@ const SHOW_STARTS = [0,180,540,960];
 const ROAM = [[120,180],[480,540],[900,960]];
 // Scenic coastal cues on the 30 fps show clock. The first is the original Act 1 slot.
 const SHOW_COAST_CUE_STARTS = [ACT1_CALVING_START,188,268,492,548,717,912,968,1085];
-const ICE_CUES = [
-  { id: 'heave', target: BAY_LETTERS, start: 1, height: .050, rise: 4.1, hold: 1.3, fall: 4, stagger: .7, pattern: 'shore' },
-  { id: 'settle', target: BAY_LETTERS, start: 11.8, height: -.050, rise: 3.8, hold: 1.2, fall: 5.1, stagger: .9, pattern: 'fracture' },
-];
 const COAST_VISITOR_CUE = Object.freeze({ rise: 1.2, hold: 1.0, fall: 2.9, stagger: .55, priority: -1 });
 const COAST_EVENT_LENGTH = COAST_VISITOR_CUE.rise + COAST_VISITOR_CUE.hold + COAST_VISITOR_CUE.fall + COAST_VISITOR_CUE.stagger;
 const COAST_BAY_TRAVEL = [.026,-.023,.021,-.028,-.036,.031,-.025,.018];
-const COAST_PHASE_COLOURS = [null,'#b4dcf3','#72e3dd','#b7baee'];
 const coastBays = Object.fromEntries(BAY_LETTERS.map(bay => [bay,{lift:0,pulse:0,colour:'#5ac8fa'}]));
 const coastDesk = new Map();
 let lastCoastMotion = { elapsed: null, visitorActive: false };
@@ -50,7 +48,7 @@ const CAMERA_PRESETS = {
   east_oak_station: { label: 'East Oak Station', pos: [5.35, 1.52, -3.15], target: [7.28, 1.25, -3.65], fov: 54, ortho: false },
   west_oak_station: { label: 'West Oak Station', pos: [2.65, 1.52, -4.25], target: [0.75, 1.25, -4.745], fov: 54, ortho: false },
   central_island: { label: 'Central Oak Island', pos: [2.75, 1.85, -2.35], target: [4.00, 0.65, -3.85], fov: 52, ortho: false },
-  articulation: { label: 'Ice Field · Oblique', pos: [4.30, 1.58, -5.97], target: [4.38, 1.02, -7.07], fov: 62, ortho: false },
+  articulation: { label: 'Ice Field · Oblique', pos: [4.32, 1.61, -4.67], target: [4.38, 1.07, -7.04], fov: 62, ortho: false },
   water_wall: { label: 'Perspex Water Wall', pos: [2.40, 1.48, -4.25], target: [.72, 1.18, -3.73], fov: 53, ortho: false },
   ortho_section: { label: 'Ortho Side Section', pos: [3.40, 1.02, -6.97], target: [4.54, 1.02, -6.97], orthoHalfH: 0.42, ortho: true },
 };
@@ -124,7 +122,7 @@ const scene = new THREE.Scene();
 const planCamera = new THREE.OrthographicCamera(-1.65,1.65,.8,-.8,.01,20);
 planCamera.up.set(0,0,-1);
 const reviewSound = createReviewSound(byId('review-sound'));
-let roomRoot, ice, articulatedSea, wallWater, leds, captionRail, westBalance, act1Vessel;
+let roomRoot, ice, articulatedSea, wallWater, leds, captionRail, westBalance, act1Vessel, roomLighting, automation;
 scene.background = new THREE.Color(MOODS.glacial.bgHex);
 
 const perspCamera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.03, 120);
@@ -177,6 +175,7 @@ const state = {
   showRate: 1,
   followShow: false,
   showPhase: 0,
+  scenePreview: null,
   waterLevel: .43,
   selectedBay: null,
   arrivalWalk: { active: false, t: 0, duration: 5.0 },
@@ -252,6 +251,114 @@ let approvedFrontPlayRequest = null;
 let approvedFrontPlaybackBlocked = false;
 let approvedFrontManual = false;
 let showAnchor = { time: 0, at: 0 };
+const clipBindings = new Map();
+let currentPerformance = icePerformanceAt(0);
+let syncedScene;
+const filmLength = 782 / 24;
+const scenePickers = [byId('ice-scene'), byId('archive-scene')];
+for (const scene of ICE_SCENES) {
+  for (const picker of scenePickers) picker.add(new Option(`${scene.index + 1} · ${scene.title}`, scene.id));
+}
+
+function selectedScene() {
+  return ICE_SCENES.find(scene => scene.id === scenePickers[0].value) ?? ICE_SCENES[0];
+}
+
+function footSceneAt(time) {
+  return ICE_SCENES.findLast(scene => time >= scene.footageStart) ?? ICE_SCENES[0];
+}
+
+function selectPerformanceScene(id) {
+  for (const picker of scenePickers) picker.value = id;
+  updateClipBindingLabel();
+}
+
+function updateClipBindingLabel() {
+  const id = mediaSelector.value;
+  const source = mediaImporter.get(id);
+  const binding = clipBindings.get(id)?.get(selectedScene().id);
+  byId('bind-clip-scene').disabled = !source?.video.duration;
+  byId('clip-scene-binding').textContent = binding?.source === source && source
+    ? `${binding.scene.title} · ${binding.time.toFixed(1)} s` : '';
+}
+
+function playScenePreview() {
+  const scene = selectedScene();
+  const slot = mediaSelector.value;
+  const local = mediaImporter.get(slot);
+  const binding = clipBindings.get(slot)?.get(scene.id);
+  const localAnchor = local && binding?.source === local && binding.scene === scene;
+  const source = localAnchor ? local : approvedFront;
+  useLocalCue();
+  leaveIceInspection();
+  state.scenePreview = { scene, source, slot, anchor: localAnchor ? binding.time : scene.footageSecond, driven: Boolean(localAnchor) };
+  state.cueFrame = CUE_FIRST;
+  state.cuePlaying = !localAnchor;
+  selectCameraPreset('articulation');
+  if (!localAnchor && mediaSource('front') === approvedFront) {
+    takeManualFrontControl();
+    approvedFrontVideo.currentTime = scene.footageSecond;
+    void playApprovedFront();
+  } else if (localAnchor) {
+    local.video.currentTime = binding.time;
+    void mediaImporter.play(slot);
+  }
+  applyArticulationState();
+}
+
+function syncSceneFromClip(id, source, time) {
+  if (!source || id !== 'front' && id !== 'master') return;
+  const binding = clipAnchorAt(id,source,time);
+  const scene = source === approvedFront ? footSceneAt(time) : binding?.source === source ? binding.scene : null;
+  if (!scene) return;
+  if (state.showRunning) return;
+  useLocalCue();
+  selectPerformanceScene(scene.id);
+  state.cuePlaying = false;
+  state.scenePreview = {scene,source,slot:id,anchor:source === approvedFront ? scene.footageStart : binding.time,driven:true};
+  applyArticulationState();
+}
+
+function clipAnchors(slot, source) {
+  return [...(clipBindings.get(slot)?.values() ?? [])].filter(marker=>marker.source === source)
+    .sort((a,b)=>a.time-b.time);
+}
+
+function clipAnchorAt(id,source,time) {
+  const markers = clipAnchors(id,source);
+  return markers.findLast(marker=>marker.time <= time + .01) ?? markers[0];
+}
+
+function localCueEnd() {
+  if (state.activePreset === 'ortho_section' && !state.scenePreview) return CUE_LAST;
+  return CUE_FIRST + (state.scenePreview?.scene ?? selectedScene()).motionDuration * 30;
+}
+
+function scoreTime() {
+  if (state.followShow) {
+    const scene = ICE_SCENES.findLast(item => item.start <= state.showTime) ?? ICE_SCENES[0];
+    const delay = (scene.footageSecond - scene.start % filmLength + filmLength) % filmLength;
+    const elapsed = Math.max(0, state.showTime - scene.start - delay);
+    return scene.start + Math.min(elapsed, scene.end - scene.start - .001);
+  }
+  const preview = state.scenePreview;
+  if (!preview) return selectedScene().start + cueSeconds();
+  if (!preview.driven) return preview.scene.start + cueSeconds();
+  const actual = preview.source.video.currentTime;
+  if (preview.source === approvedFront) {
+    const scene = footSceneAt(actual);
+    const frame = (actual - scene.footageStart) / (scene.footageEnd - scene.footageStart);
+    return scene.start + THREE.MathUtils.clamp(frame, 0, 1) * scene.motionDuration;
+  }
+  const markers = clipAnchors(preview.slot,preview.source);
+  const index = Math.max(0,markers.findLastIndex(marker=>marker.time <= actual + .01));
+  const marker = markers[index];
+  if (!marker) return preview.scene.start;
+  const end = markers[index+1]?.time ?? preview.source.video.duration;
+  const playable = Math.min(marker.scene.motionDuration,end-marker.time);
+  const progress = (actual - marker.time) / Math.max(1 / 30,playable);
+  return marker.scene.start + THREE.MathUtils.clamp(progress,0,1) * marker.scene.motionDuration;
+}
 const showJournal = { startEpochMs: null, startCount: 0, seekCount: 0 };
 
 function mediaSource(id) {
@@ -308,6 +415,8 @@ const mediaImporter = createMediaImporter({
         else void playApprovedFront();
       }
     } else panoramaState.needsRedraw = true;
+    if (clipBindings.has(id) && !clipAnchors(id,source).length) clipBindings.delete(id);
+    if (id === mediaSelector.value) updateClipBindingLabel();
     if (!source) return;
     const invalidate = () => { if (id !== 'front') panoramaState.needsRedraw = true; };
     for (const event of ['seeked', 'pause', 'loadeddata']) {
@@ -315,7 +424,10 @@ const mediaImporter = createMediaImporter({
     }
     for (const event of ['timeupdate', 'durationchange', 'play', 'pause', 'ended']) {
       source.video.addEventListener(event, () => {
-        if (mediaSelector.value === id) readMediaControls();
+        if (mediaSelector.value === id) {
+          readMediaControls();
+          if (event === 'durationchange') updateClipBindingLabel();
+        }
       });
     }
     void mediaImporter.play(id);
@@ -337,6 +449,7 @@ function bindMediaSlot(id) {
   });
   showMediaStatus(mediaImporter.getStatus(id));
   readMediaControls();
+  updateClipBindingLabel();
 }
 
 function playApprovedFront() {
@@ -404,6 +517,21 @@ for (const event of ['timeupdate', 'durationchange', 'play', 'pause', 'ended']) 
 }
 
 mediaSelector.addEventListener('change', () => bindMediaSlot(mediaSelector.value));
+for (const picker of scenePickers) picker.addEventListener('change', () => selectPerformanceScene(picker.value));
+for (const id of ['play-ice-scene','play-archive-scene']) byId(id).addEventListener('click',playScenePreview);
+byId('bind-clip-scene').addEventListener('click', () => {
+  const id = mediaSelector.value;
+  const source = mediaImporter.get(id);
+  if (!source) return;
+  const scene = selectedScene();
+  const markers = clipBindings.get(id) ?? new Map();
+  for (const [key,marker] of markers) {
+    if (Math.abs(marker.time-source.video.currentTime) < 1/30) markers.delete(key);
+  }
+  markers.set(scene.id,{source,scene,time:source.video.currentTime});
+  clipBindings.set(id,markers);
+  updateClipBindingLabel();
+});
 mediaPlay.addEventListener('click', () => {
   const id = mediaSelector.value;
   if (mediaSource(id) === approvedFront) {
@@ -419,6 +547,7 @@ mediaPause.addEventListener('click', () => {
 mediaSeek.addEventListener('input', () => {
   const id = mediaSelector.value;
   const time = Number(mediaSeek.value);
+  syncSceneFromClip(id, mediaSource(id), time);
   if (mediaSource(id) === approvedFront) {
     takeManualFrontControl();
     approvedFrontVideo.currentTime = time;
@@ -546,12 +675,60 @@ function useLocalCue() {
 function updateWater(dt) {
   if (!wallWater) return;
   const cue = cueSeconds();
-  const level = Number(waterFields.level.value) / 100;
-  const surge = Number(waterFields.surge.value) / 100;
-  const follow = waterFields.follow.checked ? Math.sin(Math.PI * THREE.MathUtils.clamp((cue - 1) / 22, 0, 1)) ** 2 : 0;
-  state.waterLevel = THREE.MathUtils.lerp(state.waterLevel, Math.min(1,level + .33 * follow), 1 - Math.exp(-5 * dt));
-  wallWater.setWater({level:state.waterLevel,surge,tint:waterFields.tint.value,finish:waterFields.finish.value,time:cue});
+  const follow = waterFields.follow.checked;
+  const {wall} = currentPerformance.scene;
+  const level = follow ? wall.level + .24 * currentPerformance.energy : Number(waterFields.level.value) / 100;
+  const surge = follow ? wall.surge : Number(waterFields.surge.value) / 100;
+  state.waterLevel = THREE.MathUtils.lerp(state.waterLevel, Math.min(1,level), 1 - Math.exp(-5 * dt));
+  wallWater.setWater({level:state.waterLevel,surge,tint:follow ? wall.colour : waterFields.tint.value,
+    finish:waterFields.finish.value,emphasis:follow ? wall.finish : 'all',time:follow ? currentPerformance.seconds : cue});
   byId('water-level-value').textContent = Math.round(state.waterLevel * 100) + '%';
+}
+
+function readAutomationState() {
+  return {
+    lights:{fixtures:roomLighting.getOverrides(),mood:state.mood,level:state.lightIntensityPct,fissures:state.fissureLightsOn},
+    leds:leds.getState().cue,
+    sound:reviewSound.getMix(),
+    wall:Object.fromEntries(Object.entries(waterFields).map(([key,input])=>[key,key==='follow'?input.checked:input.value])),
+  };
+}
+
+function applyAutomationState(value) {
+  const {lights,wall} = value;
+  if (lights) {
+    roomLighting.setOverrides(lights.fixtures);
+    if (Object.hasOwn(MOODS,lights.mood)) state.mood = lights.mood;
+    if (Number.isFinite(lights.level)) state.lightIntensityPct = THREE.MathUtils.clamp(lights.level,0,200);
+    if (typeof lights.fissures === 'boolean') state.fissureLightsOn = lights.fissures;
+    sliderLightIntensity.value = String(state.lightIntensityPct);
+  }
+  if (wall) {
+    for (const [key,input] of Object.entries(waterFields)) {
+      if (key === 'follow') {
+        if (typeof wall[key] === 'boolean') input.checked = wall[key];
+      } else if (typeof wall[key] === 'string') input.value = wall[key];
+      if (key === 'finish' && !input.value) input.value = 'all';
+    }
+  }
+  if (value.leds) leds.importCues(value.leds,false);
+  if (value.sound) reviewSound.setMix(value.sound);
+  applyLightingState();
+}
+
+function startAutomationClock(frame) {
+  leaveIceInspection();
+  state.scenePreview = null;
+  state.cuePlaying = false;
+  state.followShow = state.showRunning = true;
+  state.showTime = frame / 30;
+  const now = performance.now();
+  showAnchor = {time:state.showTime,at:now};
+  showJournal.startCount += 1;
+  showJournal.startEpochMs = performance.timeOrigin + now;
+  approvedFrontManual = false;
+  approvedFrontPlaybackBlocked = false;
+  updateShowTransport(true);
 }
 
 function mountCaptionRail(root) {
@@ -593,7 +770,9 @@ function updateCaptionRail(text) {
 function updateCoastMotion(now, force = false) {
   if (!ice) return;
   const elapsed = cueSeconds();
-  const calving = state.followShow && !state.isolated ? act1CalvingAt(state.showTime) : null;
+  const performanceTime = scoreTime();
+  if (currentPerformance.seconds !== performanceTime) currentPerformance = icePerformanceAt(performanceTime);
+  const calving = !state.followShow && !state.scenePreview && !state.isolated && state.activePreset === 'ortho_section' ? act1CalvingAt(ACT1_CALVING_START + elapsed) : null;
   const visiting = [];
   for (const bay of BAY_LETTERS) {
     const zone = panoramaState.zones[bay];
@@ -611,11 +790,14 @@ function updateCoastMotion(now, force = false) {
         height: COAST_BAY_TRAVEL[zone.index], pattern: zone.index % 2 ? 'shore' : 'fracture' });
     }
   }
-  if (!force && elapsed === lastCoastMotion.elapsed && !visiting.length && !lastCoastMotion.visitorActive) return;
-  const timed = calving ? ACT1_CALVING_CUES : ICE_CUES;
-  ice.update({ elapsed, epoch: 0 }, state.isolated ? [] : [...timed, ...visiting]);
-  ice.setCueLights(calving?.lights ?? []);
-  lastCoastMotion = { elapsed, visitorActive: visiting.length > 0 };
+  if (!force && elapsed === lastCoastMotion.elapsed &&
+      performanceTime === lastCoastMotion.performanceTime && !visiting.length && !lastCoastMotion.visitorActive) return;
+  const cues = state.isolated ? [] : calving ? [...ACT1_CALVING_CUES, ...visiting] : visiting;
+  const field = !state.isolated && !calving && currentPerformance.active ? currentPerformance.offsetAt : undefined;
+  ice.update({ elapsed, epoch: 0 }, cues, field);
+  const cueLights = calving?.lights ?? [];
+  ice.setCueLights(roomLighting?.iceCueLights(cueLights) ?? cueLights);
+  lastCoastMotion = { elapsed, performanceTime, visitorActive: visiting.length > 0 };
 
   for (const bay of BAY_LETTERS) {
     const zone = panoramaState.zones[bay];
@@ -638,40 +820,40 @@ function updateCoastLook(now) {
   for (const bay of BAY_LETTERS) {
     const response = coastBays[bay];
     const light = coastDesk.get(bay);
-    const phaseColour = state.followShow && COAST_PHASE_COLOURS[state.showPhase];
-    const colour = light?.colour ?? (phaseColour || panoramaState.zones[bay].eventColor);
+    const colour = light?.colour ?? currentPerformance.scene.wall.colour;
     if (response.colour !== colour && response.pulse > 0) panoramaState.needsRedraw = true;
     response.colour = colour;
     const ambient = state.fissureLightsOn ? response.pulse * .16 * state.lightIntensityPct / 100 * (light?.cueScale ?? 1) : 0;
     const intensity = ambient + (light?.intensity ?? 0) * (.10 + .18 * response.pulse);
-    ice.setBayLight(bay,{colour,white:light?.white ?? 0,intensity});
+    const output = {colour,white:light?.white ?? currentPerformance.scene.wall.white,intensity};
+    ice.setBayLight(bay,roomLighting?.look('ICE-'+bay,output) ?? output);
   }
   articulatedSea?.update({ time: state.followShow ? state.showTime : state.cuePlaying ? cueSeconds() : now / 1000,
-    bays: coastBays, level: state.waterLevel, surge: Number(waterFields.surge.value) / 100, tint: waterFields.tint.value });
+    bays: coastBays, level: state.waterLevel,
+    surge: waterFields.follow.checked ? currentPerformance.scene.wall.surge : Number(waterFields.surge.value) / 100,
+    tint: waterFields.follow.checked ? currentPerformance.scene.wall.colour : waterFields.tint.value });
 }
 
 function applyArticulationState() {
   const elapsed = cueSeconds();
   updateCoastMotion(performance.now(), true);
-  const calving = state.followShow && !state.isolated ? act1CalvingAt(state.showTime) : null;
-  const stage = elapsed < 1 || elapsed >= 23.5 ? 'REST' : elapsed < 11.8 ? 'LIFT' : 'SETTLE';
-  const f = Math.round(state.cueFrame);
+  const chapter = currentPerformance.scene;
+  const stamp = Math.floor(currentPerformance.seconds * 30);
   cueTimeLabel.textContent = `${elapsed.toFixed(1)} s`;
-  captionTc.textContent = `f=${f} · 30 fps`;
-  sliderCueFrame.value = String(f);
-  captionPhasePill.textContent = state.isolated ? 'ISOLATED' : calving ? 'CALVING' : stage;
-  captionPhasePill.className = 'phase-pill ' + (state.isolated ? 'isolated' : stage === 'REST' ? 'intact' : 'surge');
-  captionText.textContent = state.isolated
-    ? `ILLUSTRATIVE · ${state.isolated} · VERTICAL TRAVEL ONLY`
-    : calving?.caption ?? ('ILLUSTRATIVE ICE FIELD · ' + (stage === 'LIFT' ? 'A–H HEAVE' : stage === 'SETTLE' ? 'A–H SETTLE' : 'A–H AT REST'));
+  captionTc.textContent = `f=${stamp} · 30 fps`;
+  sliderCueFrame.max = String(localCueEnd());
+  sliderCueFrame.value = String(Math.round(state.cueFrame));
+  captionPhasePill.textContent = state.isolated ? 'INSPECT' : `${chapter.index + 1} / 8`;
+  captionPhasePill.className = 'phase-pill ' + (state.isolated ? 'isolated' : 'intact');
+  captionText.textContent = state.isolated ? `${state.isolated} · Vertical travel` : chapter.title;
+  byId('scene-archive-note').textContent = chapter.caption;
   const archiveRecord = state.selectedBay ? activeRecord(state.selectedBay) : null;
-  const vesselPassage = state.followShow && state.showTime >= 65 && state.showTime < 86;
-  updateCaptionRail(stage === 'REST' && !state.isolated && !calving
-    ? (vesselPassage ? ACT1_VESSEL_SCORE.caption : archiveRecord?.caption ?? panoramaState.beat?.caption ?? captionText.textContent)
-    : captionText.textContent);
+  updateCaptionRail(!state.isolated && (archiveRecord?.caption ?? panoramaState.beat?.caption) || chapter.title);
+
 }
 
 function openReviewTab(name) {
+  if (name !== 'ice' && (state.iceOnly || state.isolated)) leaveIceInspection();
   for (const tab of document.querySelectorAll('[data-review-tab]')) {
     const selected = tab.dataset.reviewTab === name;
     tab.setAttribute('aria-pressed', String(selected));
@@ -689,6 +871,12 @@ function setIceOnly(value) {
   iceOnlyButton.textContent = state.iceOnly ? 'Show room context' : 'Ice only';
   if (roomRoot) roomRoot.visible = !state.iceOnly;
   if (wallWater) wallWater.group.visible = !state.iceOnly;
+  byId('btn-exit-ice-inspection').hidden = !state.iceOnly;
+}
+
+function leaveIceInspection() {
+  if (state.isolated) isolateCell(null);
+  if (state.iceOnly || state.activePreset === 'articulation_plan') selectCameraPreset('visitor');
 }
 
 function planView() {
@@ -736,9 +924,6 @@ function chooseCell(id) {
 function isolateCell(id) {
   if (!ice) return;
   state.isolated = id || null;
-  useLocalCue();
-  state.cuePlaying = false;
-  btnCuePlay.classList.remove('active');
   isolateButton.textContent = id ? 'Show all nodes' : 'Isolate node';
   isolateButton.setAttribute('aria-pressed',String(Boolean(id)));
   heightSlider.value = '0';
@@ -749,7 +934,7 @@ function isolateCell(id) {
     chooseCell(id);
     setIceOnly(true);
     selectCameraPreset('articulation_plan');
-    byId('cell-readout').textContent = id + ' · all other nodes held at rest';
+    byId('cell-readout').textContent = `${id} · Individual inspection`;
   } else if (state.activePreset === 'articulation_plan') planView();
   applyArticulationState();
 }
@@ -816,7 +1001,6 @@ function applyLightingState() {
       mat.emissiveIntensity = state.fissureLightsOn ? 0.24 * moodSpec.wallMul * pct : 0.0;
     }
   }
-  westBalance?.apply({colour:moodSpec.wallHex,level:state.fissureLightsOn ? pct * moodSpec.wallMul : 0});
 
   for (const kl of sceneHandles.roomKhrLights) {
     kl.intensity = kl.userData.baseIntensity * (0.75 + 0.35 * pct);
@@ -831,7 +1015,11 @@ function applyLightingState() {
   btnFissureLights.setAttribute('aria-pressed', String(state.fissureLightsOn));
   lightStateLabel.textContent = `${state.fissureLightsOn ? 'ON' : 'OFF'} · ${state.lightIntensityPct}%`;
   valLightIntensity.textContent = `${state.lightIntensityPct}%`;
-  const wallBase = {colour:'#' + moodSpec.wallHex.toString(16).padStart(6,'0'),intensity:state.fissureLightsOn ? pct : 0,white:.42};
+  const follow = waterFields.follow.checked && (state.followShow || state.scenePreview || state.cuePlaying);
+  const wall = follow ? currentPerformance.scene.wall : null;
+  const wallBase = {colour:wall?.colour ?? '#' + moodSpec.wallHex.toString(16).padStart(6,'0'),
+    intensity:state.fissureLightsOn ? pct * (wall?.intensity ?? 1) : 0,white:wall?.white ?? .42};
+  westBalance?.apply({colour:wallBase.colour,level:wallBase.intensity * moodSpec.wallMul});
   if (leds) leds.reapply({wallBase});
   else wallWater?.setLighting(wallBase);
 }
@@ -1131,6 +1319,13 @@ async function loadSceneGlb() {
     applyLightingState();
     leds = attachRoomLighting();
     applyLightingState();
+    roomLighting = createRoomLightingDesk({container:byId('room-lighting-desk'),scene,roomRoot,
+      hemiLight,ambientLight,keyDirLight,wallWater,recessMaterials:sceneHandles.recessMaterials,
+      onChange:()=>{ updateCoastMotion(performance.now(),true); automation?.recordChange(); }});
+    automation = createAutomationConsole({container:byId('automation-console'),
+      readState:readAutomationState,applyState:applyAutomationState,
+      clock:()=>({frame:showClockAt(performance.now())*30,running:state.showRunning,lastFrame:SHOW_LENGTH*30}),
+      startClock:startAutomationClock});
     populateCells('E');
     updateWater(1);
     updateTrustBeat(0,0);
@@ -1502,6 +1697,7 @@ document.querySelectorAll('.preset-btn').forEach((btn) => {
 });
 
 document.getElementById('btn-reset-view').addEventListener('click', () => selectCameraPreset('visitor'));
+byId('btn-exit-ice-inspection').addEventListener('click',leaveIceInspection);
 
 btnFissureLights.addEventListener('click', () => {
   state.fissureLightsOn = !state.fissureLightsOn;
@@ -1531,7 +1727,7 @@ window.addEventListener('keydown', event => {
   walkRoom(walkingKeys[event.key]);
 });
 byId('eye-height').addEventListener('change', () => { state.eyeHeight = Number(byId('eye-height').value); selectCameraPreset('visitor'); });
-iceOnlyButton.addEventListener('click', () => setIceOnly(!state.iceOnly));
+iceOnlyButton.addEventListener('click', () => state.iceOnly ? leaveIceInspection() : setIceOnly(true));
 isolateButton.addEventListener('click', () => isolateCell(state.isolated ? null : cellPicker.value));
 cellBay.addEventListener('change', () => {
   populateCells(cellBay.value);
@@ -1563,8 +1759,9 @@ cueTempo.addEventListener('input', () => {
 });
 btnCuePlay.addEventListener('click', () => {
   useLocalCue();
+  state.scenePreview = null;
   if (state.isolated) isolateCell(null);
-  if (state.cueFrame >= CUE_LAST) state.cueFrame = CUE_FIRST;
+  if (state.cueFrame >= localCueEnd()) state.cueFrame = CUE_FIRST;
   state.cuePlaying = true;
   btnCuePlay.classList.add('active');
   btnCuePause.classList.remove('active');
@@ -1576,6 +1773,7 @@ btnCuePause.addEventListener('click', () => {
 });
 btnCueReset.addEventListener('click', () => {
   useLocalCue();
+  state.scenePreview = null;
   state.cuePlaying = false;
   state.cueFrame = CUE_FIRST;
   if (state.isolated) isolateCell(null);
@@ -1585,6 +1783,7 @@ btnCueReset.addEventListener('click', () => {
 });
 sliderCueFrame.addEventListener('input', () => {
   useLocalCue();
+  state.scenePreview = null;
   state.cuePlaying = false;
   if (state.isolated) isolateCell(null);
   btnCuePlay.classList.remove('active');
@@ -1592,7 +1791,8 @@ sliderCueFrame.addEventListener('input', () => {
   applyArticulationState();
 });
 byId('show-run').addEventListener('click', () => {
-  if (state.isolated) isolateCell(null);
+  if (state.isolated) leaveIceInspection();
+  state.scenePreview = null;
   const now = performance.now();
   state.showTime = showClockAt(now);
   if (state.showTime >= SHOW_LENGTH) state.showTime = 0;
@@ -1610,7 +1810,8 @@ byId('show-run').addEventListener('click', () => {
   updateShowTransport(true);
 });
 byId('show-time').addEventListener('input',event => {
-  if (state.isolated) isolateCell(null);
+  if (state.isolated) leaveIceInspection();
+  state.scenePreview = null;
   state.followShow = true;
   state.cuePlaying = false;
   btnCuePlay.classList.remove('active');
@@ -1631,11 +1832,20 @@ byId('btn-fullscreen').addEventListener('click',async () => {
   if (document.fullscreenElement) await document.exitFullscreen?.().catch(() => {});
   else await document.documentElement.requestFullscreen?.().catch(() => {});
 });
-for (const control of Object.values(waterFields)) {
+  for (const control of Object.values(waterFields)) {
   control.addEventListener('input', () => {
-    if (control === waterFields.level) waterFields.follow.checked = false;
+    if (control !== waterFields.follow && control !== waterFields.finish) waterFields.follow.checked = false;
     updateWater(.12);
+    applyLightingState();
   });
+}
+byId('control-rail').addEventListener('input',recordLiveEdit);
+byId('control-rail').addEventListener('change',recordLiveEdit);
+byId('control-rail').addEventListener('click',recordLiveEdit);
+function recordLiveEdit(event) {
+  if (event.target.closest('[data-review-panel="light"], [data-review-panel="sound"], [data-review-panel="water"]')) {
+    automation?.recordChange();
+  }
 }
 const cellRay = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
@@ -1782,14 +1992,26 @@ function animate(now) {
 
   // The local cue and rehearsal use the same 30 fps coordinate.
   if (state.cuePlaying) {
-    state.cueFrame = Math.min(CUE_LAST,state.cueFrame + elapsed * 30 * state.tempo);
-    if (state.cueFrame >= CUE_LAST) {
+    const end = localCueEnd();
+    const speed = state.scenePreview ? 1 : state.tempo;
+    state.cueFrame = Math.min(end,state.cueFrame + elapsed * 30 * speed);
+    if (state.cueFrame >= end) {
       state.cuePlaying = false;
       btnCuePlay.classList.remove('active');
     }
     applyArticulationState();
   }
   updateCoastMotion(now);
+  if (currentPerformance.scene !== syncedScene) {
+    syncedScene = currentPerformance.scene;
+    if (state.scenePreview?.driven) selectPerformanceScene(syncedScene.id);
+    applyLightingState();
+    applyArticulationState();
+    const soundBeds = [[.39,.17,.73],[.53,.59,.38],[.72,.89,.27],[.70,.43,.19],
+      [.90,1,.18],[.72,.86,.15],[.51,.49,.31],[.25,.14,.42]];
+    reviewSound.setSceneMix(soundBeds[syncedScene.index]);
+  }
+  automation?.update();
   updateCoastLook(now);
 
   // Refresh live 8-zone feathered rear panorama if pulsing, playing video, or dirty
@@ -1806,8 +2028,9 @@ function animate(now) {
   westBalance?.update();
   act1Vessel?.update(state.followShow ? state.showTime : ACT1_VESSEL_SCORE.rear.berthSecond,{enabled:!state.iceOnly});
   if (activeCamera !== planCamera) controls.update();
-  reviewSound.update(activeCamera,state);
-  renderer.render(scene,activeCamera);
+  reviewSound.update(activeCamera,{cueFrame:state.cueFrame,cuePlaying:state.cuePlaying && state.activePreset === 'ortho_section' && !state.scenePreview});
+  if (roomLighting) roomLighting.render(() => { westBalance?.update(); renderer.render(scene,activeCamera); });
+  else renderer.render(scene,activeCamera);
 }
 
 window.ant021Review = Object.freeze({
@@ -1818,7 +2041,11 @@ window.ant021Review = Object.freeze({
       show:{seconds:state.showTime, phase:SHOW_PHASES[state.showPhase],rate:state.showRate,running:state.showRunning,...showJournal},
       roomVisible:roomRoot?.visible, scenePosition:activeCamera.position.toArray(), cameraType:activeCamera.type,
       ice:ice?.status(), water:wallWater?.status(), led:leds?.getState?.(), westLight:westBalance?.status(),
-      vessel:act1Vessel?.status(),
+      vessel:act1Vessel?.status(), roomLighting:roomLighting?.status(), automation:automation?.status(),
+      performance:{id:currentPerformance.scene.id,sceneIndex:currentPerformance.scene.index,active:currentPerformance.active,
+        wallFinish:currentPerformance.scene.wall.finish,shotTime:currentPerformance.scene.footageSecond,elapsed:currentPerformance.elapsed,
+        bindings:Object.fromEntries([...clipBindings].map(([id,entries])=>[id,[...entries.values()]
+          .map(entry=>({scene:entry.scene.id,time:entry.time}))]))},
       calving:state.followShow ? act1CalvingAt(state.showTime) : null,
       coast:structuredClone(coastBays), sea:articulatedSea?.status(),
       records:Object.fromEntries(BAY_LETTERS.map(bay => [bay,activeRecord(bay)?.id ?? null])),

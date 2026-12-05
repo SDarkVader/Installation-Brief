@@ -771,7 +771,7 @@ input[type="color"] {
 /* Review controls remain off the centre of the visitor view. */
 .review-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; position: sticky; top: 0; padding: 6px; z-index: 2; background: var(--bg-panel-solid); border: 1px solid var(--border-subtle); border-radius: 9px; }
 .review-tabs .btn { padding: 6px 3px; white-space: normal; line-height: 1.12; font-size: 12px; }
-.control-rail [hidden] { display: none !important; }
+.control-rail [hidden], .top-actions [hidden] { display: none !important; }
 .walk-buttons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-block: 5px 8px; }
 .walk-buttons .btn { padding: 6px 0; font-size: 18px; }
 .field-group select { width: 100%; min-height: 34px; padding: 4px 8px; background: var(--bg-panel-solid); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 5px; }
@@ -788,7 +788,7 @@ input[type="color"] {
   .caption-text { font-size: 10px; }
   .top-actions .btn { padding: 4px; font-size: 11px; }
   .control-rail { top: 56dvh; left: 4px; right: 4px; bottom: 3px; width: auto; padding: 4px 2px 0; background: var(--bg-deep); overscroll-behavior: contain; }
-  .review-tabs { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .review-tabs { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .review-tabs .btn { min-height: 34px; font-size: 10px; }
 }
 .evidence-drawer { transform: none; transition: none; visibility: hidden; pointer-events: none; }
