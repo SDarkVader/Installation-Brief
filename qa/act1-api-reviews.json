@@ -39,6 +39,28 @@
       "terminalEvent": "agent.session.turn.completed",
       "usage": null,
       "review": "Assumptions: the proof package can include the running exhibit, synchronized capture, and event logs; no specific metrics have been independently verified.\n\n- **One 180 s, 1× run:** Capture continuously from launch through the 03:00 phase handoff. Include a monotonic clock and renderer tick or frame IDs. This supports real-time duration; a video export’s stated length alone does not.\n- **Three views, one tick:** Show front, rear, and visitor views together, each tagged with the same renderer tick IDs. This demonstrates shared timing; separate recordings aligned later do not establish a common renderer tick.\n- **Actual stereo WebAudio:** Record the live output from the exhibit and show left/right channel activity during playback. A stereo file or split-channel video soundtrack does not prove the WebAudio graph produced it live.\n- **Archive action isolated to E:** Show the local archive action and its target E, then show that it completes before the global ice heave begins, with event timestamps or state markers. This supports ordering, not causal isolation by itself.\n- **Hull and transfer:** Show the illustrative native hull in the running scene and trace the shared scene path at transfer. This supports native rendering and path continuity; a matching cut or overlay in video does not."
+    },
+    {
+      "role": "clock-essential",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "http_status": 201,
+      "request_id": "req_6fa55fde25b54861a29389335b9b724e",
+      "completed": true,
+      "usage": null,
+      "turn_id": "turn_0663354a08772770806b145c4efcd881a29e9e87491152a952",
+      "review": "The acceptance-critical issue is the mutable rate: `showClockAt()` and video playback both use `state.showRate`, and the change handler accepts values other than `1`. For example, with rate `2`, one elapsed second advances the show clock by two seconds, violating exact 1×.\n\n**Smallest fix:** use a fixed constant `SHOW_RATE = 1` in both clock advancement and video playback, and remove or neutralize the rate-change handler.\n\nAt **180 seconds**, assuming the film starts at show time zero and loops continuously:\n\n- Total elapsed frames: `180 × 24 = 4320`\n- Loop position: `4320 % 782 = 410`\n- Expected frame: **410 zero-based**, or **the 411th frame**\n- Time within the loop: `410 / 24 = 17.083333… seconds`\n\nThat is the expected target frame. The snippet does not guarantee that exact displayed frame: during playback, a one-frame drift is below its correction threshold. Whether that is acceptance-critical depends on whether frame-exact synchronization is required alongside exact 1× speed."
+    },
+    {
+      "role": "acceptance-essential",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "http_status": 201,
+      "request_id": "req_c6f40ab7f6b24020b266b6a452d8225d",
+      "completed": true,
+      "usage": null,
+      "turn_id": "turn_04f5adbbf8ff7705806b145c4f0700819ea6c58ff84ed17bdb",
+      "review": "- `duration` is unbound locally. Pass 180 seconds explicitly. Filtering on `running` hides pauses, and four late samples can pass. Check the unfiltered timeline against elapsed time, including both endpoints, with clock-error and gap limits.\n- `frames.length/duration` measures average FPS. Empty frames report zero maximum gap. Require ordered in-window frames, fresh mappings and bounded gaps through both endpoints. Compute median FPS from frame intervals.\n- Three view widths cannot establish one scene. Match front, rear and visitor captures to one scene and render tick. Verify stereo from captured left/right output and independent vertical motion from per-node Y responses across 800 distinct IDs.\n- A persistent displacement can pass a four-second release window. Bracket each named piece’s onset at 130/134/138s within a declared tolerance and correlate its light and water response.\n- Self-reported phase and write counters cannot establish pristine output. Check the approved asset hash and compare captured front frames against independently timed reference frames.\n- The nearest seam sample can be far from 66s. Require synchronized, labelled witness frames bracketing the seam, matching rear and witness path coordinates alongside the approved front. This verifies only the illustrative crossing."
     }
   ],
   "wolfram": {
@@ -46,5 +68,10 @@
     "screenDevelopedWidthM": 7.43375446546683,
     "filmZeroBasedFrameAt180Seconds": 410,
     "filmPositionAt180Seconds": 17.0833333333333
+  },
+  "scienceContext": {
+    "citation": "Gilbert and Holmes, 2023’s Antarctic sea ice extent is the lowest on record, Weather, 2024.",
+    "url": "https://scispace.com/papers/2023-s-antarctic-sea-ice-extent-is-the-lowest-on-record-2n4d1rxmlj?utm_source=chatgpt&utm_medium=tool",
+    "finding": "The satellite record shows exceptional 2023 lows, including the winter maximum. The reference-period and 2023 maximum extent comparison in the exhibit remains an observation, separate from the local Pine Island calving example and the illustrative stage movement."
   }
 }

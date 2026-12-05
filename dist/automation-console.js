@@ -118,11 +118,15 @@ function cueBytes(before, cue) {
   return cue ? cuePayload(before,cue.state).bytes : 0;
 }
 
-function normalizedRun(raw, lastFrame) {
-  if (raw?.version !== VERSION || raw.fps !== FPS || !nameOf(raw.name) ||
-    !Number.isInteger(raw.startFrame) || !Number.isInteger(raw.endFrame) || raw.startFrame < 0 ||
-    raw.startFrame > raw.endFrame || raw.endFrame > lastFrame || !Array.isArray(raw.cues) ||
-    raw.cues.length > MAX_CUES) throw Error('Invalid 30 fps automation run.');
+function validRunHeader(raw,lastFrame) {
+  return raw?.version === VERSION && raw.fps === FPS && Boolean(nameOf(raw.name)) &&
+    Number.isInteger(raw.startFrame) && Number.isInteger(raw.endFrame) && raw.startFrame >= 0 &&
+    raw.startFrame <= raw.endFrame && raw.endFrame <= lastFrame && Array.isArray(raw.cues) &&
+    raw.cues.length <= MAX_CUES;
+}
+
+function normalizedRun(raw, lastFrame = MAX_FRAME) {
+  if (!validRunHeader(raw,lastFrame)) throw Error('Invalid 30 fps automation run.');
   let previous = raw.startFrame - 1;
   const baseline = snapshotOf(raw.baseline);
   const baselineKeys = Object.keys(baseline).join();
@@ -139,6 +143,8 @@ function normalizedRun(raw, lastFrame) {
   });
   return {version:VERSION,fps:FPS,name:nameOf(raw.name),startFrame:raw.startFrame,endFrame:raw.endFrame,baseline,cues};
 }
+
+export {normalizedRun as normalizeAutomationRun};
 
 function upperCue(cues, frame) {
   let low = 0;
@@ -158,12 +164,7 @@ function readLibrary(lastFrame) {
     const runs = JSON.parse(value);
     if (!Array.isArray(runs)) return new Map();
     const library = new Map();
-    for (const item of runs) {
-      try {
-        const run = normalizedRun(item, lastFrame);
-        library.set(run.name, run);
-      } catch { /* Ignore an invalid entry so other runs still open. */ }
-    }
+    for (const run of runs) if (validRunHeader(run,lastFrame)) library.set(nameOf(run.name),run);
     return library;
   } catch { return new Map(); }
 }
@@ -476,9 +477,9 @@ export function createAutomationConsole({container, readState, applyState, clock
 
   function storeRun(next, replaces = null) {
     if (replaces && replaces !== next.name) library.delete(replaces);
-    library.set(next.name,next);
+    library.set(next.name,encodeRun(next));
     try {
-      const json = JSON.stringify([...library.values()].map(encodeRun));
+      const json = JSON.stringify([...library.values()]);
       if (json.length > MAX_LIBRARY_BYTES || !globalThis.localStorage) return false;
       globalThis.localStorage.setItem(STORAGE_KEY,json);
       return true;
@@ -514,9 +515,11 @@ export function createAutomationConsole({container, readState, applyState, clock
   function loadRun() {
     const saved = library.get(runPicker.value);
     if (!saved) return;
-    const next = normalizedRun(saved,getClock(clock).lastFrame);
-    installRun(next,saved.name);
-    announce(`Loaded “${next.name}”.`);
+    try {
+      const next = normalizedRun(saved,getClock(clock).lastFrame);
+      installRun(next,next.name);
+      announce(`Loaded “${next.name}”.`);
+    } catch (error) { announce(error.message); }
   }
 
   function exportRun() {
@@ -543,7 +546,7 @@ export function createAutomationConsole({container, readState, applyState, clock
       if (recording || playback) throw Error('Stop recording or replay before importing.');
       next.name = availableName(next.name);
       const written = storeRun(next);
-      installRun(normalizedRun(next,getClock(clock).lastFrame),next.name);
+      installRun(next,next.name);
       announce(written ? `Imported and saved “${next.name}”.` : `Imported “${next.name}” for this session. Browser storage is unavailable.`);
     } catch (error) { announce(error instanceof SyntaxError ? 'Choose a valid automation JSON file.' : error.message); }
   }

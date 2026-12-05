@@ -1,5 +1,6 @@
 /* Capture-only observer injected into a local browser. No playback state is advanced here. */
 (() => {
+  if (location.protocol !== 'http:' || location.hostname !== '127.0.0.1') return;
   let renderer; let latest; let audio; let audioContext; let sequence = 0;
   let startEpochMs = null; let startCount = 0; let timelineInputs = 0;
   const actions = [], frameNotes = [], panelNames = ['front', 'rear', 'visitor'];
@@ -7,13 +8,21 @@
   const timestamp = () => performance.timeOrigin + performance.now();
 
   const nativeConnect = AudioNode.prototype.connect;
+  function tap(compressor) {
+    if (audio) return;
+    audioContext = compressor.context;
+    audio = audioContext.createMediaStreamDestination();
+    nativeConnect.call(compressor, audio);
+  }
+  const createDynamics = AudioContext.prototype.createDynamicsCompressor;
+  AudioContext.prototype.createDynamicsCompressor = function (...args) {
+    const compressor = createDynamics.apply(this,args);
+    tap(compressor);
+    return compressor;
+  };
   AudioNode.prototype.connect = function (destination, ...args) {
     const result = nativeConnect.call(this, destination, ...args);
-    if (!audio && destination instanceof AudioDestinationNode && this instanceof DynamicsCompressorNode) {
-      audioContext = this.context;
-      audio = this.context.createMediaStreamDestination();
-      nativeConnect.call(this, audio);
-    }
+    if (destination instanceof AudioDestinationNode && this instanceof DynamicsCompressorNode) tap(this);
     return result;
   };
   const createPanner = AudioContext.prototype.createPanner;

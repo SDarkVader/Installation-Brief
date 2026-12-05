@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "fps": 30,
+  "name": "White rim, blue shore",
+  "startFrame": 0,
+  "endFrame": 540,
+  "baseline": {
+    "lights": {
+      "fixtures": {
+        "WEST": {
+          "on": true,
+          "level": 0.68,
+          "colour": "#dce9ee"
+        },
+        "WATER": {
+          "on": true,
+          "level": 0.82,
+          "colour": "#a4c6d8"
+        },
+        "LX02": {
+          "on": true,
+          "level": 0.62,
+          "colour": "#dce9ee"
+        }
+      },
+      "mood": "glacial",
+      "level": 100,
+      "fissures": true
+    },
+    "sound": {
+      "master": 82,
+      "air": 46,
+      "events": 40,
+      "mode": "",
+      "solo": null,
+      "sources": [
+        {
+          "position": [
+            1.25,
+            1.7,
+            -4.4
+          ],
+          "trim": 0.8
+        },
+        {
+          "position": [
+            6.35,
+            1.45,
+            -7
+          ],
+          "trim": 1.0
+        },
+        {
+          "position": [
+            2.9,
+            1.18,
+            -6.7
+          ],
+          "trim": 0.9
+        },
+        {
+          "position": [
+            4.53,
+            0.64,
+            -6.84
+          ],
+          "trim": 0.8
+        }
+      ]
+    },
+    "wall": {
+      "level": "30",
+      "surge": "19",
+      "tint": "#a4c6d8",
+      "finish": "all",
+      "follow": false
+    }
+  },
+  "cues": [
+    {
+      "frame": 120,
+      "state": {
+        "lights": {
+          "fixtures": {
+            "WEST": {
+              "on": true,
+              "level": 0.8,
+              "colour": "#dce9ee"
+            },
+            "WATER": {
+              "on": true,
+              "level": 0.82,
+              "colour": "#80b4d6"
+            },
+            "LX02": {
+              "on": true,
+              "level": 0.62,
+              "colour": "#dce9ee"
+            }
+          },
+          "mood": "glacial",
+          "level": 100,
+          "fissures": true
+        },
+        "sound": {
+          "master": 82,
+          "air": 53,
+          "events": 38,
+          "mode": "",
+          "solo": null,
+          "sources": [
+            {
+              "position": [
+                1.25,
+                1.7,
+                -4.4
+              ],
+              "trim": 0.98
+            },
+            {
+              "position": [
+                6.35,
+                1.45,
+                -7
+              ],
+              "trim": 1.0
+            },
+            {
+              "position": [
+                2.9,
+                1.18,
+                -6.7
+              ],
+              "trim": 0.9
+            },
+            {
+              "position": [
+                4.53,
+                0.64,
+                -6.84
+              ],
+              "trim": 0.8
+            }
+          ]
+        },
+        "wall": {
+          "level": "43",
+          "surge": "19",
+          "tint": "#80b4d6",
+          "finish": "all",
+          "follow": false
+        }
+      }
+    },
+    {
+      "frame": 270,
+      "state": {
+        "lights": {
+          "fixtures": {
+            "WEST": {
+              "on": true,
+              "level": 0.92,
+              "colour": "#dce9ee"
+            },
+            "WATER": {
+              "on": true,
+              "level": 0.82,
+              "colour": "#4891d3"
+            },
+            "LX02": {
+              "on": true,
+              "level": 0.62,
+              "colour": "#dce9ee"
+            }
+          },
+          "mood": "glacial",
+          "level": 100,
+          "fissures": true
+        },
+        "sound": {
+          "master": 82,
+          "air": 62,
+          "events": 42,
+          "mode": "",
+          "solo": null,
+          "sources": [
+            {
+              "position": [
+                1.25,
+                1.7,
+                -4.4
+              ],
+              "trim": 1.07
+            },
+            {
+              "position": [
+                6.35,
+                1.45,
+                -7
+              ],
+              "trim": 1.0
+            },
+            {
+              "position": [
+                2.9,
+                1.18,
+                -6.7
+              ],
+              "trim": 0.9
+            },
+            {
+              "position": [
+                4.53,
+                0.64,
+                -6.84
+              ],
+              "trim": 0.8
+            }
+          ]
+        },
+        "wall": {
+          "level": "61",
+          "surge": "19",
+          "tint": "#4891d3",
+          "finish": "all",
+          "follow": false
+        }
+      }
+    },
+    {
+      "frame": 420,
+      "state": {
+        "lights": {
+          "fixtures": {
+            "WEST": {
+              "on": true,
+              "level": 0.73,
+              "colour": "#dce9ee"
+            },
+            "WATER": {
+              "on": true,
+              "level": 0.82,
+              "colour": "#80b6d3"
+            },
+            "LX02": {
+              "on": true,
+              "level": 0.62,
+              "colour": "#dce9ee"
+            }
+          },
+          "mood": "glacial",
+          "level": 100,
+          "fissures": true
+        },
+        "sound": {
+          "master": 82,
+          "air": 52,
+          "events": 34,
+          "mode": "",
+          "solo": null,
+          "sources": [
+            {
+              "position": [
+                1.25,
+                1.7,
+                -4.4
+              ],
+              "trim": 0.89
+            },
+            {
+              "position": [
+                6.35,
+                1.45,
+                -7
+              ],
+              "trim": 1.0
+            },
+            {
+              "position": [
+                2.9,
+                1.18,
+                -6.7
+              ],
+              "trim": 0.9
+            },
+            {
+              "position": [
+                4.53,
+                0.64,
+                -6.84
+              ],
+              "trim": 0.8
+            }
+          ]
+        },
+        "wall": {
+          "level": "36",
+          "surge": "19",
+          "tint": "#80b6d3",
+          "finish": "all",
+          "follow": false
+        }
+      }
+    }
+  ]
+}

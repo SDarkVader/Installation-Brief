@@ -16,6 +16,8 @@ const site = path.resolve(process.env.ACT1_SOURCE || path.join(root,'dist'));
 const pilot = process.env.ACT1_PILOT === '1';
 const duration = Number(process.env.ACT1_SECONDS || (pilot ? 15 : 184));
 const deliveryFps = Number(process.env.ACT1_FPS || 15);
+const nativeByteLimit = 1024 * 1024 * 1024;
+const nativeFrameLimit = 7000;
 const renderDpr = Number(process.env.ACT1_DPR || .45);
 assert.ok(pilot ? duration >= 8 && duration <= 60 : duration >= 182 && duration <= 190);
 assert.ok(Number.isInteger(deliveryFps) && deliveryFps >= 8 && deliveryFps <= 24);
@@ -139,9 +141,11 @@ function compactSample() {
     frameNotes:window.__ant021CaptureObserver.drainFrames(),
     show:app.show,cueFrame:app.cueFrame,preset:app.preset,pose:app.scenePosition,records:app.records,coast:app.coast,sea,
     water:app.water,frontFilm:app.frontFilm,media:app.media,frontWrites:view.frontProgrammaticWrites,audio:view.audio,
-    ice:ice&&{movedCount:ice.movedCount,cellCount:ice.cellCount,solo:ice.solo,axis:ice.axis,rotation:ice.rotation},
+    ice:ice&&{movedCount:ice.movedCount,cellCount:ice.cellCount,solo:ice.solo,axis:ice.axis,rotation:ice.rotation,
+      movedIds:app.calving?ice.cells.filter(cell=>Math.abs(cell.offset)>.0001).map(cell=>cell.id):[]},
     led:led&&{effective:led.effective,showPhase:led.showPhase,fixtureBindings:led.fixtureBindings},
-    ship:app.ship??null,releases:app.releases??null,
+    vessel:app.vessel??app.ship??null,calving:app.calving??app.releases??null,westLight:app.westLight??null,
+    releaseVertices:app.calving?['E-04-00','E-08-06','E-07-08'].map(id=>window.ant021Review.iceProof(id)?.[0]):[],
     caption:document.querySelector('#caption-text').textContent.trim(), story:document.querySelector('#show-story')?.textContent.trim(),
   };
 }
@@ -205,20 +209,29 @@ async function encode(frames, mapping, scratch, audio, start) {
   execFileSync(ffmpeg,['-v','error','-xerror','-threads','1','-i',output,'-f','null','-']);
   const probe=JSON.parse(execFileSync(ffprobe,['-v','error','-show_streams','-show_format','-of','json',output],{encoding:'utf8'}));
   const levels=spawnSync(ffmpeg,['-hide_banner','-i',output,'-vn','-af','volumedetect','-f','null','-'],{encoding:'utf8'});
+  const difference=spawnSync(ffmpeg,['-hide_banner','-i',output,'-vn','-af','pan=mono|c0=c0-c1,volumedetect','-f','null','-'],{encoding:'utf8'});
   assert.equal(levels.status,0,'Sound measurement failed');
+  assert.equal(difference.status,0,'Stereo difference measurement failed');
   const meanVolumeDb=Number(/mean_volume: (-?[\d.]+) dB/.exec(levels.stderr)?.[1]);
+  const channelDifferenceDb=Number(/mean_volume: (-?[\d.]+) dB/.exec(difference.stderr)?.[1]);
   const stats = await fsp.stat(output);
   const audioTrack=probe.streams.find(stream=>stream.codec_type==='audio');
   return {file:path.basename(output),sha256:digest(await fsp.readFile(output)),bytes:stats.size,containerSeconds:Number(probe.format.duration),
     width:probe.streams[0].width,height:probe.streams[0].height,audioChannels:audioTrack?.channels,audioEpochOffsetSeconds:delta,
-    meanVolumeDb:Number.isFinite(meanVolumeDb)?meanVolumeDb:null};
+    meanVolumeDb:Number.isFinite(meanVolumeDb)?meanVolumeDb:null,
+    channelDifferenceDb:Number.isFinite(channelDifferenceDb)?channelDifferenceDb:null};
 }
 
 async function mediaHashes() {
   const identities={};
   for(const name of ['app.js','index.html','style.css','review-sound.js','articulated-sea.js','vertical-cells.js','led-controls.js',
-    'trust-show-records.js','ant021-model.00.bin','ant021-model.01.bin','media/ANT-021_Approved_Panorama_Slower_Approach.mp4']) {
-    const data=await fsp.readFile(path.join(site,name));
+    'trust-show-records.js','act1-vessel.js','act1-calving.js','west-light-balance.js',
+    'ant021-model.00.bin','ant021-model.01.bin','media/ANT-021_Approved_Panorama_Slower_Approach.mp4']) {
+    const data=await fsp.readFile(path.join(site,name)).catch(error=>{
+      if(error.code==='ENOENT'&&['act1-vessel.js','act1-calving.js','west-light-balance.js'].includes(name))return null;
+      throw error;
+    });
+    if(!data)continue;
     identities[name]={bytes:data.length,sha256:digest(data)};
   }
   return identities;
@@ -234,24 +247,37 @@ function coverage(samples,start,mapping,frames) {
   const circular=(value,period)=>((value+period/2)%period+period)%period-period/2;
   const phase=live.filter(row=>row.frontFilm?.duration && row.frontFilm.applied).map(row=>{
     const duration=row.frontFilm.duration;
-    const expected=row.frontFilm.expected ?? row.show.seconds % duration;
+    const expected=row.frontFilm.transport?.expected ?? row.frontFilm.expected ?? row.show.seconds % duration;
     return circular(row.frontFilm.time - expected,duration);
   });
   const abs=phase.map(Math.abs).sort((a,b)=>a-b);
   const simultaneous=live.filter(row=>row.frame?.views && ['front','rear','visitor'].every(key=>row.frame.views[key]?.width>200));
   const eSamples=live.filter(row=>row.show.seconds>=120.5 && row.show.seconds<127.8 && Math.abs(row.coast?.E?.lift||0)>.002);
   const globalLift=live.find(row=>row.show.seconds>=129 && row.show.seconds<=140 && row.ice?.movedCount>100);
+  const seam=live.filter(row=>row.vessel?.available&&row.vessel.frontFraction>0&&row.vessel.rearFraction>0)
+    .sort((a,b)=>Math.abs(a.show.seconds-66)-Math.abs(b.show.seconds-66))[0];
+  const berth=live.find(row=>row.vessel?.stage==='berthed'&&row.vessel?.rearVisible);
+  const releases=[['E-04-00',130],['E-08-06',134],['E-07-08',138]].map(([id,time])=>{
+    const current=live.filter(row=>row.show.seconds>=time&&row.show.seconds<time+4&&row.calving?.waterPulse>0).find(row=>
+      row.releaseVertices.some(part=>part?.[0]===id&&part[2]<-.01)&&row.calving.lights?.some(light=>light.id===id));
+    return {id,time,verified:Boolean(current),measuredSecond:current?.show.seconds??null,caption:current?.caption??null,
+      vertexProbe:current?.releaseVertices.find(part=>part?.[0]===id)??null,
+      waterPulse:current?.calving.waterPulse??null};
+  });
   return {
     sampleCount:live.length,presentationDuration:duration,realOneTimes:clean&&last.show.seconds>=duration-.8,
     finalPhase:last.show.phase,finalShowSeconds:last.show.seconds,maxSampleClockErrorSeconds:Math.max(...errors),
-    nativeFrames:frames.length,medianFramesPerSecond:frames.length/duration,maxNativeFrameGapMs:maxNativeGap,
+    nativeFrames:frames.length,nativeFramesPerSecond:frames.length/duration,maxNativeFrameGapMs:maxNativeGap,
     maxPresentedFrameAgeMs:Math.max(...mapping.map(row=>row.ageMs)),sameSceneSamples:simultaneous.length,
     transport:last.transport,approvedPicturePhase:{sampleCount:phase.length,p95AbsSeconds:abs[Math.floor(.95*(abs.length-1))]??null,
       maxAbsSeconds:abs.at(-1)??null,firstProgrammaticWrites:live[0].frontWrites,lastProgrammaticWrites:last.frontWrites},
     archiveBaysSeen:[...new Set(live.flatMap(row=>Object.entries(row.records||{}).filter(([,id])=>id).map(([bay])=>bay)))].sort(),
     visitorE:eSamples.length>0?{time:eSamples[0].show.seconds,lift:eSamples[0].coast.E.lift,
       otherBaysStationary:eSamples.every(row=>Object.entries(row.coast).every(([bay,next])=>bay==='E'||Math.abs(next.lift)<.00001))}:null,
-    globalLift:globalLift?.show.seconds??null,shipObserved:live.some(row=>row.ship),releaseDataObserved:live.some(row=>row.releases),
+    globalLift:globalLift?.show.seconds??null,shipObserved:Boolean(berth),releaseDataObserved:releases.every(item=>item.verified),
+    vessel:{seam:seam?.vessel??null,berth:berth?.vessel??null,normalFrontOverlay:live.some(row=>row.vessel?.normalFrontOverlay)},
+    releases,otherCellsHeldDuringCalving:live.filter(row=>row.calving?.lights?.length).every(row=>
+      row.ice?.movedIds?.every(id=>['E-04-00','E-08-06','E-07-08'].includes(id))),
   };
 }
 
@@ -263,13 +289,19 @@ async function main() {
   const source=await mediaHashes();
   let gitCommit;
   try {gitCommit=execFileSync('git',['-C',site,'rev-parse','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();} catch {/* file hashes remain authoritative */}
-  const report={pilot,duration,deliveryFps,viewport,renderDpr,source,gitCommit:gitCommit??null,platform:process.platform,errors:[],actions:[],failures:[]};
+  const report={pilot,duration,deliveryFps,viewport,renderDpr,source,gitCommit:gitCommit??null,platform:process.platform,
+    nativeByteLimit,nativeFrameLimit,errors:[],actions:[],failures:[]};
   const saveReport=()=>fsp.writeFile(path.join(out,'receipt.json'),JSON.stringify(report,null,2)+'\n');
   const journal=async(name,rows)=>fsp.writeFile(path.join(out,name),rows.map(row=>JSON.stringify(row)).join('\n')+'\n');
   const frames=[],samples=[],composites=[],acks=new Set();
   const server=http.createServer((req,res)=>serve(req,res).catch(error=>{if(!res.headersSent)res.writeHead(error.code==='ENOENT'?404:500);res.end();}));
   let chrome,cdp,timer,sampleWork=null,recording=false,storedBytes=0;
   try {
+    const free=await fsp.statfs(scratch).catch(()=>null);
+    if(free) {
+      report.freeBytesBeforeCapture=free.bavail*free.bsize;
+      assert.ok(report.freeBytesBeforeCapture>=nativeByteLimit+256*1024*1024,'Insufficient scratch disk for bounded native recording');
+    }
     server.listen(0,'127.0.0.1');await once(server,'listening');
     const origin=`http://127.0.0.1:${server.address().port}`;
     const flags=['--headless=new','--remote-debugging-port=0',`--user-data-dir=${profile}`,'--no-first-run',
@@ -301,7 +333,13 @@ async function main() {
     report.stage='preparing actual stereo mix';
     console.log('Three native views ready · '+report.renderer);
     await page.click('[data-review-tab="sound"]');await page.click('[data-sound-toggle]');
-    await poll(()=>page.evaluate(()=>document.querySelector('[data-sound-state]')?.textContent==='Headphones on'&&!!window.__ant021CaptureObserver.audioStream()),30000,'actual stereo venue mix');
+    await poll(async()=>{
+      const diagnostic=await page.evaluate(()=>({label:document.querySelector('[data-sound-state]')?.textContent,
+        stream:Boolean(window.__ant021CaptureObserver.audioStream()),context:window.__ant021CaptureObserver.status().audio.context}));
+      report.audioPreflight=diagnostic;
+      if(diagnostic.label==='Sound unavailable')throw Error('The room sound control reported Sound unavailable');
+      return diagnostic.label==='Headphones on'&&diagnostic.stream;
+    },30000,'actual stereo venue mix');
     await page.click('[data-review-tab="ice"]');
     report.stage='preparing native screencast';
     cdp.on('Page.screencastFrame',event=>{
@@ -311,7 +349,7 @@ async function main() {
       const epochMs=event.metadata.timestamp*1000;
       if(!Number.isFinite(epochMs)||epochMs-(frames.at(-1)?.epochMs??0)<1000/(deliveryFps*2))return;
       const data=Buffer.from(event.data,'base64');
-      if(frames.length>=6500||storedBytes+data.length>512*1024*1024){recording=false;report.errors.push('Native capture exceeded its 512 MiB / 6500-image budget');return;}
+      if(frames.length>=nativeFrameLimit||storedBytes+data.length>nativeByteLimit){recording=false;report.errors.push('Native capture exceeded its 1024 MiB / 7000-image budget');return;}
       const file=path.join(scratch,`frame-${String(frames.length).padStart(6,'0')}.jpg`);
       fs.writeFileSync(file,data);storedBytes+=data.length;
       frames.push({epochMs,receivedMs:now(),sha256:digest(data),file,bytes:data.length});
@@ -339,6 +377,7 @@ async function main() {
     await sleepUntil(start+duration*1000+250);
     await operate;await sample();clearInterval(timer);
     recording=false;await cdp.send('Page.stopScreencast');await Promise.all(acks);
+    report.nativeBytesStored=storedBytes;
     const audio=await finishAudio(page);
     const observed=await page.evaluate(()=>window.__ant021CaptureObserver.status().actions);
     report.observedActions=observed;
@@ -357,7 +396,8 @@ async function main() {
       report.movie.meanVolumeDb!==null&&report.movie.meanVolumeDb>-70&&report.coverage.maxPresentedFrameAgeMs<1500&&
       report.coverage.transport.startCount===1&&report.coverage.transport.seekCount===0&&report.failures.length===0&&report.errors.length===0;
     report.installationProof={scope:'Measured integrated browser capture; missing authored verbs remain open',
-      shipObserved:report.coverage.shipObserved,releasesObserved:report.coverage.releaseDataObserved};
+      shipObserved:report.coverage.shipObserved,shipVisibleOnNormalFront:report.coverage.vessel.normalFrontOverlay,
+      releasesObserved:report.coverage.releaseDataObserved};
     await saveReport();
     console.log(JSON.stringify({capturePass:report.capturePass,movie:report.movie,coverage:report.coverage},null,2));
     if(!report.capturePass)process.exitCode=1;

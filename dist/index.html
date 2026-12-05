@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ANT-021 R0.8 · A Place in Time</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23050a11'/%3E%3Cpath d='M3 12L8 4l5 8H3z' fill='%2348c9ff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=room-console-1" />
   <link rel="stylesheet" href="./room-lighting-desk.css" />
   <link rel="stylesheet" href="./automation-console.css" />
   <script type="importmap">
@@ -218,7 +218,9 @@
       </section>
 
       <section id="review-sound" class="panel-card" data-review-panel="sound" hidden></section>
-      <section id="automation-console" class="panel-card" data-review-panel="automation" hidden></section>
+      <section id="automation-console" class="panel-card" data-review-panel="automation" hidden>
+        <a class="btn" href="./media-review/room-console-demo.json" download="white-rim-blue-shore.json">Download example run</a>
+      </section>
 
       <section class="panel-card" data-review-panel="media" hidden>
         <div class="panel-head"><h2>Footage &amp; atmosphere</h2></div>
@@ -371,6 +373,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=room-console-1"></script>
 </body>
 </html>
