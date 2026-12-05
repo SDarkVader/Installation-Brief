@@ -15,6 +15,7 @@ In **Automation**, start a named run or choose **Record**. Record lighting, LED,
 | Check | Evidence |
 | --- | --- |
 | All 800 pieces through each scene | The native scene geometry passes signed vertical travel in all eight scenes, zero lateral displacement and complete return to rest. [Exact pose verification](eight-ice-scenes-exact.json) |
+| Mobile controls and automation replay | The Windows GPU test used a 390 × 664 touch viewport. It verified room restoration and all eight scenes, plus fixture colour, level and power, sound, water, reload persistence and JSON import. [Final screenshots and test receipts](https://github.com/SDarkVader/Installation-Brief/tree/ee3e95fc83632c6445f272d688483601d95e4b47/qa/room-mobile/924c02d) |
 | West waterline and fitted shell | The matched native section goes from .786 m to 1.301 m. Maximum sampled roomward offset is 60.476 mm against the fitted shell and 90.077 mm against the review datum. [Images and fit](room-water/README.md) |
 | Artwork and room proof | The previous review retains its own uninterrupted 3:04 playback and physical-interpretation limits. [Original return evidence](ACT1-RETURN-PROOF.md) |
 | Bench lighting loop | Bench addressing, UK equipment candidates and a dry-run transport. Physical cabling, optical performance, installed speaker levels and mechanical operation await tests. [Bench handoff](ROOM-CONTROL-PHYSICAL-LOOP.md) |
