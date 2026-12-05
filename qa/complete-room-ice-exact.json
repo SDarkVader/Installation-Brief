@@ -1,0 +1,137 @@
+{
+  "scope": "Exact native cliff POSITION, NORMAL and index buffers from the AGY GLB, processed through the production fracture adapter.",
+  "sourceSha256": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1",
+  "adapterSha256": "da2634d5b93d3fc2932e7368c83a6bf8e1a00e8b4d546fd16781e74314154249",
+  "cells": 800,
+  "bays": {
+    "A": 100,
+    "B": 100,
+    "C": 100,
+    "D": 100,
+    "E": 100,
+    "F": 100,
+    "G": 100,
+    "H": 100
+  },
+  "drawMeshes": 8,
+  "checkedRenderedVertices": 476967,
+  "sourceTriangles": 40956,
+  "sourceAreaM2": 3.3296612299521806,
+  "reconstructedSourceAreaDriftM2": 3.9968028886505635e-15,
+  "originalSurfaceCells": 754,
+  "submergedInfillCells": 46,
+  "footprint": {
+    "minimumM2": 0.0000219167104900819,
+    "medianM2": 0.0006488216897087957,
+    "maximumM2": 0.0033703756001061073,
+    "totalM2": 0.6594354959802338,
+    "coefficientOfVariation": 0.7752368432246971,
+    "distinctAreaBandsAtSquareMm": 638,
+    "atlasAreaM2": 0.6594354959802331,
+    "interiorSharedEdges": 2228,
+    "perimeterEdges": 173,
+    "edgeCounts": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "byBay": {
+      "A": {
+        "minimumM2": 0.00004654706736016743,
+        "medianM2": 0.0006478312997070172,
+        "maximumM2": 0.003274110712556667,
+        "totalM2": 0.08156332419627192,
+        "coefficientOfVariation": 0.853563607732812,
+        "distinctAreaBandsAtSquareMm": 98
+      },
+      "B": {
+        "minimumM2": 0.0000219167104900819,
+        "medianM2": 0.0007236075957211638,
+        "maximumM2": 0.0024735540411710394,
+        "totalM2": 0.08475915373281265,
+        "coefficientOfVariation": 0.717982507440124,
+        "distinctAreaBandsAtSquareMm": 96
+      },
+      "C": {
+        "minimumM2": 0.00008077490944708723,
+        "medianM2": 0.0006484084810691714,
+        "maximumM2": 0.0025635187165526695,
+        "totalM2": 0.08674301051099713,
+        "coefficientOfVariation": 0.7418675999801742,
+        "distinctAreaBandsAtSquareMm": 98
+      },
+      "D": {
+        "minimumM2": 0.00005293133661978681,
+        "medianM2": 0.0006590988313203501,
+        "maximumM2": 0.0030757953941430403,
+        "totalM2": 0.07909679263960848,
+        "coefficientOfVariation": 0.7929535709444078,
+        "distinctAreaBandsAtSquareMm": 96
+      },
+      "E": {
+        "minimumM2": 0.0001468424581175886,
+        "medianM2": 0.0007287132337609049,
+        "maximumM2": 0.0026329012344094077,
+        "totalM2": 0.0829677566952177,
+        "coefficientOfVariation": 0.633269534462855,
+        "distinctAreaBandsAtSquareMm": 95
+      },
+      "F": {
+        "minimumM2": 0.000054088520054094563,
+        "medianM2": 0.0006952208781833331,
+        "maximumM2": 0.002851044675142256,
+        "totalM2": 0.08441899686063292,
+        "coefficientOfVariation": 0.756297462720641,
+        "distinctAreaBandsAtSquareMm": 96
+      },
+      "G": {
+        "minimumM2": 0.00008636360133915161,
+        "medianM2": 0.0005031362999513365,
+        "maximumM2": 0.0033703756001061073,
+        "totalM2": 0.07863560562685898,
+        "coefficientOfVariation": 0.914682224757685,
+        "distinctAreaBandsAtSquareMm": 96
+      },
+      "H": {
+        "minimumM2": 0.000030585419700237644,
+        "medianM2": 0.0006720755965561543,
+        "maximumM2": 0.0027398760611446666,
+        "totalM2": 0.08125085571783316,
+        "coefficientOfVariation": 0.77612073249342,
+        "distinctAreaBandsAtSquareMm": 98
+      }
+    }
+  },
+  "isolated": {
+    "signedTravelM": [
+      -0.05,
+      0.065
+    ],
+    "allOther799VertexAndGlowRangesByteIdentical": true,
+    "allCellsCheckedInBothDirections": true,
+    "checks": 1600,
+    "maximumCoordinateErrorM": 5.8931728656730353e-8,
+    "normalsUvAndColourUnchanged": true,
+    "exactRestRestored": true,
+    "heldOverrideRetainsTimedPositionsOn799OtherCells": true,
+    "releaseRestoresOriginalPausedCuePose": true
+  },
+  "timed": {
+    "sampledFps": 30,
+    "durationSeconds": 24,
+    "largestOneFrameOffsetM": 0.000624542267860604,
+    "cellsWithPositiveTravel": 800,
+    "cellsWithNegativeTravel": 800,
+    "displacementConfirmedOnPositionBuffersAtFrames": [
+      174,
+      498
+    ],
+    "exactRestAtEnd": true
+  },
+  "limitation": "Scene-local analysis of live-rendered geometry. The browser renderer is checked separately. Physical actuation is outside this receipt."
+}

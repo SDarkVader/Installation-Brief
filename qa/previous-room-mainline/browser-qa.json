@@ -1,0 +1,664 @@
+{
+  "platform": "linux",
+  "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "checks": [
+    {
+      "name": "Approved front film decodes on the mapped screen, plays and seeks",
+      "passed": true,
+      "value": {
+        "name": "ANT-021_Approved_Panorama_Slower_Approach.mp4",
+        "fallback": false,
+        "applied": true,
+        "ready": 4,
+        "time": 2.2913,
+        "duration": 32.583333,
+        "rate": 1,
+        "width": 1492,
+        "height": 620,
+        "paused": false,
+        "mappedWithoutFlip": true
+      }
+    },
+    {
+      "name": "Original Antigravity scene and controls load",
+      "passed": true
+    },
+    {
+      "name": "Eight normal camera controls remain usable",
+      "passed": true,
+      "value": [
+        "Visitor Room",
+        "Ice Field · Oblique",
+        "West Fissure (f3811)",
+        "East Carved Wall (E01)",
+        "East Oak Station",
+        "West Oak Station",
+        "Central Oak Island",
+        "Ortho Side Section"
+      ]
+    },
+    {
+      "name": "Existing fissure power, moods and intensity",
+      "passed": true
+    },
+    {
+      "name": "Bay controls and proof drawer remain reachable",
+      "passed": true
+    },
+    {
+      "name": "Local video picker imports, advances, pauses, scrubs and clears a genuinely decoded file",
+      "passed": true,
+      "value": {
+        "status": "Local preview · unverified source/date · 03_continuous_calving_cue.mp4",
+        "value": "0.3 / 14.0 s"
+      }
+    },
+    {
+      "name": "Top-down view, ice-only display, every bay and independently selectable cell",
+      "passed": true,
+      "value": {
+        "counts": {
+          "A": 100,
+          "B": 100,
+          "C": 100,
+          "D": 100,
+          "E": 100,
+          "F": 100,
+          "G": 100,
+          "H": 100
+        },
+        "selected": "E-04-02",
+        "target": [
+          "E-04-02",
+          0,
+          0.04499995708465576,
+          0.04500001668930054,
+          0
+        ],
+        "neighboursAtRest": 799,
+        "fracture": {
+          "minAreaM2": 0.0000219167104900819,
+          "maxAreaM2": 0.0033703756001061073,
+          "shapeSides": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "Every ice cell translates vertically at cue frames with programmable tempo",
+      "passed": true,
+      "value": {
+        "movingCount": 800,
+        "readings": [
+          {
+            "frame": 3841,
+            "count": 800,
+            "lateral": 0,
+            "orientationSpread": 0,
+            "signedMin": 0,
+            "signedMax": 0
+          },
+          {
+            "frame": 3946,
+            "count": 800,
+            "lateral": 0,
+            "orientationSpread": 5.960464477539063e-8,
+            "signedMin": 0.004582464694976807,
+            "signedMax": 0.0315701961517334
+          },
+          {
+            "frame": 3991,
+            "count": 800,
+            "lateral": 0,
+            "orientationSpread": 5.960464477539063e-8,
+            "signedMin": 0.008641481399536133,
+            "signedMax": 0.049089252948760986
+          },
+          {
+            "frame": 4036,
+            "count": 800,
+            "lateral": 0,
+            "orientationSpread": 5.960464477539063e-8,
+            "signedMin": 0.009005963802337646,
+            "signedMax": 0.0499647855758667
+          },
+          {
+            "frame": 4186,
+            "count": 800,
+            "lateral": 0,
+            "orientationSpread": 0,
+            "signedMin": 0,
+            "signedMax": 0
+          },
+          {
+            "frame": 4291,
+            "count": 800,
+            "lateral": 0,
+            "orientationSpread": 5.960464477539063e-8,
+            "signedMin": -0.04385483264923096,
+            "signedMax": -0.006451845169067383
+          },
+          {
+            "frame": 4321,
+            "count": 800,
+            "lateral": 0,
+            "orientationSpread": 5.960464477539063e-8,
+            "signedMin": -0.04700005054473877,
+            "signedMax": -0.009151935577392578
+          },
+          {
+            "frame": 4381,
+            "count": 800,
+            "lateral": 0,
+            "orientationSpread": 5.960464477539063e-8,
+            "signedMin": -0.04598015546798706,
+            "signedMax": -0.008293986320495605
+          },
+          {
+            "frame": 4561,
+            "count": 800,
+            "lateral": 0,
+            "orientationSpread": 0,
+            "signedMin": 0,
+            "signedMax": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Perspex waterline rises visibly in all three finishes",
+      "passed": true,
+      "value": {
+        "fixedCamera": [
+          2.4,
+          1.4800000000000002,
+          -4.25
+        ],
+        "readings": [
+          {
+            "finish": "clear",
+            "low": 0.8185,
+            "high": 1.3792,
+            "panels": [
+              {
+                "id": "West",
+                "fixtureGroup": "West",
+                "widthM": 0.4221,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 20,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              },
+              {
+                "id": "E01",
+                "fixtureGroup": "E01",
+                "widthM": 0.2986,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 1,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              },
+              {
+                "id": "E02",
+                "fixtureGroup": "E02",
+                "widthM": 0.2383,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 105,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              },
+              {
+                "id": "W01",
+                "fixtureGroup": "W01",
+                "widthM": 0.1572,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 19,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              }
+            ]
+          },
+          {
+            "finish": "clouded",
+            "low": 0.8268,
+            "high": 1.3793,
+            "panels": [
+              {
+                "id": "West",
+                "fixtureGroup": "West",
+                "widthM": 0.4221,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 20,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              },
+              {
+                "id": "E01",
+                "fixtureGroup": "E01",
+                "widthM": 0.2986,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 1,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              },
+              {
+                "id": "E02",
+                "fixtureGroup": "E02",
+                "widthM": 0.2383,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 105,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              },
+              {
+                "id": "W01",
+                "fixtureGroup": "W01",
+                "widthM": 0.1572,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 19,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              }
+            ]
+          },
+          {
+            "finish": "blue",
+            "low": 0.8249,
+            "high": 1.3882,
+            "panels": [
+              {
+                "id": "West",
+                "fixtureGroup": "West",
+                "widthM": 0.4221,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 20,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              },
+              {
+                "id": "E01",
+                "fixtureGroup": "E01",
+                "widthM": 0.2986,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 1,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              },
+              {
+                "id": "E02",
+                "fixtureGroup": "E02",
+                "widthM": 0.2383,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 105,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              },
+              {
+                "id": "W01",
+                "fixtureGroup": "W01",
+                "widthM": 0.1572,
+                "heightM": [
+                  0.56,
+                  1.69
+                ],
+                "probedVertices": 0,
+                "missedVertices": 0,
+                "layerThicknessM": [
+                  0.0023,
+                  0.0023,
+                  0.0028
+                ],
+                "maximumProjectionM": 0.0096,
+                "maximumDatumProjectionM": 0.09,
+                "recessFittedVertices": 19,
+                "lighting": {
+                  "colour": "#eaf2ff",
+                  "intensity": 1.35,
+                  "white": 0.42
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "LED patch edits actual wall group and individually addressable West fixtures",
+      "passed": true,
+      "value": {
+        "labels": [
+          "West",
+          "E01",
+          "E02",
+          "W01",
+          "BayE",
+          "WEST-01",
+          "WEST-02",
+          "WEST-03",
+          "WEST-04",
+          "WEST-05",
+          "WEST-06",
+          "WEST-07",
+          "WEST-08",
+          "WEST-09",
+          "WEST-10",
+          "WEST-11",
+          "WEST-12",
+          "WEST-13",
+          "LX01",
+          "LX02",
+          "LX03",
+          "LX04",
+          "LX05",
+          "LX06",
+          "LX07",
+          "LX08"
+        ],
+        "segments": [
+          "WEST-01",
+          "WEST-02",
+          "WEST-03",
+          "WEST-04",
+          "WEST-05",
+          "WEST-06",
+          "WEST-07",
+          "WEST-08",
+          "WEST-09",
+          "WEST-10",
+          "WEST-11",
+          "WEST-12",
+          "WEST-13"
+        ],
+        "physical": {
+          "id": "E01",
+          "fixtureGroup": "E01",
+          "widthM": 0.2986,
+          "heightM": [
+            0.56,
+            1.69
+          ],
+          "probedVertices": 0,
+          "missedVertices": 0,
+          "layerThicknessM": [
+            0.0023,
+            0.0023,
+            0.0028
+          ],
+          "maximumProjectionM": 0.0096,
+          "maximumDatumProjectionM": 0.09,
+          "recessFittedVertices": 1,
+          "lighting": {
+            "colour": "#dc8e38",
+            "intensity": 0.6502050137609047,
+            "white": 0.7738
+          }
+        },
+        "segmentProbe": [
+          {
+            "id": "WEST-01",
+            "level": 0.34923268250512357,
+            "adjacent": 1,
+            "binding": 1
+          },
+          {
+            "id": "WEST-13",
+            "level": 0.34923268250512457,
+            "adjacent": 1,
+            "binding": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Sound panel starts packaged audio and responds to user levels",
+      "passed": true
+    },
+    {
+      "name": "Guided arrival, manual movement and eye height",
+      "passed": true,
+      "value": {
+        "start": [
+          2.4,
+          1.4800000000000002,
+          -4.25
+        ],
+        "end": [
+          3.8500000000000005,
+          1.5800000000000003,
+          -5.35
+        ],
+        "after": [
+          3.7888355215223015,
+          1.59,
+          -5.159582283984521
+        ],
+        "seated": [
+          3.999690573613831,
+          1.1506447467438456,
+          -5.259852854555851
+        ]
+      }
+    }
+  ],
+  "failedRequests": [],
+  "errors": [],
+  "identities": {
+    "app.js": {
+      "sha256": "66d49f98edabd526503aebb1bca7e747a8e35baed333c70e0533f383934a146d",
+      "bytes": 68305
+    },
+    "index.html": {
+      "sha256": "06bff716420fb9e369d99cf4dd24933c8c7505bb77ad835f37d097fe4d464d6f",
+      "bytes": 18962
+    },
+    "style.css": {
+      "sha256": "c3955152cd92ff3c26b8149162a5cba2644f0b0eeee985adff37c8fbd80b74bd",
+      "bytes": 15713
+    },
+    "ant021-model.00.bin": {
+      "sha256": "59fa6b612572ea600a82e99a12b8bf3fce1c2717a41e8d0ce9c3ac03367bec1d",
+      "bytes": 15728640
+    },
+    "ant021-model.01.bin": {
+      "sha256": "c65dd92d355c6763c837b6d0fb854c139cdfd245addab2e5d872d409a38234ab",
+      "bytes": 14422704
+    },
+    "media/ANT-021_Approved_Panorama_Slower_Approach.mp4": {
+      "sha256": "b8dafefa0c2bc03ba037a6960060ae6ff0429d0ee99603f1308ea2f7f6aef7be",
+      "bytes": 9036843
+    },
+    "media-import.js": {
+      "sha256": "688090f96e3f9e6d438e8fccd771192f2c374dea725dc97e2e20290322bceb5f",
+      "bytes": 10781
+    },
+    "vertical-cells.js": {
+      "sha256": "8d30a0e9f032cc8b203f398b085a7e3602adc257505b72d8097792149d2d0d7c",
+      "bytes": 26516
+    },
+    "wall-water.js": {
+      "sha256": "6da48874cb8722f80ca3840a55e8b60d310515571c204a9e44a10c75185177b7",
+      "bytes": 20954
+    },
+    "led-controls.js": {
+      "sha256": "f1f334a073a4df8006ff6aaaa17f0136caca43642ebdf77726b3bc8754d5237f",
+      "bytes": 24564
+    }
+  },
+  "mode": "room",
+  "drawMode": "Observer throttles WebGL draw calls between checkpoints; application RAF, controls and media decoding remain active",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "pass": true
+}

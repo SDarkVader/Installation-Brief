@@ -1,0 +1,22 @@
+# ANT-021 R0.8 · A Place in Time
+
+Private source and evidence for the Antarctic installation review.
+
+## Open the room
+
+Run `node server.mjs` from this folder, then open `http://127.0.0.1:4174/`. The room, film and controls are bundled locally. The walkthrough needs a WebGL2 browser and uses the graphics hardware when available. [Room controls](dist/REVIEW_V03.md)
+
+- **View** opens the entrance route, visitor viewpoints and walking controls.
+- **Ice** shows the whole relief from above or at an angle. A–H contain 800 irregular pieces with independent vertical motion and colour.
+- **Water / LEDs** controls the Perspex waterline and the fitted room fixtures. ICE-A through ICE-H let the operator tune the ice washes in each show phase.
+- **Films & archive** shows sourced records on the rear picture, selects local video files and restores the approved front film. One bay can change without resetting another.
+- **Sound** controls ambience and local positional sources.
+
+## Source and proof
+
+- [Installation brief](INSTALLATION_BRIEF.md) records the geometry, visitor experience, cue timings and acceptance evidence still owed.
+- [Browser source](dist/) contains the room app, controls, media, model pieces, vendor code and asset attribution. The two model parts join to the exact Antigravity GLB. The approved 32.6-second film keeps its original bytes and mapping.
+- [Editable Blender scene](blender/ANT-021_R0.8_AGY_Review_v01.blend) is the native Antigravity room source. Open it with Blender 5.2.3 LTS. The 800-piece fracture adapter, rear sea and show controls run in the browser source.
+- [Test evidence](qa/README.md) identifies the scope and revision of each receipt. A continuous, synchronized 00:00–03:00 Act 1 acceptance run and the physical bench and venue checks remain open.
+
+The runnable Site source was taken from local review revision `5796f214a5b760afb3e22e0addd6c2ea51fb5532`. This repository provides source and evidence. The existing review URLs remain at their own releases.

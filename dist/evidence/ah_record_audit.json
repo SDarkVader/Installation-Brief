@@ -1,0 +1,14 @@
+{
+  "verified_authoritative_from_notion": false,
+  "packed_image_observations": {
+    "A.png": "Dark left coastal slope above ship",
+    "B.png": "Expedition sled/camp (conflicts with timeline marker 'B \u2022 Sea-ice lead')",
+    "C.png": "Survey tripod + camp (conflicts with timeline marker 'C \u2022 Field camp')",
+    "D.png": "Empty snow slope (conflicts with timeline marker 'D \u2022 Survey setup')",
+    "E.png": "Sharp mountain peak landmark (timeline marker 'E \u2022 Harbour watch')",
+    "F.png": "Two ice domes (timeline marker 'F \u2022 Boat landing')",
+    "G.png": "Valley above right floe (timeline marker 'G \u2022 Wildlife shelf')",
+    "H.png": "Right coastal ridge (timeline marker 'H \u2022 Receding ice face')"
+  },
+  "resolution": "Removed all 8 mullions & Z-sliding sashes; replaced with continuous coast.webp backdrop with embedded Gaussian Zone E spray shader (0.0 at rest, zero opaque white boxes); Bay E calving caption explicitly marked ILLUSTRATIVE with zero invented historical dates."
+}

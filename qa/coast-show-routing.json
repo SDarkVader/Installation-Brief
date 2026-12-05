@@ -1,0 +1,29 @@
+{
+  "appSha256": "949563d02fa0b289b05ee6072628d93f025a9e85915c559d80a959a45d2e2f9b",
+  "records": 14,
+  "chapterStarts": [
+    0,
+    180,
+    540,
+    960
+  ],
+  "checks": {
+    "independentOpeningRecords": true,
+    "manualOverridePreservedAcrossBeats": true,
+    "pineIslandMatchedDates": true,
+    "visitorEOnly": true,
+    "visitorReturnsToRest": true,
+    "fullFieldPositiveAndNegative": true
+  },
+  "visitorPulse": {
+    "lift": -0.019769882331521105,
+    "pulse": 0.7922461789479133,
+    "colour": "#5ac8fa"
+  },
+  "fullFieldRise": {
+    "lift": 0.025883864787826186,
+    "pulse": 0.6811543365217417,
+    "colour": "#5ac8fa"
+  },
+  "scope": "App routing with an 800-address logic rig. Exact GLB travel and rendering tested separately."
+}

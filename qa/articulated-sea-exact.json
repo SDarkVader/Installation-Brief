@@ -1,0 +1,96 @@
+{
+  "sourceSha256": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1",
+  "waterGeometry": {
+    "vertices": 4025,
+    "triangles": 7680,
+    "widthM": 2.5240001678466797,
+    "depthM": 0.48600006103515625,
+    "datumM": 0.8600000143051147,
+    "waterPlan": {
+      "xMin": 3.118000030517578,
+      "xMax": 5.642000198364258,
+      "zMin": -7.179999828338623,
+      "zMax": -6.693999767303467
+    },
+    "basinLipTopM": 0.8700000047683716,
+    "fittedInsetsM": [
+      0.012000083923339844,
+      0.012000083923339844,
+      0.012000083923339844,
+      0.012000083923339844
+    ]
+  },
+  "positionsChangedByTime": 3641,
+  "normalsChangedByTime": 4021,
+  "exactHorizontalDriftM": 0,
+  "pinnedPerimeterVertices": 368,
+  "stressTravelM": [
+    -0.034,
+    0.036
+  ],
+  "maxPerimeterDriftM": 0,
+  "foamPeak": 0.6899964681977262,
+  "isolatedEPulseDifferencePerBayM": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0.010417819023132324,
+    "E": 0.024745464324951172,
+    "F": 0.0104178786277771,
+    "G": 0,
+    "H": 0
+  },
+  "floatingOriginalMeshes": [
+    {
+      "name": "Act1_Brash_Ice_01",
+      "liftM": 0.005973244122635335
+    },
+    {
+      "name": "Act1_Brash_Ice_02",
+      "liftM": -0.010992538753173853
+    },
+    {
+      "name": "Act1_Brash_Ice_03",
+      "liftM": -0.006443146178490955
+    },
+    {
+      "name": "Act1_Brash_Ice_04",
+      "liftM": 0.005585323789623398
+    },
+    {
+      "name": "Act1_Brash_Ice_05",
+      "liftM": -0.01200389273240876
+    },
+    {
+      "name": "Act1_Brash_Ice_06",
+      "liftM": 0.010674949180072169
+    },
+    {
+      "name": "Act1_Brash_Ice_07",
+      "liftM": 0.00390633208304858
+    },
+    {
+      "name": "Act1_Brash_Ice_08",
+      "liftM": -0.013559277440962525
+    },
+    {
+      "name": "Act1_Brash_Ice_09",
+      "liftM": -0.008854776353624971
+    },
+    {
+      "name": "Act1_Brash_Ice_10",
+      "liftM": 0.009922289647885552
+    },
+    {
+      "name": "Act1_Brash_Ice_11",
+      "liftM": 0.0009376737983991523
+    },
+    {
+      "name": "Act1_Brash_Ice_12",
+      "liftM": 0.0011551613287489326
+    }
+  ],
+  "cpuUpdateMs": 1.3216009205298012,
+  "cpuWithMeasurementMs": 1.8615449801324504,
+  "limitation": "Digital mesh and material input checks on exact Antigravity source. Browser frame time and physical clearance are separate checks."
+}

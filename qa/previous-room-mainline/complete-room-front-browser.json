@@ -1,0 +1,80 @@
+{
+  "defaultApprovedFilm": {
+    "name": "ANT-021_Approved_Panorama_Slower_Approach.mp4",
+    "fallback": false,
+    "applied": true,
+    "ready": 4,
+    "time": 3.7736,
+    "duration": 32.583333,
+    "rate": 1,
+    "width": 1492,
+    "height": 620,
+    "paused": false,
+    "mappedWithoutFlip": true
+  },
+  "pauseSeekPlayAndWrap": {
+    "name": "ANT-021_Approved_Panorama_Slower_Approach.mp4",
+    "fallback": false,
+    "applied": true,
+    "ready": 4,
+    "time": 0.0767,
+    "duration": 32.583333,
+    "rate": 1,
+    "width": 1492,
+    "height": 620,
+    "paused": false,
+    "mappedWithoutFlip": true
+  },
+  "filePickerFrontOnly": {
+    "name": "03_fragment_isolation_test.mp4",
+    "fallback": false,
+    "applied": true,
+    "ready": 4,
+    "time": 0.284,
+    "duration": 3.9,
+    "rate": 1,
+    "width": 1280,
+    "height": 720,
+    "paused": false,
+    "mappedWithoutFlip": true
+  },
+  "resetApprovedFilm": {
+    "name": "ANT-021_Approved_Panorama_Slower_Approach.mp4",
+    "fallback": false,
+    "applied": true,
+    "ready": 4,
+    "time": 1.316,
+    "duration": 32.583333,
+    "rate": 1,
+    "width": 1492,
+    "height": 620,
+    "paused": false,
+    "mappedWithoutFlip": true
+  },
+  "touchEmulationApprovedFilm": {
+    "name": "ANT-021_Approved_Panorama_Slower_Approach.mp4",
+    "fallback": false,
+    "applied": true,
+    "ready": 4,
+    "time": 2.2512,
+    "duration": 32.583333,
+    "rate": 1,
+    "width": 1492,
+    "height": 620,
+    "paused": false,
+    "mappedWithoutFlip": true
+  },
+  "decodeOrNetworkFallback": {
+    "name": null,
+    "fallback": true,
+    "applied": false,
+    "ready": 0,
+    "time": 0,
+    "duration": null,
+    "rate": 1,
+    "width": 0,
+    "height": 0,
+    "paused": true,
+    "mappedWithoutFlip": false
+  }
+}

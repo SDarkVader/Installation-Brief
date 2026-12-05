@@ -1,0 +1,200 @@
+﻿{
+    "generatedAt":  "2026-12-05T15:12:49.5041388Z",
+    "evidence":  [
+                     {
+                         "name":  "ah_record_audit.json",
+                         "ext":  ".json",
+                         "size":  1033,
+                         "mtime":  "2026-12-05T14:19:31.8508107Z",
+                         "url":  "./evidence/ah_record_audit.json"
+                     },
+                     {
+                         "name":  "articulation_cue_data.json",
+                         "ext":  ".json",
+                         "size":  3405,
+                         "mtime":  "2026-12-05T14:19:31.8513453Z",
+                         "url":  "./evidence/articulation_cue_data.json"
+                     },
+                     {
+                         "name":  "articulation_verification.json",
+                         "ext":  ".json",
+                         "size":  4680,
+                         "mtime":  "2026-12-05T14:19:31.8513453Z",
+                         "url":  "./evidence/articulation_verification.json"
+                     },
+                     {
+                         "name":  "CAPTIVE_CALVING_BENCH.md",
+                         "ext":  ".md",
+                         "size":  18861,
+                         "mtime":  "2026-12-05T14:21:05.4798420Z",
+                         "url":  "./evidence/CAPTIVE_CALVING_BENCH.md"
+                     },
+                     {
+                         "name":  "entrance_clearance.json",
+                         "ext":  ".json",
+                         "size":  2803,
+                         "mtime":  "2026-12-05T14:19:31.8498111Z",
+                         "url":  "./evidence/entrance_clearance.json"
+                     },
+                     {
+                         "name":  "isolation_test_receipt.json",
+                         "ext":  ".json",
+                         "size":  708,
+                         "mtime":  "2026-12-05T14:47:46.0022830Z",
+                         "url":  "./evidence/isolation_test_receipt.json"
+                     },
+                     {
+                         "name":  "RETURN_PROOF.md",
+                         "ext":  ".md",
+                         "size":  12447,
+                         "mtime":  "2026-12-05T14:49:02.3024388Z",
+                         "url":  "./evidence/RETURN_PROOF.md"
+                     },
+                     {
+                         "name":  "source_identity.json",
+                         "ext":  ".json",
+                         "size":  441,
+                         "mtime":  "2026-12-05T14:19:31.8498111Z",
+                         "url":  "./evidence/source_identity.json"
+                     },
+                     {
+                         "name":  "wall_envelope_and_sightlines.json",
+                         "ext":  ".json",
+                         "size":  7756,
+                         "mtime":  "2026-12-05T14:19:31.8508107Z",
+                         "url":  "./evidence/wall_envelope_and_sightlines.json"
+                     }
+                 ],
+    "docs":  [
+                 {
+                     "name":  "00_PACKAGE_INDEX.md",
+                     "ext":  ".md",
+                     "size":  6752,
+                     "mtime":  "2026-12-05T14:49:02.3214292Z",
+                     "url":  "./docs/00_PACKAGE_INDEX.md"
+                 },
+                 {
+                     "name":  "01_DESIGN_AND_PROCESS_LOG.md",
+                     "ext":  ".md",
+                     "size":  6024,
+                     "mtime":  "2026-12-05T14:49:02.3365142Z",
+                     "url":  "./docs/01_DESIGN_AND_PROCESS_LOG.md"
+                 },
+                 {
+                     "name":  "02_DECISIONS_AND_OPEN_QUESTIONS.md",
+                     "ext":  ".md",
+                     "size":  10241,
+                     "mtime":  "2026-12-05T14:21:05.4939329Z",
+                     "url":  "./docs/02_DECISIONS_AND_OPEN_QUESTIONS.md"
+                 },
+                 {
+                     "name":  "03_WIRING_LIGHTING_AND_FIRMWARE.md",
+                     "ext":  ".md",
+                     "size":  9865,
+                     "mtime":  "2026-12-05T14:17:23.1018751Z",
+                     "url":  "./docs/03_WIRING_LIGHTING_AND_FIRMWARE.md"
+                 },
+                 {
+                     "name":  "04_COSTS_AND_BOM.md",
+                     "ext":  ".md",
+                     "size":  5831,
+                     "mtime":  "2026-12-05T14:17:23.1094144Z",
+                     "url":  "./docs/04_COSTS_AND_BOM.md"
+                 },
+                 {
+                     "name":  "05_VISUAL_PROOF_CATALOG.md",
+                     "ext":  ".md",
+                     "size":  4803,
+                     "mtime":  "2026-12-05T14:49:02.3576202Z",
+                     "url":  "./docs/05_VISUAL_PROOF_CATALOG.md"
+                 }
+             ],
+    "renders":  [
+                    {
+                        "name":  "01_entrance_clearance_plan.png",
+                        "ext":  ".png",
+                        "size":  2261107,
+                        "mtime":  "2026-12-05T14:31:25.3117996Z",
+                        "url":  "./renders/01_entrance_clearance_plan.png"
+                    },
+                    {
+                        "name":  "02_east_E01_carved_wall.png",
+                        "ext":  ".png",
+                        "size":  2149074,
+                        "mtime":  "2026-12-05T14:30:18.3700477Z",
+                        "url":  "./renders/02_east_E01_carved_wall.png"
+                    },
+                    {
+                        "name":  "02_west_f3811_light_comparison.png",
+                        "ext":  ".png",
+                        "size":  2932092,
+                        "mtime":  "2026-12-05T14:31:25.5387520Z",
+                        "url":  "./renders/02_west_f3811_light_comparison.png"
+                    },
+                    {
+                        "name":  "02_west_throat_section.png",
+                        "ext":  ".png",
+                        "size":  123358,
+                        "mtime":  "2026-12-05T14:31:25.6652825Z",
+                        "url":  "./renders/02_west_throat_section.png"
+                    },
+                    {
+                        "name":  "03_articulation_oblique_visitor.png",
+                        "ext":  ".png",
+                        "size":  2788453,
+                        "mtime":  "2026-12-05T14:30:39.4676802Z",
+                        "url":  "./renders/03_articulation_oblique_visitor.png"
+                    },
+                    {
+                        "name":  "03_articulation_ortho_side_section.png",
+                        "ext":  ".png",
+                        "size":  1238183,
+                        "mtime":  "2026-12-05T14:31:25.8219730Z",
+                        "url":  "./renders/03_articulation_ortho_side_section.png"
+                    },
+                    {
+                        "name":  "03_calving_before_during_after.png",
+                        "ext":  ".png",
+                        "size":  1548245,
+                        "mtime":  "2026-12-05T14:31:25.9718019Z",
+                        "url":  "./renders/03_calving_before_during_after.png"
+                    },
+                    {
+                        "name":  "04_room_hero_wide_view.png",
+                        "ext":  ".png",
+                        "size":  2872042,
+                        "mtime":  "2026-12-05T14:31:08.0820969Z",
+                        "url":  "./renders/04_room_hero_wide_view.png"
+                    },
+                    {
+                        "name":  "04_wooden_stations_east_west.png",
+                        "ext":  ".png",
+                        "size":  3029324,
+                        "mtime":  "2026-12-05T14:31:26.1670576Z",
+                        "url":  "./renders/04_wooden_stations_east_west.png"
+                    }
+                ],
+    "videos":  [
+                   {
+                       "name":  "01_arrival_walk.mp4",
+                       "ext":  ".mp4",
+                       "size":  1749246,
+                       "mtime":  "2026-12-05T14:34:51.9324844Z",
+                       "url":  "./videos/01_arrival_walk.mp4"
+                   },
+                   {
+                       "name":  "03_continuous_calving_cue.mp4",
+                       "ext":  ".mp4",
+                       "size":  813496,
+                       "mtime":  "2026-12-05T14:44:53.9123692Z",
+                       "url":  "./videos/03_continuous_calving_cue.mp4"
+                   },
+                   {
+                       "name":  "03_fragment_isolation_test.mp4",
+                       "ext":  ".mp4",
+                       "size":  295778,
+                       "mtime":  "2026-12-05T14:47:45.9821193Z",
+                       "url":  "./videos/03_fragment_isolation_test.mp4"
+                   }
+               ]
+}

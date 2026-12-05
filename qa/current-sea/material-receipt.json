@@ -1,0 +1,590 @@
+{
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "captures": [
+    {
+      "state": {
+        "time": 8.25,
+        "level": 0.5,
+        "surge": 0.46,
+        "tint": "#62cbea",
+        "lowM": -0.023239916424772664,
+        "highM": 0.023229451692417222,
+        "maxFoam": 0.18791839689348827,
+        "movedVertices": 3637,
+        "bays": [
+          {
+            "id": "A",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": -0.020414361313669485
+          },
+          {
+            "id": "B",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": -0.014981241046167028
+          },
+          {
+            "id": "C",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.0060823014633103745
+          },
+          {
+            "id": "D",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.0069494373142949956
+          },
+          {
+            "id": "E",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.013766008186603564
+          },
+          {
+            "id": "F",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.012053266268451837
+          },
+          {
+            "id": "G",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": -0.007287439936810719
+          },
+          {
+            "id": "H",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": -0.018858361226122403
+          }
+        ],
+        "sourceMesh": "Act1_Level_Water_Surface",
+        "positions": 4025,
+        "triangles": 7680,
+        "bounds": {
+          "xMin": 3.118000030517578,
+          "xMax": 5.642000198364258,
+          "zMin": -7.179999828338623,
+          "zMax": -6.693999767303467
+        },
+        "widthM": 2.5240001678466797,
+        "depthM": 0.48600006103515625,
+        "originalDatumM": 0.8600000143051147,
+        "travelLimitM": {
+          "lower": -0.034,
+          "upper": 0.036
+        },
+        "brashFloaters": 12,
+        "perimeterPinned": true,
+        "visible": true
+      },
+      "proof": {
+        "time": 8.25,
+        "maxHorizontalM": 0,
+        "perimeterDriftM": 0,
+        "perimeterVertices": 368,
+        "bays": {
+          "A": {
+            "minY": -0.022110283374786377,
+            "maxY": 0.01963561773300171,
+            "moved": 430
+          },
+          "B": {
+            "minY": -0.018670499324798584,
+            "maxY": 0.020687341690063477,
+            "moved": 459
+          },
+          "C": {
+            "minY": -0.016901493072509766,
+            "maxY": 0.02131974697113037,
+            "moved": 482
+          },
+          "D": {
+            "minY": -0.023119866847991943,
+            "maxY": 0.021323323249816895,
+            "moved": 434
+          },
+          "E": {
+            "minY": -0.02323991060256958,
+            "maxY": 0.020614981651306152,
+            "moved": 483
+          },
+          "F": {
+            "minY": -0.022055447101593018,
+            "maxY": 0.023229479789733887,
+            "moved": 435
+          },
+          "G": {
+            "minY": -0.021846234798431396,
+            "maxY": 0.02173513174057007,
+            "moved": 482
+          },
+          "H": {
+            "minY": -0.022127151489257812,
+            "maxY": 0.020579814910888672,
+            "moved": 432
+          }
+        },
+        "floats": [
+          {
+            "name": "Act1_Brash_Ice_01",
+            "liftM": 0.012208173647372256
+          },
+          {
+            "name": "Act1_Brash_Ice_02",
+            "liftM": -0.011899891251278438
+          },
+          {
+            "name": "Act1_Brash_Ice_03",
+            "liftM": -0.006578153395054076
+          },
+          {
+            "name": "Act1_Brash_Ice_04",
+            "liftM": 0.010688756195082583
+          },
+          {
+            "name": "Act1_Brash_Ice_05",
+            "liftM": -0.013857374868752936
+          },
+          {
+            "name": "Act1_Brash_Ice_06",
+            "liftM": 0.01799462274378749
+          },
+          {
+            "name": "Act1_Brash_Ice_07",
+            "liftM": 0.008009801734279787
+          },
+          {
+            "name": "Act1_Brash_Ice_08",
+            "liftM": -0.01657342387234262
+          },
+          {
+            "name": "Act1_Brash_Ice_09",
+            "liftM": -0.01045369655523709
+          },
+          {
+            "name": "Act1_Brash_Ice_10",
+            "liftM": 0.016365581290115783
+          },
+          {
+            "name": "Act1_Brash_Ice_11",
+            "liftM": 0.0037742778276513844
+          },
+          {
+            "name": "Act1_Brash_Ice_12",
+            "liftM": 0.004382587895805812
+          }
+        ]
+      }
+    },
+    {
+      "state": {
+        "time": 9.12,
+        "level": 0.5,
+        "surge": 0.46,
+        "tint": "#62cbea",
+        "lowM": -0.023063264353854442,
+        "highM": 0.023157071031614903,
+        "maxFoam": 0.18799858908556324,
+        "movedVertices": 3645,
+        "bays": [
+          {
+            "id": "A",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.008932847443737303
+          },
+          {
+            "id": "B",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.010122334068873631
+          },
+          {
+            "id": "C",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.012679813438194234
+          },
+          {
+            "id": "D",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.007921774902567952
+          },
+          {
+            "id": "E",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": -0.018015458872944895
+          },
+          {
+            "id": "F",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": -0.016779921921143776
+          },
+          {
+            "id": "G",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": -0.0015279690001588646
+          },
+          {
+            "id": "H",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.0038607282319704454
+          }
+        ],
+        "sourceMesh": "Act1_Level_Water_Surface",
+        "positions": 4025,
+        "triangles": 7680,
+        "bounds": {
+          "xMin": 3.118000030517578,
+          "xMax": 5.642000198364258,
+          "zMin": -7.179999828338623,
+          "zMax": -6.693999767303467
+        },
+        "widthM": 2.5240001678466797,
+        "depthM": 0.48600006103515625,
+        "originalDatumM": 0.8600000143051147,
+        "travelLimitM": {
+          "lower": -0.034,
+          "upper": 0.036
+        },
+        "brashFloaters": 12,
+        "perimeterPinned": true,
+        "visible": true
+      },
+      "proof": {
+        "time": 9.12,
+        "maxHorizontalM": 0,
+        "perimeterDriftM": 0,
+        "perimeterVertices": 368,
+        "bays": {
+          "A": {
+            "minY": -0.021737635135650635,
+            "maxY": 0.021091878414154053,
+            "moved": 435
+          },
+          "B": {
+            "minY": -0.022957921028137207,
+            "maxY": 0.020564556121826172,
+            "moved": 460
+          },
+          "C": {
+            "minY": -0.023063242435455322,
+            "maxY": 0.023157060146331787,
+            "moved": 482
+          },
+          "D": {
+            "minY": -0.022155404090881348,
+            "maxY": 0.023063957691192627,
+            "moved": 435
+          },
+          "E": {
+            "minY": -0.022418618202209473,
+            "maxY": 0.021938443183898926,
+            "moved": 481
+          },
+          "F": {
+            "minY": -0.02067774534225464,
+            "maxY": 0.021183133125305176,
+            "moved": 436
+          },
+          "G": {
+            "minY": -0.017787456512451172,
+            "maxY": 0.02092069387435913,
+            "moved": 482
+          },
+          "H": {
+            "minY": -0.02143096923828125,
+            "maxY": 0.019749164581298828,
+            "moved": 434
+          }
+        },
+        "floats": [
+          {
+            "name": "Act1_Brash_Ice_01",
+            "liftM": 0.00769310472795337
+          },
+          {
+            "name": "Act1_Brash_Ice_02",
+            "liftM": 0.020277757366371385
+          },
+          {
+            "name": "Act1_Brash_Ice_03",
+            "liftM": 0.010778229216906632
+          },
+          {
+            "name": "Act1_Brash_Ice_04",
+            "liftM": -0.004849599890813572
+          },
+          {
+            "name": "Act1_Brash_Ice_05",
+            "liftM": -0.004738584453021999
+          },
+          {
+            "name": "Act1_Brash_Ice_06",
+            "liftM": -0.003920826639522312
+          },
+          {
+            "name": "Act1_Brash_Ice_07",
+            "liftM": -0.012348328105157846
+          },
+          {
+            "name": "Act1_Brash_Ice_08",
+            "liftM": 0.00829728023194587
+          },
+          {
+            "name": "Act1_Brash_Ice_09",
+            "liftM": 0.007176919475154753
+          },
+          {
+            "name": "Act1_Brash_Ice_10",
+            "liftM": -1.546389053563857e-05
+          },
+          {
+            "name": "Act1_Brash_Ice_11",
+            "liftM": 0.011650079683542591
+          },
+          {
+            "name": "Act1_Brash_Ice_12",
+            "liftM": -0.007340951763284087
+          }
+        ]
+      }
+    },
+    {
+      "state": {
+        "time": 8.25,
+        "level": 0.5,
+        "surge": 0.46,
+        "tint": "#62cbea",
+        "lowM": -0.03054419432449227,
+        "highM": 0.036,
+        "maxFoam": 0.355187595051435,
+        "movedVertices": 3637,
+        "bays": [
+          {
+            "id": "A",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": -0.020414361313669485
+          },
+          {
+            "id": "B",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": -0.014981241046167028
+          },
+          {
+            "id": "C",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.0060823014633103745
+          },
+          {
+            "id": "D",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.0069494373142949956
+          },
+          {
+            "id": "E",
+            "iceLiftM": -0.045,
+            "pulse": 1,
+            "colour": "#efbaa4",
+            "seaLiftM": 0.036
+          },
+          {
+            "id": "F",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": 0.012053266268451837
+          },
+          {
+            "id": "G",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": -0.007287439936810719
+          },
+          {
+            "id": "H",
+            "iceLiftM": 0,
+            "pulse": 0,
+            "colour": "#62cbea",
+            "seaLiftM": -0.018858361226122403
+          }
+        ],
+        "sourceMesh": "Act1_Level_Water_Surface",
+        "positions": 4025,
+        "triangles": 7680,
+        "bounds": {
+          "xMin": 3.118000030517578,
+          "xMax": 5.642000198364258,
+          "zMin": -7.179999828338623,
+          "zMax": -6.693999767303467
+        },
+        "widthM": 2.5240001678466797,
+        "depthM": 0.48600006103515625,
+        "originalDatumM": 0.8600000143051147,
+        "travelLimitM": {
+          "lower": -0.034,
+          "upper": 0.036
+        },
+        "brashFloaters": 12,
+        "perimeterPinned": true,
+        "visible": true
+      },
+      "proof": {
+        "time": 8.25,
+        "maxHorizontalM": 0,
+        "perimeterDriftM": 0,
+        "perimeterVertices": 368,
+        "bays": {
+          "A": {
+            "minY": -0.022110283374786377,
+            "maxY": 0.01963561773300171,
+            "moved": 430
+          },
+          "B": {
+            "minY": -0.018670499324798584,
+            "maxY": 0.020687341690063477,
+            "moved": 459
+          },
+          "C": {
+            "minY": -0.016901493072509766,
+            "maxY": 0.02131974697113037,
+            "moved": 482
+          },
+          "D": {
+            "minY": -0.02361154556274414,
+            "maxY": 0.024391591548919678,
+            "moved": 433
+          },
+          "E": {
+            "minY": -0.0305442214012146,
+            "maxY": 0.03600001335144043,
+            "moved": 483
+          },
+          "F": {
+            "minY": -0.02185356616973877,
+            "maxY": 0.0295565128326416,
+            "moved": 436
+          },
+          "G": {
+            "minY": -0.021846234798431396,
+            "maxY": 0.02173513174057007,
+            "moved": 482
+          },
+          "H": {
+            "minY": -0.022127151489257812,
+            "maxY": 0.020579814910888672,
+            "moved": 432
+          }
+        },
+        "floats": [
+          {
+            "name": "Act1_Brash_Ice_01",
+            "liftM": 0.012208173647372256
+          },
+          {
+            "name": "Act1_Brash_Ice_02",
+            "liftM": -0.011899891251278438
+          },
+          {
+            "name": "Act1_Brash_Ice_03",
+            "liftM": -0.006578153395054076
+          },
+          {
+            "name": "Act1_Brash_Ice_04",
+            "liftM": 0.010688756195082583
+          },
+          {
+            "name": "Act1_Brash_Ice_05",
+            "liftM": -0.013857374868752936
+          },
+          {
+            "name": "Act1_Brash_Ice_06",
+            "liftM": 0.01799462274378749
+          },
+          {
+            "name": "Act1_Brash_Ice_07",
+            "liftM": 0.00781549234736778
+          },
+          {
+            "name": "Act1_Brash_Ice_08",
+            "liftM": -0.016568600609890183
+          },
+          {
+            "name": "Act1_Brash_Ice_09",
+            "liftM": -0.01045369655523709
+          },
+          {
+            "name": "Act1_Brash_Ice_10",
+            "liftM": 0.016365581290115783
+          },
+          {
+            "name": "Act1_Brash_Ice_11",
+            "liftM": 0.0037742778276513844
+          },
+          {
+            "name": "Act1_Brash_Ice_12",
+            "liftM": 0.004382587895805812
+          }
+        ]
+      }
+    }
+  ],
+  "shaderErrors": [],
+  "scope": "Original fitted sea basin, water surface and 12 brash ice meshes. Isolated renderer inspection with fixed light and camera.",
+  "matchedFramePixelChanges": {
+    "wave_time": {
+      "pixels_at_least_5_rgb_levels": 42020,
+      "extent_xy_pixels": [
+        102,
+        122,
+        956,
+        293
+      ],
+      "max_rgb_difference": 175
+    },
+    "bay_E_pulse": {
+      "pixels_at_least_5_rgb_levels": 12316,
+      "extent_xy_pixels": [
+        489,
+        166,
+        679,
+        261
+      ],
+      "max_rgb_difference": 84
+    }
+  }
+}

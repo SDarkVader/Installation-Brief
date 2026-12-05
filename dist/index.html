@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANT-021 R0.8 · A Place in Time</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23050a11'/%3E%3Cpath d='M3 12L8 4l5 8H3z' fill='%2348c9ff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/": "./vendor/",
+        "/utils/BufferGeometryUtils.js": "./vendor/BufferGeometryUtils.js"
+      }
+    }
+  </script>
+<meta name="ant021-model-parts" content="./ant021-model.00.bin ./ant021-model.01.bin">
+</head>
+<body>
+  <div id="app">
+    <canvas id="viewport"></canvas>
+
+    <!-- Top Header + Synchronized Above-Picture Caption HUD -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <span class="brand-tag">ANT-021</span>
+        <div class="brand-titles">
+          <h1>R0.8 A Place in Time · Complete Room</h1>
+          <div class="status-line">
+            <span id="status-dot" class="status-dot loading"></span>
+            <span id="status-text">Initializing offline WebGL engine…</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="caption-hud" class="caption-hud" aria-live="polite">
+        <div class="caption-meta">
+          <span id="caption-phase-pill" class="phase-pill intact">INTACT</span>
+          <span id="caption-tc" class="mono">f=3841 · 02:08.0</span>
+        </div>
+        <div id="caption-text" class="caption-text">
+          ILLUSTRATIVE ICE FIELD · A–H
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-reset-view" class="btn btn-ghost" type="button" title="Reset to Visitor Room view">
+          Reset View
+        </button>
+        <button id="btn-fullscreen" type="button" class="btn btn-ghost">Full screen</button>
+        <button id="btn-toggle-evidence" class="btn btn-accent" type="button">
+          Proofs &amp; Evidence <span id="evidence-count-badge" class="badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Room and show review controls -->
+    <aside id="control-rail" class="control-rail" aria-label="Review controls">
+      <nav id="review-tabs" class="review-tabs" aria-label="Control panels">
+        <button class="btn active" data-review-tab="view" type="button" aria-pressed="true">View</button>
+        <button class="btn" data-review-tab="ice" type="button" aria-pressed="false">Ice</button>
+        <button class="btn" data-review-tab="water" type="button" aria-pressed="false">Water</button>
+        <button class="btn" data-review-tab="light" type="button" aria-pressed="false">LEDs</button>
+        <button class="btn" data-review-tab="media" type="button" aria-pressed="false">Films &amp; archive</button>
+        <button class="btn" data-review-tab="sound" type="button" aria-pressed="false">Sound</button>
+      </nav>
+      <!-- 1. Camera Presets -->
+      <section class="panel-card" data-review-panel="view">
+        <div class="panel-head">
+          <h2>Camera Presets</h2>
+          <span id="active-cam-label" class="chip mono">Visitor Room</span>
+        </div>
+        <div class="btn-grid cols-2">
+          <button id="cam-arrival" class="btn preset-btn span-2" data-preset="arrival" type="button">
+            Arrival Walk (Play)
+          </button>
+          <button id="cam-visitor" class="btn preset-btn active" data-preset="visitor" type="button">
+            Visitor Room
+          </button>
+          <button id="cam-articulation" class="btn preset-btn" data-preset="articulation" type="button">
+            Articulation Close-Up
+          </button>
+          <button id="cam-west" class="btn preset-btn" data-preset="west_fissure" type="button">
+            West Fissure (f3811)
+          </button>
+          <button id="cam-east" class="btn preset-btn" data-preset="east_e01" type="button">
+            East Carved Wall (E01)
+          </button>
+          <button id="cam-east-oak" class="btn preset-btn" data-preset="east_oak_station" type="button">
+            East Oak Station
+          </button>
+          <button id="cam-west-oak" class="btn preset-btn" data-preset="west_oak_station" type="button">
+            West Oak Station
+          </button>
+          <button id="cam-island" class="btn preset-btn" data-preset="central_island" type="button">
+            Central Oak Island
+          </button>
+          <button id="cam-ortho" class="btn preset-btn" data-preset="ortho_section" type="button">
+            Ortho Side Section
+          </button>
+          <button class="btn preset-btn" data-preset="water_wall" type="button">Perspex Water Wall</button>
+        </div>
+        <div class="field-group">
+          <span class="field-label">Walk and turn</span>
+          <div class="walk-buttons" aria-label="Walk and turn">
+            <button type="button" class="btn" data-walk="left" aria-label="Step left">←</button>
+            <button type="button" class="btn" data-walk="forward" aria-label="Step forward">↑</button>
+            <button type="button" class="btn" data-walk="back" aria-label="Step back">↓</button>
+            <button type="button" class="btn" data-walk="right" aria-label="Step right">→</button>
+            <button type="button" class="btn" data-walk="turnLeft" aria-label="Turn left">↶</button>
+            <button type="button" class="btn" data-walk="turnRight" aria-label="Turn right">↷</button>
+          </div>
+          <label class="field-label" for="eye-height">Eye height</label>
+          <select id="eye-height"><option value="1.59">Standing</option><option value="1.15">Seated</option><option value="1.02">Child</option><option value="0.90">Low child</option></select>
+        </div>
+      </section>
+
+      <!-- 2. Wall Lighting Controls -->
+      <section class="panel-card" data-review-panel="light" hidden>
+        <div class="panel-head">
+          <h2>Wall Lighting Controls</h2>
+          <span id="light-state-label" class="chip mono">ON · 100%</span>
+        </div>
+        <div class="row-between">
+          <span class="field-label">Concealed Fissure &amp; Recess Lights</span>
+          <button id="btn-fissure-lights" class="btn btn-toggle on" type="button" aria-pressed="true">
+            Fissure Lights: ON
+          </button>
+        </div>
+        <div class="field-group">
+          <span class="field-label">Scene Mood</span>
+          <div class="mood-grid">
+            <button class="btn mood-btn active" data-mood="glacial" type="button">Glacial Blue</button>
+            <button class="btn mood-btn" data-mood="storm" type="button">Storm Cyan</button>
+            <button class="btn mood-btn" data-mood="dusk" type="button">Dusk Amber</button>
+            <button class="btn mood-btn" data-mood="neutral" type="button">Neutral</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <div class="row-between">
+            <label class="field-label" for="slider-light-intensity">Grazing Intensity</label>
+            <span id="val-light-intensity" class="mono small-val">100%</span>
+          </div>
+          <input id="slider-light-intensity" type="range" min="0" max="200" step="5" value="100" />
+        </div>
+      </section>
+
+      <section id="led-controls" class="panel-card" data-review-panel="light" aria-label="LED patch" hidden></section>
+
+      <section class="panel-card" data-review-panel="ice" hidden>
+        <div class="panel-head"><h2>Vertical ice field</h2><span id="cue-time-label" class="chip mono">0.0 s</span></div>
+        <div class="btn-grid cols-2">
+          <button id="cam-articulation-plan" class="btn preset-btn" data-preset="articulation_plan" type="button">Top down</button>
+          <button class="btn preset-btn" data-preset="articulation" type="button">Oblique</button>
+          <button id="btn-ice-only" class="btn btn-toggle span-2" type="button" aria-pressed="false">Ice only</button>
+        </div>
+        <div class="btn-row-3 field-group">
+          <button id="btn-cue-play" class="btn btn-primary" type="button">Play ice cue</button>
+          <button id="btn-cue-pause" class="btn" type="button">Pause</button>
+          <button id="btn-cue-reset" class="btn" type="button">Reset</button>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="slider-cue-tempo">Tempo <output id="tempo-value">0.6×</output></label>
+          <input id="slider-cue-tempo" type="range" min="20" max="150" step="5" value="60">
+          <label class="field-label" for="slider-cue-frame">Cue position</label>
+          <input id="slider-cue-frame" type="range" min="3841" max="4561" step="1" value="3841">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cell-bay">Bay</label>
+          <select id="cell-bay"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+          <label class="field-label" for="cell-select">Ice node</label>
+          <select id="cell-select" aria-label="Individual ice node"></select>
+          <button id="btn-isolate-cell" class="btn btn-toggle" type="button" aria-pressed="false">Isolate node</button>
+          <label class="field-label" for="slider-cell-height">Vertical travel <output id="cell-height-readout">0 mm</output></label>
+          <input id="slider-cell-height" type="range" min="-50" max="65" step="1" value="0">
+          <label class="field-label cell-colour" for="cell-colour">Node colour <input id="cell-colour" type="color" value="#b9e5f3"></label>
+          <output id="cell-readout" class="proof-banner mono" aria-live="polite">Loading the ice nodes</output>
+        </div>
+      </section>
+
+      <section class="panel-card" data-review-panel="ice" hidden>
+        <div class="panel-head"><h2>Show rehearsal</h2></div>
+        <output id="show-readout" class="proof-banner mono" for="show-time">00:00 · Orientation</output>
+        <p id="show-story" class="chapter-caption"></p>
+        <div class="field-group">
+          <label for="show-time" class="field-label">Rehearsal time</label>
+          <input id="show-time" type="range" min="0" max="1200" step="1" value="0">
+          <label for="show-rate" class="field-label">Rehearsal speed</label>
+          <select id="show-rate"><option value="1">1× show pace</option><option value="10">10× rehearsal</option><option value="40">40× rehearsal</option></select>
+          <button id="show-run" type="button" class="btn" aria-pressed="false">Play show</button>
+        </div>
+      </section>
+
+      <section class="panel-card" data-review-panel="water" hidden>
+        <div class="panel-head"><h2>Perspex water wall</h2><span class="chip">Illustrative</span></div>
+        <button class="btn preset-btn" data-preset="water_wall" type="button">View water wall</button>
+        <div class="field-group">
+          <label class="field-label" for="water-level">Water level <output id="water-level-value">43%</output></label>
+          <input id="water-level" type="range" min="0" max="100" value="43">
+          <label class="field-label" for="water-surge">Surge</label>
+          <input id="water-surge" type="range" min="0" max="100" value="8">
+          <label class="field-label cell-colour" for="water-tint">Water tint <input id="water-tint" type="color" value="#62cbea"></label>
+          <label class="field-label" for="water-finish">Perspex finish</label>
+          <select id="water-finish"><option value="all">Clear · clouded white · blue</option><option value="clear">Clear</option><option value="clouded">Clouded white</option><option value="blue">Blue</option></select>
+          <label class="field-label"><input id="water-follow" type="checkbox" checked> Follow ice cue</label>
+        </div>
+      </section>
+
+      <section id="review-sound" class="panel-card" data-review-panel="sound" hidden></section>
+
+      <!-- 5. Independent A-H Bay Controls -->
+      <section class="panel-card" data-review-panel="media" hidden>
+        <div class="panel-head">
+          <h2>Independent Bays A–H</h2>
+          <button id="btn-clear-bay" class="btn-link" type="button">Clear</button>
+        </div>
+        <div class="bay-grid" id="bay-grid">
+          <button class="btn bay-btn" data-bay="A" type="button">A</button>
+          <button class="btn bay-btn" data-bay="B" type="button">B</button>
+          <button class="btn bay-btn" data-bay="C" type="button">C</button>
+          <button class="btn bay-btn" data-bay="D" type="button">D</button>
+          <button class="btn bay-btn" data-bay="E" type="button">E</button>
+          <button class="btn bay-btn" data-bay="F" type="button">F</button>
+          <button class="btn bay-btn" data-bay="G" type="button">G</button>
+          <button class="btn bay-btn" data-bay="H" type="button">H</button>
+        </div>
+        <div id="bay-inspector" class="bay-inspector">Select a bay to browse its records.</div>
+        <div id="bay-zone-controls" class="bay-zone-controls hidden">
+          <div class="field-group">
+            <label class="field-label" for="bay-record">Archive record</label>
+            <select id="bay-record"></select>
+            <p id="bay-record-caption" class="chapter-caption" hidden></p>
+            <a id="bay-record-source" target="_blank" rel="noopener noreferrer" hidden>View source</a>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Zone Show Phase (Feathered Composite)</span>
+            <div class="phase-grid">
+              <button class="btn phase-btn active" data-phase="Orientation" type="button">Orientation</button>
+              <button class="btn phase-btn" data-phase="Exploration" type="button">Exploration</button>
+              <button class="btn phase-btn" data-phase="Interconnection" type="button">Interconnection</button>
+              <button class="btn phase-btn" data-phase="Reflection" type="button">Reflection</button>
+            </div>
+          </div>
+          <div class="btn-grid cols-2">
+            <button id="btn-zone-event" class="btn btn-toggle" type="button">Local Event: OFF</button>
+            <button id="btn-zone-reset" class="btn" type="button">Reset This Zone</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-card" data-review-panel="media" aria-labelledby="media-input-title" hidden>
+        <div class="panel-head">
+          <h2 id="media-input-title">Video Inputs</h2>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="select-media-slot">Display target</label>
+          <select id="select-media-slot" class="btn" style="max-width:100%">
+            <option value="front">Front panorama master · full frame</option>
+            <option value="master" selected>Rear panorama master · full frame</option>
+            <option value="A">A · Ice Core</option>
+            <option value="B">B · Sea-Ice Table</option>
+            <option value="C">C · Expedition Journal</option>
+            <option value="D">D · Survey Crate</option>
+            <option value="E">E · Ship Lantern</option>
+            <option value="F">F · Observation Bench</option>
+            <option value="G">G · Wildlife Lens</option>
+            <option value="H">H · Reflection Cairn</option>
+          </select>
+        </div>
+        <div id="media-file-drop" class="field-group">
+          <label class="field-label" for="input-media-file">Choose or drop a local video</label>
+          <input id="input-media-file" type="file" style="max-width:100%" />
+          <p id="media-source-status" class="mono small-val" role="status">Original source</p>
+        </div>
+        <div class="btn-row-3">
+          <button id="media-play" class="btn" type="button" disabled>Play</button>
+          <button id="media-pause" class="btn" type="button" disabled>Pause</button>
+          <button id="media-reset" class="btn" type="button" disabled>Use original</button>
+        </div>
+        <div class="field-group">
+          <div class="row-between">
+            <label class="field-label" for="media-seek">Clip position</label>
+            <output id="media-position" for="media-seek" class="mono small-val">—</output>
+          </div>
+          <input id="media-seek" type="range" min="0" max="1" step="0.01" value="0" disabled />
+        </div>
+      </section>
+    </aside>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <div class="loading-title">Loading ANT-021 R0.8 Scene…</div>
+        <div id="loading-progress" class="mono loading-sub">Fetching ant021_r08_agy_review.glb (31.8 MB)</div>
+      </div>
+    </div>
+
+    <!-- Proofs & Evidence Slide-Over Drawer -->
+    <aside id="evidence-drawer" class="evidence-drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <div>
+          <h2>v02 Proofs &amp; Evidence</h2>
+          <div id="manifest-timestamp" class="mono small-val">Live from /evidence, /renders, /videos</div>
+        </div>
+        <div class="drawer-actions">
+          <button id="btn-refresh-evidence" class="btn btn-primary" type="button">Refresh</button>
+          <button id="btn-close-evidence" class="btn btn-ghost" type="button">Close</button>
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <section class="drawer-section">
+          <h3>Verification Metrics</h3>
+          <div id="kpi-grid" class="kpi-grid">
+            <div class="kpi-card"><span class="kpi-label">Loading…</span><span class="kpi-val">—</span></div>
+          </div>
+        </section>
+
+        <section class="drawer-section">
+          <h3>Cycles Renders <span id="renders-count" class="chip mono">0</span></h3>
+          <div id="renders-gallery" class="media-grid"></div>
+        </section>
+
+        <section class="drawer-section">
+          <h3>Proof Videos <span id="videos-count" class="chip mono">0</span></h3>
+          <div id="videos-gallery" class="videos-list"></div>
+        </section>
+
+        <section class="drawer-section">
+          <h3>Evidence JSON &amp; Engineering Docs <span id="docs-count" class="chip mono">0</span></h3>
+          <div id="evidence-files-list" class="docs-list"></div>
+          <pre id="evidence-preview" class="code-preview hidden"></pre>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Lightbox Modal for Still Renders -->
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+      <div class="lightbox-inner">
+        <div class="lightbox-bar">
+          <span id="lightbox-title" class="mono"></span>
+          <button id="btn-close-lightbox" class="btn btn-ghost" type="button">Close</button>
+        </div>
+        <img id="lightbox-img" alt="Cycles render preview" />
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

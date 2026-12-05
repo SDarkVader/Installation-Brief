@@ -1,0 +1,15 @@
+{
+  "file": "blender/ANT-021_R0.8_AGY_Review_v01.blend",
+  "bytes": 43948198,
+  "sha256": "5d4d880e340739859c784fbbab35cf8795f575b5825aa8bc9fab3add76ee585f",
+  "verification": "Read-only background open on Steve_PC using the source file with matching SHA-256 and no automatic script execution.",
+  "blender": "5.2.3 LTS",
+  "scenes": 1,
+  "objects": 612,
+  "hasPanoramaPicture": true,
+  "sceneFps": 30,
+  "linkedLibraries": 0,
+  "unpackedImages": [],
+  "compatibility": "Blender 4.3.2 cannot read this native format. The installed 5.2.3 LTS opened it successfully.",
+  "siblingExportSha256": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1"
+}

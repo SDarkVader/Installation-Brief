@@ -1,0 +1,27 @@
+{
+  "test_fragment": "E_Frag_02",
+  "rendered_frames_15hz": 60,
+  "fps": 30,
+  "duration_s": 4.0,
+  "e_frag_02_max_angle_deg": 88.94,
+  "checked_frozen_objects": [
+    "E_Frag_01",
+    "E_Frag_03",
+    "E_Frag_04",
+    "E_Frag_01_LED_Cap",
+    "E_Frag_03_LED_Cap",
+    "E_Frag_04_LED_Cap",
+    "Act1_Stationary_Ice_Cliff",
+    "Act1_Rear_Continuous_Backdrop",
+    "Act1_Bay_A",
+    "Act1_Bay_B",
+    "Act1_Bay_C",
+    "Act1_Bay_D",
+    "Act1_Bay_F",
+    "Act1_Bay_G",
+    "Act1_Bay_H",
+    "Act1_Level_Water_Surface"
+  ],
+  "isolation_neighbour_max_delta_mm": 0.0,
+  "video_path": "C:\\Users\\steve\\Documents\\ANT-021\\R0.8_AGY_Review_v01\\videos\\03_fragment_isolation_test.mp4"
+}

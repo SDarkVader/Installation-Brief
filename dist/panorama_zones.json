@@ -1,0 +1,96 @@
+{
+  "version": "2.0",
+  "provenance": "Verified A-H Archive & Scenic Ledger (Notion 42d59e49 / records.mjs / living-coast.json)",
+  "basePanoramaUrl": "./assets/coast.webp",
+  "phases": ["Orientation", "Exploration", "Interconnection", "Reflection"],
+  "zones": [
+    {
+      "id": "A",
+      "index": 0,
+      "title": "A · Ice Core",
+      "archiveRecord": "DATA / Dome C upper/deeper core · rev. 26 Nov 2007 · Jouzel et al./NOAA",
+      "scenicLabel": "ILLUSTRATIVE / Shearing coastal ice",
+      "assetUrl": "./assets/A.png",
+      "defaultPhase": "Orientation",
+      "localEventLabel": "Shearing Coastal Ice Wash",
+      "eventColor": "#5ac8fa"
+    },
+    {
+      "id": "B",
+      "index": 1,
+      "title": "B · Sea-Ice Table",
+      "archiveRecord": "DATA / Mean winter max 1981–2010 (18.71M km²) vs 10 Sep 2023 (16.96M km²) · NASA/NSIDC",
+      "scenicLabel": "ILLUSTRATIVE / Sled and camp on the ridge",
+      "assetUrl": "./assets/B.png",
+      "defaultPhase": "Orientation",
+      "localEventLabel": "Ridge Camp & Sea-Ice Shift",
+      "eventColor": "#64d2ff"
+    },
+    {
+      "id": "C",
+      "index": 2,
+      "title": "C · Expedition Journal",
+      "archiveRecord": "ARCHIVE / Endurance in the pack · 1915 · Hurley/NLA & CATALOGUE / Base A radio request · 1957 · UKAHT",
+      "scenicLabel": "ILLUSTRATIVE / Field party and survey tripod",
+      "assetUrl": "./assets/C.png",
+      "defaultPhase": "Orientation",
+      "localEventLabel": "Field Party & Survey Sightline",
+      "eventColor": "#70d7ff"
+    },
+    {
+      "id": "D",
+      "index": 3,
+      "title": "D · Survey Crate",
+      "archiveRecord": "ARCHIVE / Nimrod survey map · pub. 1909 · RGS/LoC & ARCHIVE / Stonington specimen · 14 May 1947 · NHM London (licence/digitisation date gap logged)",
+      "scenicLabel": "ILLUSTRATIVE / Layered ice shoulder",
+      "assetUrl": "./assets/D.png",
+      "defaultPhase": "Orientation",
+      "localEventLabel": "Layered Ice Shoulder Datum",
+      "eventColor": "#7ce0ff"
+    },
+    {
+      "id": "E",
+      "index": 4,
+      "title": "E · Ship Lantern (Active Bay)",
+      "archiveRecord": "ARCHIVE / James Caird launch · 24 Apr 1916 · Hurley/Canterbury & Endurance in the ice · 1915 · Hurley/NLA",
+      "scenicLabel": "ILLUSTRATIVE / Sharp summit above the ice front (+ 3-release timed calving cue f3841–4290)",
+      "assetUrl": "./assets/E.png",
+      "defaultPhase": "Orientation",
+      "localEventLabel": "Bay E Calving Spray & Surge",
+      "eventColor": "#22e3cf"
+    },
+    {
+      "id": "F",
+      "index": 5,
+      "title": "F · Observation Bench",
+      "archiveRecord": "SATELLITE / Pine Island before/after calving · 24 & 26 Jan 2017 · NASA/USGS",
+      "scenicLabel": "ILLUSTRATIVE / Upright ice above coastal water",
+      "assetUrl": "./assets/F.png",
+      "defaultPhase": "Orientation",
+      "localEventLabel": "Upright Ice & Boat Berth Pulse",
+      "eventColor": "#5ac8fa"
+    },
+    {
+      "id": "G",
+      "index": 6,
+      "title": "G · Wildlife Lens",
+      "archiveRecord": "FOOTAGE / Adélie penguin · 2012 · Lauren Farmer CC BY 3.0 & DATA / Port Lockroy midge · 27 May 1905 · W. Block/AADC",
+      "scenicLabel": "ILLUSTRATIVE / Glacier edge and shoreline",
+      "assetUrl": "./assets/G.png",
+      "defaultPhase": "Orientation",
+      "localEventLabel": "Glacier Edge & Shoreline Drift",
+      "eventColor": "#6ee7b7"
+    },
+    {
+      "id": "H",
+      "index": 7,
+      "title": "H · Reflection Cairn",
+      "archiveRecord": "ARCHIVE / Ronne winterers · 1947–48 · UKAHT & CATALOGUE / Marsden · 1964–68 / 29 Oct 2011 · BAS",
+      "scenicLabel": "ILLUSTRATIVE / Field equipment on the sunlit shore",
+      "assetUrl": "./assets/H.png",
+      "defaultPhase": "Orientation",
+      "localEventLabel": "Sunlit Shore Horizon Wash",
+      "eventColor": "#93c5fd"
+    }
+  ]
+}

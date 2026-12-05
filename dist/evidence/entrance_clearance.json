@@ -1,0 +1,142 @@
+{
+  "x_span": [
+    3.1,
+    5.66
+  ],
+  "pairs": {
+    "Threshold_jamb_-1 <-> Threshold_jamb_1": {
+      "distance_m": 1.3,
+      "pt_a": [
+        1.6196,
+        7.0688
+      ],
+      "pt_b": [
+        2.7656,
+        7.6824
+      ]
+    },
+    "Act1_Rear_Toe <-> Threshold_jamb_1": {
+      "distance_m": 0.4029,
+      "pt_a": [
+        3.1007,
+        7.4293
+      ],
+      "pt_b": [
+        2.8062,
+        7.7041
+      ]
+    },
+    "Act1_Rear_Toe <-> Threshold_jamb_-1": {
+      "distance_m": 1.4804,
+      "pt_a": [
+        3.1,
+        7.0707
+      ],
+      "pt_b": [
+        1.6196,
+        7.0688
+      ]
+    },
+    "Act1_Rear_Spine <-> Threshold_jamb_1": {
+      "distance_m": 0.4053,
+      "pt_a": [
+        3.1,
+        7.4249
+      ],
+      "pt_b": [
+        2.8062,
+        7.7041
+      ]
+    },
+    "Act1_Rear_Toe <-> Rear_threshold_return": {
+      "distance_m": 0.1333,
+      "pt_a": [
+        3.237,
+        7.43
+      ],
+      "pt_b": [
+        3.2426,
+        7.5632
+      ]
+    },
+    "Act1_Rear_Toe <-> West_rear_cassettes": {
+      "distance_m": 1.719,
+      "pt_a": [
+        3.1,
+        6.8775
+      ],
+      "pt_b": [
+        1.381,
+        6.8729
+      ]
+    },
+    "Act1_Public_Overguard <-> West_rear_cassettes": {
+      "distance_m": 1.7277,
+      "pt_a": [
+        3.102,
+        6.721
+      ],
+      "pt_b": [
+        1.381,
+        6.8729
+      ]
+    },
+    "Act1_Rear_Toe <-> Island": {
+      "distance_m": 1.752,
+      "pt_a": [
+        3.999,
+        6.652
+      ],
+      "pt_b": [
+        4.0,
+        4.9
+      ]
+    },
+    "Act1_Rear_Toe <-> AGY_CarvedWall_E01": {
+      "distance_m": 1.5447,
+      "pt_a": [
+        5.6593,
+        6.6527
+      ],
+      "pt_b": [
+        7.0615,
+        6.0049
+      ]
+    },
+    "Act1_Rear_Toe <-> AGY_CarvedWall_E02": {
+      "distance_m": 0.33,
+      "pt_a": [
+        5.66,
+        7.2343
+      ],
+      "pt_b": [
+        5.9899,
+        7.2306
+      ]
+    },
+    "Act1_Rear_Toe <-> East_rear_cassettes": {
+      "distance_m": 0.2238,
+      "pt_a": [
+        5.66,
+        7.3532
+      ],
+      "pt_b": [
+        5.8837,
+        7.3497
+      ]
+    }
+  },
+  "doorway_clear_m": 1.3,
+  "walkable_visitor_route_pairs": {
+    "Threshold_jamb_-1 <-> Threshold_jamb_1": 1.3,
+    "Act1_Rear_Toe <-> Threshold_jamb_-1": 1.4804,
+    "Act1_Rear_Toe <-> West_rear_cassettes": 1.719,
+    "Act1_Public_Overguard <-> West_rear_cassettes": 1.7277,
+    "Act1_Rear_Toe <-> Island": 1.752,
+    "Act1_Rear_Toe <-> AGY_CarvedWall_E01": 1.5447
+  },
+  "tightest_walkable_arrival_turn_m": 1.4804,
+  "tightest_arrival_turn_m": 1.4804,
+  "north_wall_shadow_gap_m": 0.1333,
+  "east_wall_shadow_gap_m": 0.2238
+}
