@@ -1,5 +1,22 @@
 # Review evidence
 
+## Automated regression
+
+Use Node 24 and run `node qa/run-regressions.mjs` from the repository root. The suite reads the bundled assets and writes its logs and `summary.json` to a temporary directory. Pass an output directory as the first argument to keep the receipts in a chosen location.
+
+GitHub Actions runs the same command for pull requests to `main` and pushes to `main`. The run’s `ant021-regression-receipts` artifact contains the individual logs and computed geometry receipts. [Workflow](../.github/workflows/regression.yml)
+
+| Area | Coverage |
+| --- | --- |
+| Room and show | Four phases, roaming, eight contiguous scene windows, A–H archive assignments, caption values and bundled archive media. |
+| Dimensions | The approved picture and film aspect, fitted entrance, and West and Perspex clearances against the reviewed limits. |
+| Motion mathematics | Full 30 fps sweep, footage cue alignment, signed vertical travel, exact returns and per-node isolation. The sea and vessel checks cover basin fit and digital registration. [Actuator logic and math](ACTUATOR-TESTS.md) |
+| Automation and lighting | Saved-run decoding, cue editing and replay logic, and the RGBW lighting patch in a dry run. |
+
+To add a check, add its command to `checks` in [run-regressions.mjs](run-regressions.mjs). Use temporary paths for generated data and keep the check independent of live devices and credentials. Browser rendering, physical dimensions and bench measurements have their own evidence below.
+
+## Review receipts
+
 | Check | Evidence | Result |
 | --- | --- | --- |
 | 800 irregular ice pieces, vertical travel and source outline | [Exact GLB receipt](complete-room-ice-exact.json) | Passed. Every piece was exercised in both directions. The other 799 meshes held in every isolation check. |

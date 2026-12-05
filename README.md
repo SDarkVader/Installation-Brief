@@ -23,5 +23,6 @@ Run `node server.mjs` from this folder, then open `http://127.0.0.1:4174/`. The 
 - [Browser source](dist/) contains the room app, controls, media, model pieces, vendor code and asset attribution. The two model parts join to the exact Antigravity GLB. The approved 32.6-second film keeps its original bytes and mapping.
 - [Editable Blender scene](blender/ANT-021_R0.8_AGY_Review_v01.blend) is the native Antigravity room source. Open it with Blender 5.2.3 LTS. The 800-piece fracture adapter, rear sea and show controls run in the browser source.
 - [Test evidence](qa/README.md) identifies the scope and revision of each receipt. Phone-sized controls and saved-run replay passed in the browser; the lighting output passed a dry run. A continuous, synchronized 00:00–03:00 Act 1 acceptance run and physical bench and venue checks remain open.
+- [Regression suite](qa/README.md#automated-regression) runs on pull requests and pushes to `main`. Run the same suite locally with `node qa/run-regressions.mjs` on Node 24.
 
 The runnable Site source was taken from local review revision `5796f214a5b760afb3e22e0addd6c2ea51fb5532`. This repository provides source and evidence. The existing review URLs remain at their own releases.
