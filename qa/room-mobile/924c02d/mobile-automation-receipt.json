@@ -1,0 +1,53 @@
+[
+  {
+    "stage": "recorded",
+    "details": {
+      "cues": 4,
+      "frames": [
+        0,
+        192
+      ],
+      "fixture": "HEMISPHERE",
+      "manual": {
+        "on": true,
+        "level": 0.38,
+        "colour": "#468dd5"
+      },
+      "off": [
+        {
+          "on": false,
+          "colour": "#9cd4ff",
+          "intensity": 0
+        }
+      ]
+    }
+  },
+  {
+    "stage": "saved and exported",
+    "details": {
+      "saved": [
+        "Hardware mobile QA"
+      ],
+      "bytes": 9940,
+      "version": 1,
+      "deltaCues": 4
+    }
+  },
+  {
+    "stage": "replayed and restored",
+    "details": {
+      "fixture": "HEMISPHERE",
+      "sound": "100",
+      "wall": "43"
+    }
+  },
+  {
+    "stage": "imported",
+    "details": {
+      "saved": [
+        "Hardware mobile QA",
+        "Hardware mobile QA (2)"
+      ]
+    }
+  }
+]

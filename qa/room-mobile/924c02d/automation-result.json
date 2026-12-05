@@ -1,0 +1,11 @@
+{
+  "source": "924c02d59a6ffe251ba3b03af014f60f152aa554",
+  "pass": true,
+  "exitCode": 0,
+  "combinedRuntimeSeconds": 35.41,
+  "automationScreenshot": "mobile-automation.png",
+  "automationScreenshotSHA256": "2a7a192a437b5e76c9bcc302e17408899cecddeccd7bd37a129130f938a83b8d",
+  "stageJournal": "mobile-automation-receipt.json",
+  "exampleExport": "hardware-mobile-qa-automation.json",
+  "pageErrors": []
+}

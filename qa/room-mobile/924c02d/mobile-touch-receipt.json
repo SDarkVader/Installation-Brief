@@ -1,0 +1,79 @@
+{
+  "source": "924c02d59a6ffe251ba3b03af014f60f152aa554",
+  "browser": "Chrome headless with Playwright Core 1.56.1",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002689) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "touch": true,
+  "pass": true,
+  "exitCode": 0,
+  "frontSeekSeconds": 22,
+  "sceneClockRunningThroughIsolation": true,
+  "iceAxis": "vertical",
+  "iceRotation": false,
+  "resetPreset": "visitor",
+  "pageErrors": [],
+  "verifierSHA256": "be7c37020cbafb46f5b675f924d1dd80118d7ac2280fac4ea8de611eb9a28d15",
+  "screenshot": "mobile-review.png",
+  "screenshotSHA256": "6f38e7084541896532cf8438583fa00484b6578e9ebefabf4309179a6b9de9bd",
+  "coverage": {
+    "viewport": "390 ├ù 664",
+    "isolated": "E-00-00",
+    "restoredBays": {
+      "A": 100,
+      "B": 100,
+      "C": 100,
+      "D": 100,
+      "E": 100,
+      "F": 100,
+      "G": 100,
+      "H": 100
+    },
+    "frontFilm": "ANT-021_Approved_Panorama_Slower_Approach.mp4",
+    "scenes": [
+      {
+        "id": "coast-in-view",
+        "moved": 800,
+        "finish": "clouded"
+      },
+      {
+        "id": "waters-edge",
+        "moved": 800,
+        "finish": "clear"
+      },
+      {
+        "id": "between-floes",
+        "moved": 800,
+        "finish": "clear"
+      },
+      {
+        "id": "light-through-ice",
+        "moved": 800,
+        "finish": "blue"
+      },
+      {
+        "id": "blue-at-the-shore",
+        "moved": 800,
+        "finish": "blue"
+      },
+      {
+        "id": "bright-face",
+        "moved": 800,
+        "finish": "blue"
+      },
+      {
+        "id": "white-over-blue",
+        "moved": 800,
+        "finish": "clouded"
+      },
+      {
+        "id": "quieter-coast",
+        "moved": 800,
+        "finish": "clouded"
+      }
+    ]
+  },
+  "diagnosticNativePreloadCancellations": [
+    "ANT021_QA_REQUEST net::ERR_ABORTED /videos/03_continuous_calving_cue.mp4",
+    "ANT021_QA_REQUEST net::ERR_ABORTED /videos/01_arrival_walk.mp4",
+    "ANT021_QA_REQUEST net::ERR_ABORTED /videos/03_fragment_isolation_test.mp4"
+  ]
+}
