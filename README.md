@@ -57,7 +57,7 @@ Select **Light this node** from the same Ice control, or choose **Ice node** on 
 
 ## Repository baseline
 
-The integrated Act 1 and Boat Landing changes are recorded in PR #3. The earlier alongshore model and pre-integration `main` remain available on archive branches. The Site has its own version history. [Chronological review and release history](CHANGELOG.md) · [Review PR #3](https://github.com/SDarkVader/Installation-Brief/pull/3)
+PR #4 records the eight-bay landing in the full room. PR #3 records the earlier Act 1 integration and shallow-bay study. The alongshore model and pre-integration `main` are available on archive branches, and the Site has its own version history. [Chronological review and release history](CHANGELOG.md) · [Full-room landing PR #4](https://github.com/SDarkVader/Installation-Brief/pull/4) · [Act 1 PR #3](https://github.com/SDarkVader/Installation-Brief/pull/3)
 
 ## Open the room offline
 
