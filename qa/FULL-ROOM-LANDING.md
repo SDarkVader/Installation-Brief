@@ -27,3 +27,14 @@ The private Blendstra cutaway contains eight 29-second clips sampled from the sa
 Site version 6 serves the complete room from the owner-only root. All 33 authenticated route checks matched the uploaded bytes. All four signed-out checks returned 401. [Open the room](https://ant-021-complete-room.tawnyzinnia4.chatgpt.site) · [Site receipt](full-room-landing-site.json)
 
 [Proposal pricing](FULL-ROOM-LANDING-PRICING.md) · [API review and usage receipt](full-room-landing-api-review.json)
+
+## Animation and screenshots
+
+| View | Evidence |
+| --- | --- |
+| Bay F, intact start | ![Tender facing the intact Bay F coast](full-room-landing-browser/bay-f-continuous-landing-start.jpg) |
+| Bay F, berth | ![Tender at berth in the lowered Bay F coast](full-room-landing-browser/bay-f-continuous-landing-berthed.jpg) |
+| Bay B, landscape phone emulation | ![Bay B and its controls in landscape Chromium](full-room-landing-browser/bay-b-touch-room.jpg) |
+| Bay F, Blendstra cutaway | ![Wide view of the fitted coast and room around the berth](full-room-landing-blendstra/bay-f-room.png) |
+
+The browser animation shows one continuous run from intact ice to board deployment. The GIF plays at 2× and repeats captured frames between software-rendered updates. The eight 29-second Blendstra clips include approach, berth, withdrawal and restoration. [Preview GIF](full-room-landing-browser/bay-f-landing-preview.gif) · [Original recording](full-room-landing-browser/bay-f-continuous-landing.mp4) · [Private Blendstra animation](https://blendstra.com/studio?workspace=wsp_816786f2f8ced68922a0d7b529616880cf8b6f22&project=02c6b8ba-3cc8-44cb-bfd1-7a80c6f4cb1e&version=95165f98-0aa2-4a75-9a7e-3f7cee36d721)
