@@ -1,6 +1,10 @@
 const HEX = /^#[0-9a-f]{6}$/i;
 const BAYS = 'ABCDEFGH';
 const EMPTY = Object.freeze({on:null,level:null,colour:null});
+const INDIVIDUAL_ICE = 'ICE-NODE';
+const ICE_ADDRESS = /^[A-H]-0\d-0\d$/;
+const ICE_COLOUR = '#b9e5f3';
+const ICE_RATING = .16;
 
 const roomGroups = [
   ['ALL','Entire room','Room'],
@@ -123,10 +127,13 @@ function normalizedPatch(patch) {
 
 /** Manual overrides are scoped to the render, leaving cue and LED rebasing on their own output. */
 export function createRoomLightingDesk({container,scene,roomRoot,hemiLight,ambientLight,keyDirLight,wallWater,recessMaterials=[],
-  onChange=()=>{},storageKey='ant021.room-lighting.v1'}={}) {
+  iceAddresses:addresses=[],onChange=()=>{},storageKey='ant021.room-lighting.v1'}={}) {
   const targets = new Map();
   const fixtures = [];
   const ice = new Map();
+  const iceNodes = new Set(addresses.filter(id => typeof id === 'string' && id.length === 7 && ICE_ADDRESS.test(id)));
+  const addressBays = new Map([...BAYS].map(bay => [bay,[]]));
+  for (const address of iceNodes) addressBays.get(address[0]).push(address);
   const overrides = new Map();
   const clones = [];
   const taken = new Set([hemiLight,ambientLight,keyDirLight]);
@@ -256,19 +263,51 @@ export function createRoomLightingDesk({container,scene,roomRoot,hemiLight,ambie
     if (!entry) return base;
     const settings=resolved(entry);
     if (!settings) return base;
-    const {colour,intensity}=output({...base,on:true},settings,.16);
+    const {colour,intensity}=output({...base,on:true},settings,ICE_RATING);
     return {...base,colour,intensity};
   }
 
-  function iceCueLights(lights) {
+  function iceCueLights(lights,bayLooks) {
     if (!overrides.size) return lights;
-    return lights.flatMap(light=>{
-      const entry=ice.get('ICE-'+String(light.id).charAt(0));
-      const settings=entry && resolved(entry);
+    const byBay = new Map();
+    function lightingForBay(bay) {
+      if (!byBay.has(bay)) {
+        const entry=ice.get('ICE-'+bay);
+        byBay.set(bay,entry && resolved(entry));
+      }
+      return byBay.get(bay);
+    }
+    const inherited = lights.flatMap(light=>{
+      const settings=lightingForBay(String(light.id).charAt(0));
       if (!settings) return [light];
       const intensity=light.intensity*(settings.level ?? 1)*settings.master;
       return settings.on === false || intensity <= 0 ? [] : [{...light,colour:settings.tint ?? light.colour,intensity}];
     });
+    const local = [...overrides].filter(([id]) => iceNodes.has(id));
+    if (!local.length) return inherited;
+    const results = new Map(inherited.map(light => [light.id,light]));
+    for (const [id,patch] of local) {
+      const bay = id[0];
+      const settings = lightingForBay(bay);
+      const cue = results.get(id);
+      const wash = bayLooks?.[bay];
+      const master = settings?.master ?? 1;
+      const base = (cue?.intensity ?? 0) + (wash?.intensity ?? 0);
+      const level = patch.level === null ? base || ICE_RATING*(settings?.level ?? 1)*master : ICE_RATING*patch.level*master;
+      results.set(id,{
+        ...cue,id,colour:patch.colour ?? cue?.colour ?? wash?.colour ?? settings?.tint ?? ICE_COLOUR,
+        intensity:patch.on === false || settings?.on === false ? 0 : level,
+        // Replace the bay emission only on this piece. A zero-level entry masks it as well.
+        maskBay:true,
+      });
+    }
+    return [...results.values()];
+  }
+
+  function iceAddresses(target='ICE') {
+    if (target === 'ICE' || target === 'ALL') return [...iceNodes];
+    if (iceNodes.has(target)) return [target];
+    return [...(addressBays.get(typeof target === 'string' && target.startsWith('ICE-') ? target.slice(4) : target) ?? [])];
   }
 
   function changed() {
@@ -281,7 +320,7 @@ export function createRoomLightingDesk({container,scene,roomRoot,hemiLight,ambie
   }
 
   function set(id,patch,update=true) {
-    if (!targets.get(id)?.count) return false;
+    if (!targets.get(id)?.count && !iceNodes.has(id)) return false;
     const value=normalizedPatch({...overrides.get(id),...patch});
     if (Object.values(value).every(item=>item === null)) overrides.delete(id);
     else overrides.set(id,value);
@@ -307,15 +346,19 @@ export function createRoomLightingDesk({container,scene,roomRoot,hemiLight,ambie
         return [entry.id,readings];
       })),
       iceBays:[...ice.keys()],
+      iceNodeCount:iceNodes.size,
+      iceNodeOverrides:Object.fromEntries([...overrides].filter(([id])=>iceNodes.has(id)).map(([id,value])=>[id,{...value}])),
+      selectedIceAddress:panel?.selectedIceAddress() ?? null,
     };
   }
 
-  const panel=container && mountDesk(container,[...targets.values()].filter(entry=>entry.count),{set,reset,
+  const panel=container && mountDesk(container,[...targets.values()].filter(entry=>entry.count),iceAddresses(),{set,reset,
     read:id=>overrides.get(id) ?? EMPTY,
-    tint:entry=>entry.bindings[0]?.read().colour ?? '#ffffff',
+    tint:entry=>entry.bindings[0]?.read().colour ?? (iceNodes.has(entry.id) ? resolved(ice.get('ICE-'+entry.id[0]))?.tint ?? ICE_COLOUR : '#ffffff'),
     edited:()=>overrides.size,
   });
-  return {render,look,iceCueLights,set,reset,status,
+  return {render,look,iceCueLights,iceAddresses,set,reset,status,
+    selectTarget:id=>panel?.selectTarget(id) ?? false,
     getOverrides:()=>Object.fromEntries(overrides),
     setOverrides(value){
       reset(undefined,false);
@@ -328,7 +371,7 @@ export function createRoomLightingDesk({container,scene,roomRoot,hemiLight,ambie
   }};
 }
 
-function mountDesk(container,targets,api) {
+function mountDesk(container,targets,addresses,api) {
   const doc=container.ownerDocument;
   const element=(tag,props={})=>Object.assign(doc.createElement(tag),props);
   const button=(textContent,onclick)=>element('button',{type:'button',className:'btn',textContent,onclick});
@@ -344,6 +387,8 @@ function mountDesk(container,targets,api) {
   head.append(element('h2',{textContent:'Room lighting'}),mode);
   const fixture=element('select',{id:'room-light-target'});
   const options=new Map();
+  const targetsById=new Map(targets.map(entry=>[entry.id,entry]));
+  const knownAddresses=new Set(addresses);
   for (const entry of targets) {
     if (!options.has(entry.category)) {
       const group=element('optgroup',{label:entry.category});
@@ -351,6 +396,16 @@ function mountDesk(container,targets,api) {
       fixture.append(group);
     }
     options.get(entry.category).append(element('option',{value:entry.id,textContent:entry.label}));
+  }
+  const address=element('input',{id:'room-light-address',type:'text',placeholder:'F-09-02',autocomplete:'off',spellcheck:false});
+  const addressField=field('Ice address',address);
+  addressField.classList.add('room-lighting-address');
+  if (addresses.length) {
+    options.get('Ice bay lighting').append(element('option',{value:INDIVIDUAL_ICE,textContent:'Individual ice LED'}));
+    const suggestions=element('datalist',{id:'room-light-addresses'});
+    suggestions.append(...addresses.map(value=>element('option',{value})));
+    address.setAttribute('list',suggestions.id);
+    addressField.append(suggestions);
   }
   const power=element('select',{id:'room-light-power'});
   power.append(...[['cue','Follow cue'],['on','On'],['off','Off']].map(([value,textContent])=>element('option',{value,textContent})));
@@ -361,36 +416,70 @@ function mountDesk(container,targets,api) {
   const levelField=field('Manual level',level);
   levelField.append(percent);
   const grid=element('div',{className:'room-lighting-grid'});
-  grid.append(field('Group or fixture',fixture),field('Power',power),levelField,field('Colour',colour));
+  grid.append(field('Group or fixture',fixture),addressField,field('Power',power),levelField,field('Colour',colour));
   const actions=element('div',{className:'room-lighting-actions'});
-  const resetSelected=button('Return to cue',()=>{api.reset(fixture.value);draw();});
+  const resetSelected=button('Return to cue',()=>{ const entry=selected(); if (entry) api.reset(entry.id); draw(); });
   const resetAll=button('Return all to cues',()=>{api.reset();draw();});
   actions.append(resetSelected,resetAll);
   panel.append(head,grid,actions);
   container.append(panel);
 
+  function selectedIceAddress() {
+    const id=address.value.trim().toUpperCase();
+    return fixture.value === INDIVIDUAL_ICE && knownAddresses.has(id) ? id : null;
+  }
+
+  function selected() {
+    const id=selectedIceAddress();
+    return id ? {id,bindings:[]} : targetsById.get(fixture.value);
+  }
+
   function draw() {
-    const entry=targets.find(item=>item.id === fixture.value);
-    const current=api.read(entry.id);
+    const entry=selected();
+    const current=entry ? api.read(entry.id) : EMPTY;
+    addressField.hidden=fixture.value !== INDIVIDUAL_ICE;
+    address.setAttribute('aria-invalid',String(!addressField.hidden && !!address.value.trim() && !entry));
     level.value=(current.level ?? 1)*100;
-    level.disabled=entry.id === 'GROUND';
+    level.disabled=!entry || entry.id === 'GROUND';
     power.value=current.on === null ? 'cue' : current.on ? 'on' : 'off';
-    power.disabled=entry.id === 'GROUND';
-    colour.value=current.colour ?? api.tint(entry);
+    power.disabled=!entry || entry.id === 'GROUND';
+    colour.disabled=!entry;
+    colour.value=current.colour ?? (entry ? api.tint(entry) : ICE_COLOUR);
     status();
   }
   function status() {
-    const current=api.read(fixture.value);
+    const entry=selected();
+    const current=entry ? api.read(entry.id) : EMPTY;
     percent.value=current.level === null ? 'Cue' : `${level.value}%`;
     const edited=api.edited();
     mode.textContent=edited ? `${edited} manual` : 'Following cues';
     resetSelected.disabled=current === EMPTY;
     resetAll.disabled=!edited;
   }
-  fixture.onchange=draw;
-  power.onchange=()=>{api.set(fixture.value,{on:power.value === 'cue' ? null : power.value === 'on'});status();};
-  level.oninput=()=>{api.set(fixture.value,{level:Number(level.value)/100});status();};
-  colour.oninput=()=>{api.set(fixture.value,{colour:colour.value});status();};
+  function edit(patch) {
+    const entry=selected();
+    if (entry) api.set(entry.id,patch);
+    status();
+  }
+  fixture.onchange=()=>{
+    draw();
+    if (!addressField.hidden) address.focus();
+  };
+  address.oninput=draw;
+  address.onchange=()=>{ address.value=selectedIceAddress() ?? address.value; draw(); };
+  power.onchange=()=>edit({on:power.value === 'cue' ? null : power.value === 'on'});
+  level.oninput=()=>edit({level:Number(level.value)/100});
+  colour.oninput=()=>edit({colour:colour.value});
+  panel.selectedIceAddress=selectedIceAddress;
+  panel.selectTarget=id=>{
+    if (knownAddresses.has(id)) {
+      fixture.value=INDIVIDUAL_ICE;
+      address.value=id;
+    } else if (targetsById.has(id)) fixture.value=id;
+    else return false;
+    draw();
+    return true;
+  };
   panel.refreshDesk=draw;
   draw();
   return panel;

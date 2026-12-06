@@ -1,0 +1,239 @@
+{
+  "sources": {
+    "boat-landing.js": "e630a0d4ffa22f544333c876131509ccc1c2f68f95a7a311c1b902883a7a85ca",
+    "boat-landing-layout.js": "817298ec3daaa63d70c52cbb28e99f3b473e099cb00aca96b4fcc976b91100bd",
+    "boat-landing-vessel.js": "216702eef2a110c185c885f47292c2491b8eb8564b20a266faca8186283a96f0",
+    "boat-landing-pocket.js": "f3db422557c0520c3a9fd8c571300bad77268e987cc2d8b493ddfb11ec5ff40b"
+  },
+  "receivingPocket": {
+    "fitted": true,
+    "sourceMesh": "Act1_Water_Basin",
+    "floorY": 0.3,
+    "outerBottomY": 0.28799996471405026,
+    "nativeBedY": 0.774,
+    "preservedNativeTriangles": 56,
+    "replacedBedTriangles": 4,
+    "trayTriangles": 36,
+    "opening": {
+      "left": 3.107999946594238,
+      "right": 5.652000282287598,
+      "back": -7.189999912261963,
+      "front": -6.92
+    },
+    "reservedFrameSpace": {
+      "low": [
+        3.106999946594238,
+        0.28399996471405026,
+        -7.1909999122619634
+      ],
+      "high": [
+        5.653000282287598,
+        0.774,
+        -6.917
+      ]
+    },
+    "cabinetFrames": [
+      {
+        "name": "Act1_A_Frame",
+        "originalMembers": 3,
+        "cutMembers": 2,
+        "loweredMembers": 1
+      },
+      {
+        "name": "Act1_B_Frame",
+        "originalMembers": 3,
+        "cutMembers": 2,
+        "loweredMembers": 1
+      },
+      {
+        "name": "Act1_C_Frame",
+        "originalMembers": 3,
+        "cutMembers": 2,
+        "loweredMembers": 1
+      },
+      {
+        "name": "Act1_D_Frame",
+        "originalMembers": 3,
+        "cutMembers": 2,
+        "loweredMembers": 1
+      },
+      {
+        "name": "Act1_E_Frame",
+        "originalMembers": 3,
+        "cutMembers": 2,
+        "loweredMembers": 1
+      },
+      {
+        "name": "Act1_F_Frame",
+        "originalMembers": 3,
+        "cutMembers": 2,
+        "loweredMembers": 1
+      },
+      {
+        "name": "Act1_G_Frame",
+        "originalMembers": 3,
+        "cutMembers": 2,
+        "loweredMembers": 1
+      },
+      {
+        "name": "Act1_H_Frame",
+        "originalMembers": 3,
+        "cutMembers": 2,
+        "loweredMembers": 1
+      }
+    ]
+  },
+  "remeshedParts": [
+    "Act1_A_Frame",
+    "Act1_B_Frame",
+    "Act1_C_Frame",
+    "Act1_D_Frame",
+    "Act1_E_Frame",
+    "Act1_F_Frame",
+    "Act1_G_Frame",
+    "Act1_H_Frame",
+    "Act1_Water_Basin"
+  ],
+  "assets": {
+    "ant021-landing-cutaway.glb": {
+      "sha256": "032585d4424f4dd6d6785e633cb9dc785193500ec5684db8c2ef26b793e0b2c3",
+      "bytes": 23119452,
+      "bays": {
+        "A": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.13769299999999962,
+          "maxPocketDropM": 0.403752,
+          "boardShownFrames": 325
+        },
+        "B": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.1527579999999995,
+          "maxPocketDropM": 0.381874,
+          "boardShownFrames": 325
+        },
+        "C": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.14557299999999973,
+          "maxPocketDropM": 0.426341,
+          "boardShownFrames": 325
+        },
+        "D": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.1312009999999999,
+          "maxPocketDropM": 0.377036,
+          "boardShownFrames": 325
+        },
+        "E": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.25228699999999993,
+          "maxPocketDropM": 0.385909,
+          "boardShownFrames": 325
+        },
+        "F": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.1312009999999999,
+          "maxPocketDropM": 0.373546,
+          "boardShownFrames": 325
+        },
+        "G": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.14052299999999995,
+          "maxPocketDropM": 0.356116,
+          "boardShownFrames": 325
+        },
+        "H": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.1494749999999998,
+          "maxPocketDropM": 0.407639,
+          "boardShownFrames": 325
+        }
+      }
+    },
+    "ant021-landing-whole-room.glb": {
+      "sha256": "30051631b860d817c08b2aca95f3732d241dc41ccc1138f3e0e02e4d424206f9",
+      "bytes": 36668128,
+      "bays": {
+        "A": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.13769299999999962,
+          "maxPocketDropM": 0.403752,
+          "boardShownFrames": 325
+        },
+        "B": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.1527579999999995,
+          "maxPocketDropM": 0.381874,
+          "boardShownFrames": 325
+        },
+        "C": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.14557299999999973,
+          "maxPocketDropM": 0.426341,
+          "boardShownFrames": 325
+        },
+        "D": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.1312009999999999,
+          "maxPocketDropM": 0.377036,
+          "boardShownFrames": 325
+        },
+        "E": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.25228699999999993,
+          "maxPocketDropM": 0.385909,
+          "boardShownFrames": 325
+        },
+        "F": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.1312009999999999,
+          "maxPocketDropM": 0.373546,
+          "boardShownFrames": 325
+        },
+        "G": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.14052299999999995,
+          "maxPocketDropM": 0.356116,
+          "boardShownFrames": 325
+        },
+        "H": {
+          "durationSeconds": 29,
+          "framesVerified": 871,
+          "independentMovingAddresses": 100,
+          "tenderApproachM": 0.1494749999999998,
+          "maxPocketDropM": 0.407639,
+          "boardShownFrames": 325
+        }
+      }
+    }
+  }
+}

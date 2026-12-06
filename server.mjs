@@ -223,7 +223,11 @@ const server = http.createServer(async (req, res) => {
     return serveFile(req, res, target);
   }
 
-  const webRel = pathname === '/' ? 'index.html' : pathname.slice(1);
+  if (pathname === '/boat-landing' || pathname === '/boat-landing/') {
+    res.writeHead(302,{Location:'/'});
+    return res.end();
+  }
+  const webRel = pathname === '/' || pathname === '/room.html' ? 'index.html' : pathname.slice(1);
   const target = resolveSafeFile(WEB_DIR, webRel);
   if (!target) return sendError(res, 403, 'Forbidden');
   return serveFile(req, res, target);

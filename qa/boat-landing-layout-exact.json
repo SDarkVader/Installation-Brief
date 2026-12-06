@@ -1,0 +1,424 @@
+{
+  "modelSha256": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1",
+  "sourceIceTriangleCount": 40956,
+  "stationaryPosePreserved": true,
+  "measuredNativeDatumM": 0.86,
+  "nativeBedY": 0.774,
+  "waterBoundsM": [
+    [
+      3.118,
+      0.86,
+      -7.18
+    ],
+    [
+      5.642,
+      0.86,
+      -6.694
+    ]
+  ],
+  "vessel": {
+    "scale": 0.56,
+    "sourcePartCount": 8,
+    "heading": [
+      0,
+      0,
+      -1
+    ],
+    "boundsM": {
+      "lo": [
+        -0.030799999833106998,
+        0.8302800005674362,
+        -0.09520000100135804
+      ],
+      "hi": [
+        0.030799999833106998,
+        0.943400000333786,
+        0.09520000100135804
+      ]
+    },
+    "lengthM": 0.1904,
+    "beamM": 0.0616,
+    "underKeelToNativeBedM": 0.05628
+  },
+  "proofMethod": "Exact native GLB positions and indices, exact browser fishnet ice triangles with reviewed Bay E caps. Clip each triangle to the full continuous fixed-yaw vessel swept rectangle before measuring Y. The optional first short advance tests every possible transitional ice offset after the native floes have moved. Each initial floe transit clears the stationary hull by a whole-sphere envelope. The rest of the hull travel requires fully lowered positions, held until return completes. Check support contact from interpolated runtime triangles in an independent 2 mm footprint.",
+  "limits": "This is an exact conservative hull/ice and board/ice layout check. Native brash targets preserve a whole-floe horizontal gap when offsets have fully been applied before the hull is visible. The receiving volume is dimensioned for each exact cell footprint via an enclosing box. Final native rim and framing interactions, runtime application, mechanical support and venue are separate. Keel check assumes no additional heave or roll.",
+  "bays": {
+    "A": {
+      "x": 3.26,
+      "startZ": -6.810482,
+      "berthZ": -6.948175,
+      "shoreZ": -6.942175,
+      "approachM": 0.137693,
+      "freeApproachM": 0.01,
+      "initialBowGapM": 0.036493,
+      "initialBowActualRestIceGapM": 0.020168,
+      "initialBowFullClearanceAabbGapM": 0.0201,
+      "actualRestObstructionZ": -6.92585,
+      "expandedObstructionZ": -6.925782,
+      "safeInitialHullAgainstAnyCellLowering": true,
+      "bowAtBerth": -7.043375,
+      "bowBehindShoreM": 0.1012,
+      "minHullToCellGeometryM": 0.01,
+      "minBoardToUnassignedIceM": 0.006,
+      "minHullToClearedBrashM": 0.01488,
+      "minInitialHullToSweptBrashM": 0.01488,
+      "displacedOriginalBrash": {},
+      "boardTarget": {
+        "id": "A-02-04",
+        "source": "native-cell",
+        "x": 3.26,
+        "z": -7.106375,
+        "y": 0.874
+      },
+      "boardDimensions": {
+        "length": 0.06,
+        "width": 0.036,
+        "y": 0.888,
+        "rise": -0.014,
+        "gap": 0.003,
+        "seatId": "A-02-04"
+      },
+      "spanDropsM": [
+        0.05,
+        0.403752
+      ],
+      "corridorOrBoardLoweringCount": 23,
+      "untouchedCells": 700,
+      "affectedBelowBedCount": 42,
+      "slabCrossingCount": 42,
+      "minimumReceivingWellFaceGapM": 0.004,
+      "lowestCellYInReceivingWell": 0.340963
+    },
+    "B": {
+      "x": 3.58,
+      "startZ": -6.811255,
+      "berthZ": -6.964013,
+      "shoreZ": -6.958013,
+      "approachM": 0.152758,
+      "freeApproachM": 0.01,
+      "initialBowGapM": 0.051558,
+      "initialBowActualRestIceGapM": 0.0201,
+      "initialBowFullClearanceAabbGapM": 0.0201,
+      "actualRestObstructionZ": -6.926555,
+      "expandedObstructionZ": -6.926555,
+      "safeInitialHullAgainstAnyCellLowering": true,
+      "bowAtBerth": -7.059213,
+      "bowBehindShoreM": 0.1012,
+      "minHullToCellGeometryM": 0.01,
+      "minBoardToUnassignedIceM": 0.006001,
+      "minHullToClearedBrashM": 0.010392,
+      "minInitialHullToSweptBrashM": 0.010392,
+      "displacedOriginalBrash": {},
+      "boardTarget": {
+        "id": "B-03-02",
+        "source": "native-cell",
+        "x": 3.58,
+        "z": -7.122213,
+        "y": 0.874
+      },
+      "boardDimensions": {
+        "length": 0.06,
+        "width": 0.036,
+        "y": 0.888,
+        "rise": -0.014,
+        "gap": 0.003,
+        "seatId": "B-03-02"
+      },
+      "spanDropsM": [
+        0.05,
+        0.381874
+      ],
+      "corridorOrBoardLoweringCount": 21,
+      "untouchedCells": 700,
+      "affectedBelowBedCount": 46,
+      "slabCrossingCount": 46,
+      "minimumReceivingWellFaceGapM": 0.006555,
+      "lowestCellYInReceivingWell": 0.353623
+    },
+    "C": {
+      "x": 3.9,
+      "startZ": -6.811339,
+      "berthZ": -6.956912,
+      "shoreZ": -6.950912,
+      "approachM": 0.145573,
+      "freeApproachM": 0.01,
+      "initialBowGapM": 0.044373,
+      "initialBowActualRestIceGapM": 0.020175,
+      "initialBowFullClearanceAabbGapM": 0.0201,
+      "actualRestObstructionZ": -6.926714,
+      "expandedObstructionZ": -6.926639,
+      "safeInitialHullAgainstAnyCellLowering": true,
+      "bowAtBerth": -7.052112,
+      "bowBehindShoreM": 0.1012,
+      "minHullToCellGeometryM": 0.01,
+      "minBoardToUnassignedIceM": 0.006,
+      "minHullToClearedBrashM": 0.0091,
+      "minInitialHullToSweptBrashM": 0.005579,
+      "displacedOriginalBrash": {
+        "Act1_Brash_Ice_05": 3.836479
+      },
+      "boardTarget": {
+        "id": "C-01-05",
+        "source": "native-cell",
+        "x": 3.9,
+        "z": -7.115112,
+        "y": 0.874
+      },
+      "boardDimensions": {
+        "length": 0.06,
+        "width": 0.036,
+        "y": 0.888,
+        "rise": -0.014,
+        "gap": 0.003,
+        "seatId": "C-01-05"
+      },
+      "spanDropsM": [
+        0.05,
+        0.426341
+      ],
+      "corridorOrBoardLoweringCount": 22,
+      "untouchedCells": 700,
+      "affectedBelowBedCount": 38,
+      "slabCrossingCount": 38,
+      "minimumReceivingWellFaceGapM": 0.00497,
+      "lowestCellYInReceivingWell": 0.316883
+    },
+    "D": {
+      "x": 4.22,
+      "startZ": -6.807446,
+      "berthZ": -6.938647,
+      "shoreZ": -6.932647,
+      "approachM": 0.131201,
+      "freeApproachM": 0.012,
+      "initialBowGapM": 0.030001,
+      "initialBowActualRestIceGapM": 0.030001,
+      "initialBowFullClearanceAabbGapM": 0.025917,
+      "actualRestObstructionZ": -6.932647,
+      "expandedObstructionZ": -6.928563,
+      "safeInitialHullAgainstAnyCellLowering": true,
+      "bowAtBerth": -7.033847,
+      "bowBehindShoreM": 0.1012,
+      "minHullToCellGeometryM": 0.01,
+      "minBoardToUnassignedIceM": 0.006001,
+      "minHullToClearedBrashM": 0.012893,
+      "minInitialHullToSweptBrashM": 0.012893,
+      "displacedOriginalBrash": {},
+      "boardTarget": {
+        "id": "D-03-06",
+        "source": "native-cell",
+        "x": 4.22,
+        "z": -7.101847,
+        "y": 0.874
+      },
+      "boardDimensions": {
+        "length": 0.065,
+        "width": 0.036,
+        "y": 0.888,
+        "rise": -0.014,
+        "gap": 0.003,
+        "seatId": "D-03-06"
+      },
+      "spanDropsM": [
+        0.05,
+        0.377036
+      ],
+      "corridorOrBoardLoweringCount": 19,
+      "untouchedCells": 700,
+      "affectedBelowBedCount": 45,
+      "slabCrossingCount": 45,
+      "minimumReceivingWellFaceGapM": 0.005492,
+      "lowestCellYInReceivingWell": 0.366988
+    },
+    "E": {
+      "x": 4.54,
+      "startZ": -6.810863,
+      "berthZ": -7.06315,
+      "shoreZ": -7.06215,
+      "approachM": 0.252287,
+      "freeApproachM": 0.01,
+      "initialBowGapM": 0.156087,
+      "initialBowActualRestIceGapM": 0.020101,
+      "initialBowFullClearanceAabbGapM": 0.020101,
+      "actualRestObstructionZ": -6.926164,
+      "expandedObstructionZ": -6.926164,
+      "safeInitialHullAgainstAnyCellLowering": true,
+      "bowAtBerth": -7.15835,
+      "bowBehindShoreM": 0.0962,
+      "minHullToCellGeometryM": 0.01,
+      "minBoardToUnassignedIceM": 0.048091,
+      "minHullToClearedBrashM": 0.200408,
+      "minInitialHullToSweptBrashM": 0.200408,
+      "displacedOriginalBrash": {},
+      "boardTarget": {
+        "id": "E-fitted-head",
+        "source": "fitted-insert",
+        "x": 4.54,
+        "z": -7.174,
+        "y": 0.885,
+        "width": 0.04,
+        "depth": 0.006,
+        "thickness": 0.009
+      },
+      "boardDimensions": {
+        "length": 0.01265,
+        "width": 0.036,
+        "y": 0.888,
+        "rise": -0.003,
+        "gap": 0.003,
+        "seatId": "E-fitted-head"
+      },
+      "spanDropsM": [
+        0.05,
+        0.385909
+      ],
+      "corridorOrBoardLoweringCount": 36,
+      "untouchedCells": 700,
+      "affectedBelowBedCount": 57,
+      "slabCrossingCount": 57,
+      "minimumReceivingWellFaceGapM": 0.005,
+      "lowestCellYInReceivingWell": 0.358571
+    },
+    "F": {
+      "x": 4.86,
+      "startZ": -6.805025,
+      "berthZ": -6.936226,
+      "shoreZ": -6.930226,
+      "approachM": 0.131201,
+      "freeApproachM": 0.012,
+      "initialBowGapM": 0.030001,
+      "initialBowActualRestIceGapM": 0.030001,
+      "initialBowFullClearanceAabbGapM": 0.030001,
+      "actualRestObstructionZ": -6.930226,
+      "expandedObstructionZ": -6.930226,
+      "safeInitialHullAgainstAnyCellLowering": true,
+      "bowAtBerth": -7.031426,
+      "bowBehindShoreM": 0.1012,
+      "minHullToCellGeometryM": 0.01,
+      "minBoardToUnassignedIceM": 0.006,
+      "minHullToClearedBrashM": 0.0091,
+      "minInitialHullToSweptBrashM": 0.004647,
+      "displacedOriginalBrash": {
+        "Act1_Brash_Ice_08": 4.795547
+      },
+      "boardTarget": {
+        "id": "F-01-05",
+        "source": "native-cell",
+        "x": 4.86,
+        "z": -7.094426,
+        "y": 0.874
+      },
+      "boardDimensions": {
+        "length": 0.06,
+        "width": 0.036,
+        "y": 0.888,
+        "rise": -0.014,
+        "gap": 0.003,
+        "seatId": "F-01-05"
+      },
+      "spanDropsM": [
+        0.05,
+        0.373546
+      ],
+      "corridorOrBoardLoweringCount": 33,
+      "untouchedCells": 700,
+      "affectedBelowBedCount": 50,
+      "slabCrossingCount": 50,
+      "minimumReceivingWellFaceGapM": 0.005634,
+      "lowestCellYInReceivingWell": 0.368632
+    },
+    "G": {
+      "x": 5.18,
+      "startZ": -6.810234,
+      "berthZ": -6.950757,
+      "shoreZ": -6.944757,
+      "approachM": 0.140523,
+      "freeApproachM": 0.01,
+      "initialBowGapM": 0.039323,
+      "initialBowActualRestIceGapM": 0.020466,
+      "initialBowFullClearanceAabbGapM": 0.0201,
+      "actualRestObstructionZ": -6.9259,
+      "expandedObstructionZ": -6.925534,
+      "safeInitialHullAgainstAnyCellLowering": true,
+      "bowAtBerth": -7.045957,
+      "bowBehindShoreM": 0.1012,
+      "minHullToCellGeometryM": 0.01,
+      "minBoardToUnassignedIceM": 0.006,
+      "minHullToClearedBrashM": 0.012987,
+      "minInitialHullToSweptBrashM": 0.012987,
+      "displacedOriginalBrash": {},
+      "boardTarget": {
+        "id": "G-03-06",
+        "source": "native-cell",
+        "x": 5.18,
+        "z": -7.108957,
+        "y": 0.874
+      },
+      "boardDimensions": {
+        "length": 0.06,
+        "width": 0.036,
+        "y": 0.888,
+        "rise": -0.014,
+        "gap": 0.003,
+        "seatId": "G-03-06"
+      },
+      "spanDropsM": [
+        0.05,
+        0.356116
+      ],
+      "corridorOrBoardLoweringCount": 18,
+      "untouchedCells": 700,
+      "affectedBelowBedCount": 47,
+      "slabCrossingCount": 47,
+      "minimumReceivingWellFaceGapM": 0.005534,
+      "lowestCellYInReceivingWell": 0.385092
+    },
+    "H": {
+      "x": 5.5,
+      "startZ": -6.810546,
+      "berthZ": -6.960021,
+      "shoreZ": -6.954021,
+      "approachM": 0.149475,
+      "freeApproachM": 0.01,
+      "initialBowGapM": 0.048275,
+      "initialBowActualRestIceGapM": 0.0201,
+      "initialBowFullClearanceAabbGapM": 0.0201,
+      "actualRestObstructionZ": -6.925846,
+      "expandedObstructionZ": -6.925846,
+      "safeInitialHullAgainstAnyCellLowering": true,
+      "bowAtBerth": -7.055221,
+      "bowBehindShoreM": 0.1012,
+      "minHullToCellGeometryM": 0.01,
+      "minBoardToUnassignedIceM": 0.006,
+      "minHullToClearedBrashM": 0.0091,
+      "minInitialHullToSweptBrashM": 0.006034,
+      "displacedOriginalBrash": {
+        "Act1_Brash_Ice_11": 5.436934
+      },
+      "boardTarget": {
+        "id": "H-02-04",
+        "source": "native-cell",
+        "x": 5.5,
+        "z": -7.114221,
+        "y": 0.874
+      },
+      "boardDimensions": {
+        "length": 0.056,
+        "width": 0.036,
+        "y": 0.888,
+        "rise": -0.014,
+        "gap": 0.003,
+        "seatId": "H-02-04"
+      },
+      "spanDropsM": [
+        0.05,
+        0.407639
+      ],
+      "corridorOrBoardLoweringCount": 22,
+      "untouchedCells": 700,
+      "affectedBelowBedCount": 45,
+      "slabCrossingCount": 45,
+      "minimumReceivingWellFaceGapM": 0.004,
+      "lowestCellYInReceivingWell": 0.331862
+    }
+  }
+}

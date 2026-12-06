@@ -1,0 +1,467 @@
+{
+  "modelSha256": "d28013ecb8fa9631662f0a9256b7ed1bccd38d9acfca1c3b91c858c2041361d1",
+  "scope": "Existing native fixtures behind the booth, evaluated independently of the new digital well. A witness means coincident plan projection and matching Y at some point in the continuous landing descent. Existing support must be redesigned or excluded from an engineering build if it occupies the receiving volume.",
+  "collisions": 30,
+  "byBay": {
+    "A": 2,
+    "B": 3,
+    "C": 1,
+    "D": 1,
+    "E": 16,
+    "F": 3,
+    "G": 1,
+    "H": 3
+  },
+  "witnesses": [
+    {
+      "bay": "A",
+      "cell": "A-02-07",
+      "nativeFixture": "Act1_A_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        3.278947,
+        0.5335,
+        -7.141619
+      ]
+    },
+    {
+      "bay": "A",
+      "cell": "A-02-05",
+      "nativeFixture": "Act1_A_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        3.247147,
+        0.5335,
+        -7.142094
+      ]
+    },
+    {
+      "bay": "B",
+      "cell": "B-02-02",
+      "nativeFixture": "Act1_B_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        3.549241,
+        0.5335,
+        -7.147524
+      ]
+    },
+    {
+      "bay": "B",
+      "cell": "B-03-02",
+      "nativeFixture": "Act1_B_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        3.525392,
+        0.5335,
+        -7.127078
+      ]
+    },
+    {
+      "bay": "B",
+      "cell": "B-04-07",
+      "nativeFixture": "Act1_B_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        3.596941,
+        0.5335,
+        -7.137167
+      ]
+    },
+    {
+      "bay": "C",
+      "cell": "C-01-05",
+      "nativeFixture": "Act1_C_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        3.883135,
+        0.5335,
+        -7.149957
+      ]
+    },
+    {
+      "bay": "D",
+      "cell": "D-03-06",
+      "nativeFixture": "Act1_D_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.201128,
+        0.5335,
+        -7.127228
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-00-04",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.503222,
+        0.5335,
+        -7.157
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-00-05",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.550921,
+        0.5335,
+        -7.157
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-01-03",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.479373,
+        0.5335,
+        -7.157
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-01-04",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.527072,
+        0.5335,
+        -7.157
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-01-05",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.558871,
+        0.5335,
+        -7.154849
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-02-03",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.542972,
+        0.5335,
+        -7.147044
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-02-04",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.558871,
+        0.5335,
+        -7.153091
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-02-06",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.590671,
+        0.5335,
+        -7.141113
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-03-02",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.519122,
+        0.5335,
+        -7.156317
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-03-03",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.550921,
+        0.5335,
+        -7.14712
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-02-02",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.479373,
+        0.5335,
+        -7.146986
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-02-05",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.566821,
+        0.5335,
+        -7.138089
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-03-01",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.463473,
+        0.5335,
+        -7.128518
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-03-04",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.542972,
+        0.5335,
+        -7.130713
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-03-05",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.535022,
+        0.5335,
+        -7.129454
+      ]
+    },
+    {
+      "bay": "E",
+      "cell": "E-04-02",
+      "nativeFixture": "Act1_E_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.519122,
+        0.5335,
+        -7.127809
+      ]
+    },
+    {
+      "bay": "F",
+      "cell": "F-01-05",
+      "nativeFixture": "Act1_F_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.829166,
+        0.5335,
+        -7.145922
+      ]
+    },
+    {
+      "bay": "F",
+      "cell": "F-02-05",
+      "nativeFixture": "Act1_F_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.813266,
+        0.5335,
+        -7.12768
+      ]
+    },
+    {
+      "bay": "F",
+      "cell": "F-02-06",
+      "nativeFixture": "Act1_F_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        4.916615,
+        0.5335,
+        -7.128565
+      ]
+    },
+    {
+      "bay": "G",
+      "cell": "G-03-06",
+      "nativeFixture": "Act1_G_Frame",
+      "appliedDropRangeM": [
+        0.2785,
+        0.2785
+      ],
+      "exactCrossingDropM": 0.2785,
+      "pointAtCrossingM": [
+        5.13921,
+        0.5565,
+        -7.137987
+      ]
+    },
+    {
+      "bay": "H",
+      "cell": "H-01-04",
+      "nativeFixture": "Act1_H_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        5.473104,
+        0.5335,
+        -7.157
+      ]
+    },
+    {
+      "bay": "H",
+      "cell": "H-02-03",
+      "nativeFixture": "Act1_H_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        5.457204,
+        0.5335,
+        -7.12919
+      ]
+    },
+    {
+      "bay": "H",
+      "cell": "H-02-05",
+      "nativeFixture": "Act1_H_Frame",
+      "appliedDropRangeM": [
+        0.3015,
+        0.3015
+      ],
+      "exactCrossingDropM": 0.3015,
+      "pointAtCrossingM": [
+        5.536702,
+        0.5335,
+        -7.127638
+      ]
+    }
+  ]
+}

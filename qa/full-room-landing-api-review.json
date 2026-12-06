@@ -1,0 +1,62 @@
+{
+  "scope": "Two project-billed Agents API design review sessions. The reviews informed the exact local checks. They are analytical inputs.",
+  "ratesUsdPerMillionTokens": {
+    "input": 2,
+    "output": 10,
+    "cachedInput": 0.1
+  },
+  "rateSource": "https://developers.openai.com/api/docs/pricing",
+  "verifiedChargeUsd": null,
+  "reviews": [
+    {
+      "role": "geometry",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "http_status": 201,
+      "request_id": "req_d9429b150b244cad882e3922abe33de4",
+      "final_event": "agent.session.turn.completed",
+      "completed": true,
+      "turn_id": "turn_0351190a17a41abd806b14fbb599fc8192a03513f48d69d7aa",
+      "usage": null,
+      "review": "The tender fits the **nominal** basin and lane dimensions. The tightest calculated stern gap is **0.6 mm**, and the supplied information leaves continuous clearance, the required piece drops, and physical operation unverified. \n\n1. **Verify the start and berth against the observed shore.** The 0.56 scale gives **190.4 × 61.6 mm**. The stated frontage gives **231–246 mm** of basin run and **0.6–35.6 mm** of stern gap with the specified bow gaps. A centered, aligned tender has **127.7 mm** nominal clearance per side in a 317 mm lane. If penetration is measured at the bow, the minimum travel is **115.2–135.2 mm**, with \\(z_\\mathrm{bow}\\le z_\\mathrm{shore}-0.0952\\) m.\n\n2. **Check the continuous hull and board sweep against the full room.** For the eight-part hull \\(H\\), board solid \\(B(t)\\) in room coordinates, and clearance allowance \\(M\\), use \\(S=\\left[\\bigcup_t((R(t)H+p(t))\\cup B(t))\\right]\\oplus M\\). At fixed orientation, the hull sweep is its start solid Minkowski-summed with the travel segment along −Z. Require \\(S\\) to clear the fixed coast, bed, lips, and all unchanged pieces, including the seven other bays. The nominal water depth is **86 mm**, which must accommodate draft plus bed clearance.\n\n3. **Solve the drop for each interfering piece.** At each shared horizontal coordinate \\(q=(x,z)\\), let \\(P_{i,q}\\) and \\(S_q\\) be the piece’s zero-stroke and sweep Y-coordinate sets. The exact forbidden downward drops are \\(\\bigcup_q\\{a-b:a\\in P_{i,q},\\,b\\in S_q\\}\\). To park below the padded sweep, require \\(D_i>\\sup_q(\\max P_{i,q}-\\min S_q)\\). The existing stroke is **115 mm**. Extra travel below the normal low stop is \\(\\max(0,D_i-0.050)\\) m. A movable point at Y = 1.250 would still be at **1.200 m** after the normal drop and would need **390 mm** just to reach water level. The local sweep underside determines its actual clearance requirement.\n\n4. **Verify pocket clearance over the entire stroke.** Check each piece’s full solid through the mouth and past the walls, floor, guides, and moving neighbors. For a flat pocket floor at \\(y_f\\), require \\(D_i\\le\\min_y P_i-y_f-c_f\\), with floor clearance \\(c_f\\). Confirm that the same drop clears the sweep. Pieces must reach their landing stops before entry and stay down until the hull and board clear their return path.\n\n5. **Run the installed launch, landing, and reset at the worst permitted alignment and load.** Measure the minimum hull and board gaps and verify repeatable pocket motion without contact or stalls. The **0.6 mm** nominal stern gap can be consumed by build tolerances or trim. Board deflection, guide play, and pocket binding remain physical risks even if the modeled parked positions clear.",
+      "sessionUsage": {
+        "input_tokens": 57131,
+        "input_tokens_details": {
+          "cached_tokens": 33685
+        },
+        "output_tokens": 2647,
+        "output_tokens_details": {
+          "reasoning_tokens": 396
+        },
+        "total_tokens": 59778
+      },
+      "estimatedStandardModelCostUsd": 0.0767305
+    },
+    {
+      "role": "show",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "http_status": 201,
+      "request_id": "req_4fd3682ccc7441a086ec03d30de84d1d",
+      "final_event": "agent.session.turn.completed",
+      "completed": true,
+      "turn_id": "turn_0ac766eaa0c32897806b14fbb5c0d8819f9f7c3e5d536c9908",
+      "usage": null,
+      "review": "Proposed regression assertions; analytical review only, with no execution or physical proof supplied:\n\n1. One live full-room renderer contains eight bays, each with 100 independently addressable vertical pieces (800 total). Every node has a stable logical LED ID; all pieces equal exact zero at rest/reset.\n\n2. Sample Cue F boundaries and adjacent instants from 66–95 seconds. Lowering precedes hull advance; advance stays blocked until geometric clearance, including a deliberately uncleared case.\n\n3. Verify board deployment 74–76, unchanged deployed hold 76–83, retraction 83–85, hull return 85–91, and restoration 91–95. Hull return requires completed retraction; restoration ends at exact zero.\n\n4. Direct seeks, reverse seeks, replay, and different frame steps produce identical states at identical timestamps through the shared sampler, without accumulated drift.\n\n5. Manual approach/hold/reverse/reset use the shared sampler. Hold freezes mechanism state, reverse retraces it, and reset restores zero. Test each during Cue F against explicitly defined manual/show ownership.\n\n6. Preserve the original front asset. Bay E water-entry remains separate at 98–118, including direct seeks and replay after Cue F/reset.\n\n7. Browser orbit remains stable during cues/manual actions. Ceiling selection affects only the selected bay mesh, preserving other bays and LED IDs.\n\nHighest regression risks: clearance versus deployment timing; 76/83/85/91/95 transitions; manual/show ownership; reset before Bay E; and orbit gestures triggering selection. Clearance geometry and control precedence need explicit expected results.",
+      "sessionUsage": {
+        "input_tokens": 37264,
+        "input_tokens_details": {
+          "cached_tokens": 18500
+        },
+        "output_tokens": 980,
+        "output_tokens_details": {
+          "reasoning_tokens": 68
+        },
+        "total_tokens": 38244
+      },
+      "estimatedStandardModelCostUsd": 0.049178
+    }
+  ],
+  "estimatedStandardModelCostUsd": 0.1259085,
+  "billingScope": "Standard model token-rate estimate from the post-turn session token counts. The receipt has no invoice or separate sandbox charge."
+}
