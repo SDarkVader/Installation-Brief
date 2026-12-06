@@ -24,8 +24,8 @@ The application could use the room and Boat Landing as demo material. A delivery
 ## Open the review
 
 - In the owner-only room, select **Boat Landing**, choose a bay, then use **View landing** and **Approach**. Controls stay next to the same room you can walk, orbit and zoom. [Full room](https://ant-021-complete-room.tawnyzinnia4.chatgpt.site)
-- The full Act 1 verification uses runtime `f60f996` and runs 00:00–03:04 at 1×. [Exact Act 1 review and acceptance results](qa/ACT1-INTEGRATED-REVIEW.md)
-- The separate 38.4-second coast animation uses 3× illustrative travel and condensed timing. [Blendstra versions and export details](blender/act1-blendstra/README.md)
+- Watch the landing from intact ice to berth, or select any of the eight 29-second clips in the private model. [Browser recording](qa/full-room-landing-browser/bay-f-continuous-landing.mp4) · [Blendstra clips and verification](qa/FULL-ROOM-LANDING.md)
+- Earlier Act 1 evidence covers 00:00–03:04 at 1× on runtime `f60f996`. [Act 1 acceptance results](qa/ACT1-INTEGRATED-REVIEW.md)
 
 The VTX-style console uses compact system fonts, graphite panels and lime highlights. Drag the divider on a phone or PC to give the scene or controls more room. With the divider focused, use the left and right arrow keys. Longer panels scroll within the rail while you watch the scene. [Room controls on phone](qa/room-side-splitter/phone-390-default-room.png)
 
@@ -45,7 +45,7 @@ The earlier three-piece, isolated viewer remains available as a recorded compari
 
 ## The full room
 
-![Full-room visitor view with the rear archive panorama, articulated coast and room controls at 01:06 in Act 1](qa/act1-vessel-in-room/show-66.jpg)
+![Full-room visitor view with the rear archive panorama, Bay F at berth and the Boat Landing controls](qa/full-room-landing-browser/bay-f-continuous-landing-berthed.jpg)
 
 The full room shows eight archive zones, the fitted coast and eight scored ice scenes. Each bay has 100 independently addressable ice pieces. Visitors can walk the room, choose records, and tune the lighting, spatial sound and automation. The approved front film runs with the room show on the 30 fps clock. [Full-room cues and timing](qa/ACT1-INTEGRATED-CUES.md)
 

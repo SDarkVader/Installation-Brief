@@ -22,4 +22,8 @@ Per-node power, colour and level use the same address as per-piece sound. A rend
 
 The private Blendstra cutaway contains eight 29-second clips sampled from the same controller and 800 named ice meshes. Its private full-shell GLB companion retains the enclosed room. The browser remains the reference for interactive control, film and sound. [Private Blendstra review](https://blendstra.com/studio?workspace=wsp_816786f2f8ced68922a0d7b529616880cf8b6f22&project=02c6b8ba-3cc8-44cb-bfd1-7a80c6f4cb1e&version=95165f98-0aa2-4a75-9a7e-3f7cee36d721) · [Clip and source checksums](full-room-landing-blendstra/export-receipt.json) · [Bay F berth in room context](full-room-landing-blendstra/bay-f-room.png)
 
+[Browser receipt](full-room-landing-browser/receipt.json) records Bay F in desktop Chromium and Bay B with emulated phone touch. The continuous desktop recording has 18 native frames from the software renderer, with capture gaps up to 5.57 seconds. Physical handset performance remains untested. [Bay F crossing](full-room-landing-browser/bay-f-continuous-landing.mp4) · [Bay B phone view](full-room-landing-browser/bay-b-touch-room.jpg)
+
+Site version 6 serves the complete room from the owner-only root. All 33 authenticated route checks matched the uploaded bytes. All four signed-out checks returned 401. [Open the room](https://ant-021-complete-room.tawnyzinnia4.chatgpt.site) · [Site receipt](full-room-landing-site.json)
+
 [Proposal pricing](FULL-ROOM-LANDING-PRICING.md) · [API review and usage receipt](full-room-landing-api-review.json)
