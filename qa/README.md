@@ -1,5 +1,7 @@
 # Review evidence
 
+[Current complete-room walkthrough, screenshots and subsystem evidence](COMPLETE-ENVIRONMENT.md).
+
 [Review and release history](../CHANGELOG.md) puts the room builds, failed and passing captures, Blendstra previews, and Site releases in UTC order. [Integrated Act 1 evidence](ACT1-INTEGRATED-REVIEW.md) identifies the runtime under each test. [Boat Landing verification](../blender/act1-blendstra/shallow-bay-review/README.md) covers the separate interactive bay.
 
 ## Automated regression
