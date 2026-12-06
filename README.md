@@ -1,6 +1,47 @@
 # ANT-021 R0.8 · A Place in Time
 
-**A Place in Time** is an independent Antarctic installation study being developed for a possible submission to the UK Antarctic Heritage Trust (UKAHT).
+**A Place in Time** is a walkable Antarctic installation concept developed for a possible submission to the UK Antarctic Heritage Trust. In the illustrative 8 m × 8 m room, visitors move from the side entrance to an oak archive island and explore a shared Antarctic coast through expedition records, film, moving ice, light and spatial sound.
+
+![Interior of the enclosed R0.8 room, with ceiling, carved walls, oak island and rear panorama](dist/renders/04_room_hero_wide_view.png)
+
+*Enclosed-room design render. The current interactive visitor view below shows the integrated coast and controls.*
+
+[Open the owner-only room](https://ant-021-complete-room.tawnyzinnia4.chatgpt.site) · [Environment and interaction development](qa/COMPLETE-ENVIRONMENT.md)
+
+## The show
+
+The shared 20-minute show is the organising experience. **Orientation** establishes the coastline and brings up the ambient sound. In **Exploration**, different people can open records at the oak stations while the same horizon and room score continue. **Interconnection** brings footage, moving relief, the Perspex waterline and sound into shared cues. **Reflection** shifts the room toward warmer archive light. Across the four phases, eight scored ice scenes make the physical coast part of what the surrounding pictures and sound tell visitors.
+
+[Act 1 timing and transitions](qa/ACT1-INTEGRATED-CUES.md) · [Recorded Act 1, 3:04](https://github.com/SDarkVader/Installation-Brief/blob/8bf3ec1c2e5e173811c2209ed563ecce8eb8ba0e/qa/act1-live-f60f9965/ANT-021_Act1_Live.mp4) · [Eight scored ice scenes](qa/ACTUATOR-TESTS.md)
+
+The Act 1 recording documents the integrated show rehearsal. The live room includes the later eight-bay landing revision.
+
+## The visitor experience
+
+![Current interactive room viewed from the visitor camera](qa/full-room-visuals/visitor-room.jpg)
+
+- **Arrive and explore.** Follow the side entrance around to the central oak island. From there, walk among the archive stations and choose standing, seated or child eye height. The rear panorama carries a continuous coastline, with a sharp peak in Bay E used as a landmark between the picture and tactile relief.
+- **Read the archive together.** The eight A–H zones let visitors choose expedition photographs, scientific observations and film locally while the shared room sequence continues. Timed captions sit above the landscape. The front film keeps its approved mapping. Local video files can be selected from the console. [Records and credits](dist/trust-show-records.js) · [Show cues](qa/ACT1-INTEGRATED-CUES.md)
+- **Watch the coast respond.** Eight scored scenes drive the vertical movement of 800 irregular ice pieces. In Boat Landing, a single tender approaches an intact face. The selected bay's 100 pieces lower to make space for the hull and board, then return as the tender withdraws. Bay F is the scored landing, and all bays are selectable. [Motion maths and tests](qa/ACTUATOR-TESTS.md) · [Current landing and animation proof](qa/FULL-ROOM-LANDING.md)
+- **See and hear the room change.** Carved ice faces use concealed lighting to carry a diffuse white rim through cool blue toward a dark throat. The Perspex relief shows a changing waterline using clear, clouded white and blue finishes. The room console controls water, wall and room lighting, and independent colour and level on each ice piece. Positional audio from the library can be assigned to one piece or a whole bay. Lighting and sound runs can be recorded, edited, replayed and exported on the shared 30 fps clock. [Console and controls](qa/ROOM-CONSOLE.md) · [Lighting output and physical loop](qa/ROOM-CONTROL-PHYSICAL-LOOP.md)
+
+| Current oak archive island | West ice recess study |
+| --- | --- |
+| ![Central oak island and archive display](qa/full-room-visuals/archive-island.jpg) | ![Visitor-height view of the West carved ice fissure](qa/act1-final-wall/west-3811-visitor-oblique.jpg) |
+| **Perspex high-water study** | **Articulated coast study** |
+| ![Perspex water wall in the room](qa/room-water/west-water-high.jpg) | ![Close view of the irregular ice relief](qa/previous-room-mainline/ice-oblique-f3991.png) |
+
+[Guided arrival study](qa/act1-final-arrival/guided-arrival.mp4) · [Current full-room landing recording](qa/full-room-landing-browser/bay-f-continuous-landing.mp4) · [Eight private Blendstra animations](qa/FULL-ROOM-LANDING.md#animation-and-screenshots)
+
+## More views of the enclosed installation
+
+These R0.8 design studies show separate areas of the enclosure and the route between them.
+
+| East and West oak stations | East carved-ice wall |
+| --- | --- |
+| ![East and West archive stations inside the enclosure](dist/renders/04_wooden_stations_east_west.png) | ![Interior view of the East E01 carved-ice wall](dist/renders/02_east_E01_carved_wall.png) |
+| **Entrance and turn** | **Coast from the visitor side** |
+| ![Plan of the entrance, turn and first view](dist/renders/01_entrance_clearance_plan.png) | ![Oblique visitor view of the tactile coastline](dist/renders/03_articulation_oblique_visitor.png) |
 
 ## UK Antarctic Heritage Trust brief
 
@@ -10,82 +51,12 @@ The commission covers co-design with Trust staff, a design and delivery plan cov
 
 The Trust asks for a quote covering costs, deliverables, timing, working arrangements and licensing terms, a demo or portfolio link, and a short cover letter. The application deadline is **17:00 GMT on 18 December 2026**, and the quote must remain valid for at least 30 days from that deadline. Proposed AI use on the commission requires agreement from the UKAHT project lead. [Official UKAHT brief and application](https://careers.ukaht.org/jobs/8775986-creative-coder-freelancer/0ce9648d-1095-48b9-8d42-14ee78cd7acc)
 
-## Development of a possible submission
+## Development and delivery
 
-The proposal is to let visitors explore one shared Antarctic coast through expedition photographs, scientific observations and contemporary footage. As different people look at different records, the surrounding film, moving ice relief, light and spatial sound connect their choices to the same landscape.
+Early R0.1–R0.4 studies established circulation and sightlines. R0.5–R0.6 brought the walkable room, local archive choices and shared 20-minute score together. R0.7–R0.8 fitted the continuous coast, 800-piece relief, carved lighting recesses and Perspex water study. The current revision integrates the eight selectable landings into that environment and verifies the digital fit and cue timing. [Chronological development](CHANGELOG.md) · [Integrated Act 1 evidence](qa/ACT1-INTEGRATED-REVIEW.md)
 
-1. **Spatial study, R0.1–R0.4.** The early studies tested circulation and sightlines around an archive island in an illustrative 8 m × 8 m room. The fitted coastline and continuous curved picture gave the room a common horizon. [Project data and source models](https://app.notion.com/p/42c59e49d35c81099df6e76b234ea644)
-2. **Interactive room, R0.5–R0.6.** The walkable browser room and editable Blender scene brought together credited archive records, local visitor choices and a shared 20-minute show. Visitors could open records independently while the shared sequence continued. [R0.6 integrated candidate](https://app.notion.com/p/42c59e49d35c8182a575c9ea16ea8b56)
-3. **Living Coast and Act 1, R0.7–R0.8.** Eight archive zones were fitted into a single coast with independently moving ice, concealed wall lighting and a Perspex waterline study. The 184-second Act 1 capture recorded the synchronized panorama and three staged ice entries, with all eight archive contributions available through the handoff to Exploration. [Living Coast development](https://app.notion.com/p/42d59e49d35c819db172e90e8615b242) · [Integrated Act 1 evidence](qa/ACT1-INTEGRATED-REVIEW.md)
-4. **Boat Landing in the room.** The tender starts centred on an intact coast. Its path crosses the original ice face as all 100 pieces in the selected bay lower. The board reaches the berth, and Back away returns the coast to rest. All eight bays are selectable. Bay 6 (F) is the scored Act 1 landing. [Landing design and verification](qa/FULL-ROOM-LANDING.md) · [Development and release history](CHANGELOG.md)
+The concept uses AI-assisted development. The software scope is costed separately from fabrication. Venue fit, installed lighting and sound, loaded motion and guarding require physical verification. [Installation brief](INSTALLATION_BRIEF.md) · [Pricing](qa/FULL-ROOM-LANDING-PRICING.md) · [Bench checks](qa/ACT1-FINAL-BENCH.md)
 
-The application could use the room and Boat Landing as demo material. A delivery plan would set out the 15–20 minute experience, the media and permissions to agree with the Trust, and how to test the interaction and access needs with visitors in a room. The online preview is owner-only, and the recordings and screenshots provide review material. The concept work used AI assistance. Venue fit, physical actuation, lighting and installed sound still need verification. [Archive credit and rights ledger](dist/trust-show-records.js) · [Remaining physical checks](qa/ACT1-FINAL-BENCH.md)
+## Run and verify
 
-## Open the review
-
-- In the owner-only room, select **Boat Landing**, choose a bay, then use **View landing** and **Approach**. Controls stay next to the same room you can walk, orbit and zoom. [Full room](https://ant-021-complete-room.tawnyzinnia4.chatgpt.site)
-- Watch the landing from intact ice to berth, or select any of the eight 29-second clips in the private model. [Browser recording](qa/full-room-landing-browser/bay-f-continuous-landing.mp4) · [Blendstra clips and verification](qa/FULL-ROOM-LANDING.md)
-- Earlier Act 1 evidence covers 00:00–03:04 at 1× on runtime `f60f996`. [Act 1 acceptance results](qa/ACT1-INTEGRATED-REVIEW.md)
-
-The VTX-style console uses compact system fonts, graphite panels and lime highlights. Drag the divider on a phone or PC to give the scene or controls more room. With the divider focused, use the left and right arrow keys. Longer panels scroll within the rail while you watch the scene. [Room controls on phone](qa/room-side-splitter/phone-390-default-room.png)
-
-## Boat Landing in motion
-
-![Bay F browser capture showing the tender approach, the ice lowering and the board extending](qa/full-room-landing-browser/bay-f-landing-preview.gif)
-
-The preview plays the desktop capture at 2× speed. The recorded cue starts against intact ice and ends at berth. The Blendstra review includes all eight bays and their return to rest. [Full browser recording](qa/full-room-landing-browser/bay-f-continuous-landing.mp4) · [Eight Blendstra clips](qa/FULL-ROOM-LANDING.md#animation-and-screenshots)
-
-| Bay F at the start | Bay B on a phone-sized browser |
-| --- | --- |
-| ![Centred tender facing intact ice in the room](qa/full-room-landing-browser/bay-f-continuous-landing-start.jpg) | ![Landscape phone layout with room and landing controls side by side](qa/full-room-landing-browser/bay-b-touch-room.jpg) |
-
-## Earlier shallow-bay study
-
-**Sheltered passage** and **Strong wake** use the same tender route with different ice, brash and water responses. An amber LED marks the landing. The rig panel exposes positional sound and landing light controls.
-
-![The tender outside the display opening with the three shoreline pieces raised](blender/act1-blendstra/shallow-bay-review/viewer/evidence/boat-landing-entry-far.png)
-
-*Before entry. The three shoreline pieces stand high and the tender is outside the threshold.*
-
-![The tender fully inside the display at the lowered ice shelf, with the board extended and the amber LED lit](blender/act1-blendstra/shallow-bay-review/viewer/evidence/boat-landing-entry-arrival.png)
-
-*At berth. The hull has cleared the threshold, the local ice has lowered, and the entry LED marks the landing.* [Phone view with the sound and lighting controls](blender/act1-blendstra/shallow-bay-review/viewer/evidence/boat-landing-phone-rig.png)
-
-The earlier three-piece, isolated viewer remains available as a recorded comparison. Its stereo proof ends with a separately captured docked view. [Earlier crossing and sound proof](blender/act1-blendstra/shallow-bay-review/viewer/evidence/boat-landing-proof.mp4) · [Earlier viewer and presets](blender/act1-blendstra/shallow-bay-review/viewer/README.md)
-
-## The full room
-
-![Full-room visitor view with the rear archive panorama, Bay F at berth and the Boat Landing controls](qa/full-room-landing-browser/bay-f-continuous-landing-berthed.jpg)
-
-The full room shows eight archive zones, the fitted coast and eight scored ice scenes. Each bay has 100 independently addressable ice pieces. Visitors can walk the room, choose records, and tune the lighting, spatial sound and automation. The approved front film runs with the room show on the 30 fps clock. [Full-room cues and timing](qa/ACT1-INTEGRATED-CUES.md)
-
-## Sound and light assignments
-
-In **Full room → Ice**, choose a bay and piece, then select a clip under **Sound**. Use **Preview** to hear it from that position, or **Apply to bay** to assign it to that bay’s 100 pieces. Individual assignments can be adjusted afterward. The sound plays as the assigned piece starts moving. Enable headphone sound before previewing.
-
-Select **Light this node** from the same Ice control, or choose **Ice node** on the Lighting desk and enter its address. Each of the 800 addresses has its own power, colour and level. The bay controls remain available for grouped lighting.
-
-## Repository baseline
-
-PR #4 records the eight-bay landing in the full room. PR #3 records the earlier Act 1 integration and shallow-bay study. The alongshore model and pre-integration `main` are available on archive branches, and the Site has its own version history. [Chronological review and release history](CHANGELOG.md) · [Full-room landing PR #4](https://github.com/SDarkVader/Installation-Brief/pull/4) · [Act 1 PR #3](https://github.com/SDarkVader/Installation-Brief/pull/3)
-
-## Open the room offline
-
-Run `node server.mjs` from this folder, then open `http://127.0.0.1:4174/`. The room, film and controls are bundled locally. The walkthrough needs a WebGL2 browser and uses the graphics hardware when available. [Room console and verification](qa/ROOM-CONSOLE.md)
-
-- **View** opens the entrance route, visitor viewpoints and walking controls.
-- **Ice** shows the whole relief from above or at an angle. A–H contain 800 irregular pieces with independent vertical motion and colour.
-- **Water / LEDs** controls the Perspex waterline and the fitted room fixtures. ICE-A through ICE-H let the operator tune the ice washes in each show phase.
-- **Films & archive** shows sourced records on the rear picture, selects local video files and restores the approved front film. One bay can change without resetting another.
-- **Sound** controls ambience and local positional sources.
-- **Automation** records, edits and replays lighting and sound cues on the same 30 fps show clock. Saved runs can be exported as JSON.
-
-## Source and proof
-
-- [Internal installation brief](INSTALLATION_BRIEF.md) records the geometry, visitor experience, cue timings and acceptance evidence still owed.
-- [Commission and fabrication pricing](qa/FULL-ROOM-LANDING-PRICING.md) separates the £5,000 illustrative software scope from bench and installation costs.
-- [Browser source](dist/) contains the room app, controls, media, model pieces, vendor code and asset attribution. The two model parts join to the exact Antigravity GLB. The approved 32.6-second film keeps its original bytes and mapping.
-- The frozen Antigravity room and the integrated editable file are separate Blender 5.2.3 models. The integrated file has 1,412 objects, including all 800 named ice meshes. [Frozen native source](blender/ANT-021_R0.8_AGY_Review_v01.blend) · [Integrated editable scene](https://github.com/SDarkVader/Installation-Brief/blob/dd3ecade5f672cacc9896bb7ad847a7b489fb44d/blender/ANT-021_Act1_Integrated_Editable.blend)
-- [Boat Landing](blender/act1-blendstra/shallow-bay-review/README.md) describes the isolated shallow-bay scene, its deterministic conditions, and how to run and verify it offline.
-- [Test evidence](qa/README.md) identifies the scope and revision of each receipt. The Act 1 report records the same-candidate playback, measured arrival, matched walls, phone-sized controls and remaining physical checks.
-- [Regression suite](qa/README.md#automated-regression) runs on pull requests and pushes to `main`. Run the same suite locally with `node qa/run-regressions.mjs` on Node 24.
+Run `node server.mjs` and open `http://127.0.0.1:4174/` in a WebGL2 browser. The resizable control rail keeps the scene visible while editing on desktop and phone. Use `node qa/run-regressions.mjs` on Node 24 for the reproducible checks. [Browser source and assets](dist/) · [Test evidence](qa/README.md)
