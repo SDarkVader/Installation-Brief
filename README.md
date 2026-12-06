@@ -29,6 +29,16 @@ The application could use the room and Boat Landing as demo material. A delivery
 
 The VTX-style console uses compact system fonts, graphite panels and lime highlights. Drag the divider on a phone or PC to give the scene or controls more room. With the divider focused, use the left and right arrow keys. Longer panels scroll within the rail while you watch the scene. [Room controls on phone](qa/room-side-splitter/phone-390-default-room.png)
 
+## Boat Landing in motion
+
+![Bay F browser capture showing the tender approach, the ice lowering and the board extending](qa/full-room-landing-browser/bay-f-landing-preview.gif)
+
+The preview plays the desktop capture at 2× speed. The recorded cue starts against intact ice and ends at berth. The Blendstra review includes all eight bays and their return to rest. [Full browser recording](qa/full-room-landing-browser/bay-f-continuous-landing.mp4) · [Eight Blendstra clips](qa/FULL-ROOM-LANDING.md#animation-and-screenshots)
+
+| Bay F at the start | Bay B on a phone-sized browser |
+| --- | --- |
+| ![Centred tender facing intact ice in the room](qa/full-room-landing-browser/bay-f-continuous-landing-start.jpg) | ![Landscape phone layout with room and landing controls side by side](qa/full-room-landing-browser/bay-b-touch-room.jpg) |
+
 ## Earlier shallow-bay study
 
 **Sheltered passage** and **Strong wake** use the same tender route with different ice, brash and water responses. An amber LED marks the landing. The rig panel exposes positional sound and landing light controls.

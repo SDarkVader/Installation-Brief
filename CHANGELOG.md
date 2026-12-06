@@ -36,3 +36,5 @@ The GitHub code review is tracked in [PR #3](https://github.com/SDarkVader/Insta
 The in-room landing replaces the alongshore vessel cue in Act 1 and the standalone landing at the private Site entry. A single centred tender lands in any of eight bays, lowering all 100 pieces of the chosen bay and restoring the intact coast behind it. The separate three-piece browser study remains archived. At 06:23 UTC, eight 29-second in-room landing clips were saved in a private Blendstra cutaway with a full-shell companion. [Landing design and verification](qa/FULL-ROOM-LANDING.md)
 
 At 06:26 UTC, the owner-only Site v6 was published from `38a8813`. The readback matched 33 authenticated routes and confirmed sign-in protection on four routes. Desktop Bay F and emulated phone Bay B recorded the final geometry. [Site v6 receipt](qa/full-room-landing-site.json) · [Browser evidence](qa/full-room-landing-browser/README.md)
+
+The development docs now include the intact start, berthed end state, phone layout and the full-room cutaway. The README embeds a short looping preview of the recorded landing. [Visual evidence](qa/FULL-ROOM-LANDING.md#animation-and-screenshots)
