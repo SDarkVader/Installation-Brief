@@ -17,7 +17,8 @@
   min-width: 0;
 }
 
-.room-lighting-field select {
+.room-lighting-field select,
+.room-lighting-field input[type='text'] {
   width: 100%;
   min-width: 0;
   min-height: 30px;
@@ -27,6 +28,11 @@
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
 }
+
+.room-lighting-address { grid-column: 1 / -1; }
+.room-lighting-address[hidden] { display: none; }
+.room-lighting-address input { font-variant-numeric: tabular-nums; }
+.room-lighting-address input[aria-invalid='true'] { border-color: #ff967c; }
 
 .room-lighting-field input[type='range'] {
   width: 100%;

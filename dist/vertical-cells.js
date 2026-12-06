@@ -413,22 +413,23 @@ function iceCellMaterial(source, seamStrength, bayLight) {
   material.onBeforeCompile=shader=>{
     shader.uniforms.iceSeamStrength=seamStrength;
     shader.uniforms.iceBayLight=bayLight;
-    shader.vertexShader='attribute vec3 aCellGlow; attribute float aFractureDistance; varying vec3 vCellGlow; varying float vFractureDistance;\n'+shader.vertexShader
-      .replace('#include <begin_vertex>','#include <begin_vertex>\nvCellGlow=aCellGlow; vFractureDistance=aFractureDistance;');
-    shader.fragmentShader='varying vec3 vCellGlow; varying float vFractureDistance; uniform float iceSeamStrength; uniform vec3 iceBayLight;\n'+shader.fragmentShader
+    shader.vertexShader='attribute vec3 aCellGlow; attribute float aCellLightMask; attribute float aFractureDistance; varying vec3 vCellGlow; varying float vCellLightMask; varying float vFractureDistance;\n'+shader.vertexShader
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvCellGlow=aCellGlow; vCellLightMask=aCellLightMask; vFractureDistance=aFractureDistance;');
+    shader.fragmentShader='varying vec3 vCellGlow; varying float vCellLightMask; varying float vFractureDistance; uniform float iceSeamStrength; uniform vec3 iceBayLight;\n'+shader.fragmentShader
       .replace('#include <color_fragment>',`#include <color_fragment>
         float seamWidth=clamp(fwidth(vFractureDistance),0.00023,0.0011);
         float seam=1.0-smoothstep(seamWidth*0.2,0.00055+seamWidth,vFractureDistance);
         diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.38,0.62,0.74),seam*iceSeamStrength);`)
-      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance += vCellGlow + iceBayLight * (0.78 + 0.22 * abs(normal.y));');
+      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance += vCellGlow + iceBayLight * (1.0 - vCellLightMask) * (0.78 + 0.22 * abs(normal.y));');
   };
-  material.customProgramCacheKey=()=> 'AGY-fracture-ice-v2';
+  material.customProgramCacheKey=()=> 'AGY-fracture-ice-v3';
   return material;
 }
 
 /** Replace only the stationary cliff's render mesh with pieces cut from its source triangles. */
 export function connectAgyVerticalCells(THREE, root, {
   up=AGY_ICE_TRAVEL.up,down=AGY_ICE_TRAVEL.down,waterline=AGY_ICE_TRAVEL.waterline,waterEntryCaps=false,
+  landingLimits={},
 }={}) {
   const coast=root.getObjectByName(COAST_NAME);
   if (!coast?.isMesh || !coast.parent) throw Error(`Exact AGY source mesh ${COAST_NAME} is unavailable.`);
@@ -480,9 +481,12 @@ export function connectAgyVerticalCells(THREE, root, {
     const glow=new THREE.Float32BufferAttribute(new Float32Array(positions.length),3);
     glow.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('aCellGlow',glow);
+    const lightMask=new THREE.Float32BufferAttribute(new Float32Array(positions.length/3),1);
+    lightMask.setUsage(THREE.DynamicDrawUsage);
+    geometry.setAttribute('aCellLightMask',lightMask);
     geometry.setAttribute('aFractureDistance',new THREE.Float32BufferAttribute(seams,1));
     geometry.computeBoundingSphere();
-    geometry.boundingSphere.radius+=up+down;
+    geometry.boundingSphere.radius+=up+Math.max(down,...members.map(cell=>landingLimits[cell.id]??0));
     const bayLight={value:new THREE.Color(0)};
     const mesh=new THREE.Mesh(geometry,iceCellMaterial(coast.material,seamStrength,bayLight));
     mesh.name=`AGY ice · Bay ${bay}`;
@@ -490,7 +494,7 @@ export function connectAgyVerticalCells(THREE, root, {
     mesh.castShadow=coast.castShadow;
     mesh.receiveShadow=coast.receiveShadow;
     group.add(mesh);
-    const data={mesh,geometry,attr,glow,rest:attr.array.slice(),byVertex,bayLight,members};
+    const data={mesh,geometry,attr,glow,lightMask,rest:attr.array.slice(),byVertex,bayLight,members};
     bayMeshes.set(bay,data);
     for(const cell of members)cell.buffer=data;
   }
@@ -505,6 +509,8 @@ export function connectAgyVerticalCells(THREE, root, {
     .sub(new THREE.Vector3().applyMatrix4(inverse));
   const dirty=new Set();
   const activeOffsets=new Map();
+  const baseOffsets=new Map();
+  let landingOffsets=new Map();
   let held=null;
   let solo=null;
   function applyOffset(cell,offset){
@@ -520,24 +526,50 @@ export function connectAgyVerticalCells(THREE, root, {
   for (const cell of cells) {
     cell.fieldPosition=icePlanPosition(cell.planCenter,prepared.bounds);
   }
-  const controller=createVerticalCells({cells,up,down,applyOffset});
+  const controller=createVerticalCells({cells,up,down,applyOffset(cell,offset){
+    baseOffsets.set(cell.id,offset);
+    if (!landingOffsets.has(cell.id)) applyOffset(cell,offset);
+  }});
   function commit(){
     for(const attr of dirty) attr.needsUpdate=true;
     dirty.clear();
   }
-  function update(clock,cues,field){
-    if (!held) controller.update(clock,cues,field && (cell => field(...cell.fieldPosition)));
+  function update(clock,cues,field,requestedLanding){
+    if (!held) {
+      controller.update(clock,cues,field && (cell => field(...cell.fieldPosition)));
+      const next=new Map();
+      for (const [id,value] of requestedLanding ?? []) {
+        const limit=landingLimits[id];
+        if (byId.has(id) && Number.isFinite(value) && Number.isFinite(limit) && limit>0) {
+          next.set(id,Math.max(-limit,Math.min(0,value)));
+        }
+      }
+      for (const id of landingOffsets.keys()) {
+        if (!next.has(id)) {
+          const restored=baseOffsets.get(id)??0;
+          if (activeOffsets.get(id)!==restored) applyOffset(byId.get(id),restored);
+        }
+      }
+      for (const [id,value] of next) {
+        if ((activeOffsets.get(id)??0)!==value) applyOffset(byId.get(id),value);
+      }
+      landingOffsets=next;
+    }
     commit();
   }
   const lightColor=new THREE.Color();
   const cueLighting=new Map();
-  function setGlow(cell,color,intensity){
-    const {glow}=cell.buffer;
+  function setGlow(cell,color,intensity,maskBay=false){
+    const {glow,lightMask}=cell.buffer;
     if (color !== null && color !== undefined) lightColor.set(color).multiplyScalar(intensity);
     else lightColor.setRGB(0,0,0);
     const end=cell.first+cell.size;
-    for(let i=cell.first;i<end;i++) glow.setXYZ(i,lightColor.r,lightColor.g,lightColor.b);
+    for(let i=cell.first;i<end;i++) {
+      glow.setXYZ(i,lightColor.r,lightColor.g,lightColor.b);
+      lightMask.setX(i,maskBay ? 1 : 0);
+    }
     dirty.add(glow);
+    dirty.add(lightMask);
   }
   function setCueLights(choices){
     const next=new Map(choices.filter(state=>byId.has(state.id)).map(state=>[state.id,state]));
@@ -548,9 +580,9 @@ export function connectAgyVerticalCells(THREE, root, {
     }
     for(const [id,light] of next){
       const prior=cueLighting.get(id);
-      if(prior && prior.colour===light.colour && prior.intensity===light.intensity)continue;
+      if(prior && prior.colour===light.colour && prior.intensity===light.intensity && prior.maskBay===light.maskBay)continue;
       cueLighting.set(id,light);
-      if(held?.cell.id!==id)setGlow(byId.get(id),light.colour,light.intensity);
+      if(held?.cell.id!==id)setGlow(byId.get(id),light.colour,light.intensity,light.maskBay);
     }
     commit();
   }
@@ -563,12 +595,12 @@ export function connectAgyVerticalCells(THREE, root, {
     if (held && held.cell!==selected){
       applyOffset(held.cell,held.originalOffset);
       const programmed=cueLighting.get(held.cell.id);
-      setGlow(held.cell,programmed?.colour??null,programmed?.intensity??0);
+      setGlow(held.cell,programmed?.colour??null,programmed?.intensity??0,programmed?.maskBay);
       held=null;
     }
     if (selected){
       applyOffset(selected,Math.max(-down,Math.min(up,height)));
-      setGlow(selected,colour,Math.max(0,Math.min(2,intensity)));
+      setGlow(selected,colour,Math.max(0,Math.min(2,intensity)),Boolean(colour));
       held={cell:selected,originalOffset};
     }
     commit();

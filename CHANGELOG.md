@@ -30,3 +30,7 @@ All times are UTC on 5 December 2026. Playback times are capture-start times. Gi
 | 22:09:08 | Verified 34 signed-in routes against the v5 bundle, including all ten audio clips. Signed-out requests for both pages and the landing GLB returned 401. | [Site v5 readback](qa/boat-landing-rig-site.json) |
 
 The GitHub code review is tracked in [PR #3](https://github.com/SDarkVader/Installation-Brief/pull/3). Venue fit, physical actuator loading, optical diffusion, acoustic routing and guarding require their own verification. [Bench constraints and remaining checks](qa/ACT1-FINAL-BENCH.md)
+
+## 6 December 2026
+
+The in-room landing replaces the alongshore vessel cue in Act 1 and the standalone landing at the private Site entry. A single centred tender lands in any of eight bays, lowering all 100 pieces of the chosen bay and restoring the intact coast behind it. The separate three-piece browser study remains archived. At 06:23 UTC, eight 29-second in-room landing clips were saved in a private Blendstra cutaway with a full-shell companion. [Landing design and verification](qa/FULL-ROOM-LANDING.md)

@@ -23,6 +23,11 @@ const checks = [
   ['rear-sea-geometry', 'qa/verify-articulated-sea.mjs', receipt('rear-sea.json')],
   ['vessel-registration', 'qa/verify-act1-vessel.mjs', receipt('vessel.json')],
   ['boat-landing-geometry', 'blender/act1-blendstra/shallow-bay-review/verify-shallow-bay.mjs', '--bundled-only'],
+  ['full-room-landing-geometry', 'qa/build-boat-landing-layout.mjs', '--check'],
+  ['full-room-landing-controller', 'qa/verify-boat-landing-controller.mjs'],
+  ['full-room-landing-boarding', 'qa/verify-boat-landing-geometry.mjs', '--check'],
+  ['full-room-landing-pocket', 'qa/verify-boat-landing-pocket.mjs'],
+  ['individual-ice-leds', 'qa/verify-ice-node-lighting.mjs'],
   ['saved-automation', '--test', 'qa/verify-automation-runs.mjs'],
   ['lighting-patch-dry-run', 'qa/lighting-loop.mjs', '--self-test'],
 ];

@@ -9,7 +9,10 @@ import { ICE_SCENES, icePerformanceAt } from './ice-performance.js';
 import { createRoomLightingDesk } from './room-lighting-desk.js';
 import { createAutomationConsole } from './automation-console.js';
 import { createWestLightBalance } from './west-light-balance.js';
-import { ACT1_VESSEL_SCORE, createAct1Vessel } from './act1-vessel.js';
+import { createBoatLandingController, LANDING_SHOW, sampleBoatLanding } from './boat-landing.js';
+import { LANDING_LAYOUT } from './boat-landing-layout.js';
+import { fitLandingPocket } from './boat-landing-pocket.js';
+import { createBoatLandingVessel } from './boat-landing-vessel.js';
 import { ACT1_CALVING_CUES, ACT1_CALVING_START, act1CalvingAt } from './act1-calving.js';
 import { ACT1_WATER_CAP, act1WaterEntryAt } from './act1-water-entry.js';
 import { createLedControls } from './led-controls.js';
@@ -37,6 +40,12 @@ const coastDesk = new Map();
 let lastCoastMotion = { elapsed: null, visitorActive: false };
 let waterEntry = null;
 let previousSoundShowTime = null;
+const landing = createBoatLandingController();
+const landingLimits = Object.fromEntries(Object.values(LANDING_LAYOUT).flatMap(route=>Object.entries(route.drops)));
+let landingPose = null;
+let landingPanelOpened = false;
+let landingAvailable = false;
+let landingPocket = null;
 
 const MOODS = {
   glacial: { label: 'Glacial Blue', wallHex: 0x42b8ff, skyHex: 0x9cd4ff, groundHex: 0x0b1624, bgHex: 0x050a11, hemi: 1.05, wallMul: 1.0 },
@@ -83,6 +92,12 @@ const btnCueReset = document.getElementById('btn-cue-reset');
 const sliderCueFrame = document.getElementById('slider-cue-frame');
 
 const byId = id => document.getElementById(id);
+const landingBay = byId('landing-bay');
+const landingFocus = byId('landing-focus');
+const landingStatus = byId('landing-status');
+const landingButtons = Object.fromEntries(['approach','hold','reverse','reset'].map(name=>[name,byId('landing-'+name)]));
+for (const [index,bay] of BAY_LETTERS.entries()) landingBay.add(new Option(`Bay ${index+1} · ${bay}`,bay));
+landingBay.value = LANDING_SHOW.bay;
 const cellBay = byId('cell-bay');
 const cellPicker = byId('cell-select');
 const cellSoundPicker = byId('cell-sound');
@@ -131,7 +146,7 @@ const scene = new THREE.Scene();
 const planCamera = new THREE.OrthographicCamera(-1.65,1.65,.8,-.8,.01,20);
 planCamera.up.set(0,0,-1);
 const reviewSound = createReviewSound(byId('review-sound'));
-let roomRoot, ice, articulatedSea, wallWater, leds, captionRail, westBalance, act1Vessel, roomLighting, automation;
+let roomRoot, ice, articulatedSea, wallWater, leds, captionRail, westBalance, landingVessel, roomLighting, automation;
 let cellSounds;
 scene.background = new THREE.Color(MOODS.glacial.bgHex);
 
@@ -765,6 +780,7 @@ function updateShowTransport(forceFront = false, playMappedSounds = false) {
   if (state.followShow) {
     const coastStart = SHOW_COAST_CUE_STARTS.findLast(start => start <= seconds);
     state.cueFrame = coastStart === undefined ? CUE_FIRST : Math.min(CUE_LAST,CUE_FIRST + (seconds - coastStart) * 30);
+    tickLanding(0);
     applyArticulationState(playMappedSounds);
     syncApprovedFront(forceFront);
   }
@@ -826,6 +842,7 @@ function applyAutomationState(value) {
 }
 
 function startAutomationClock(frame) {
+  landing.reset();
   leaveIceInspection();
   state.scenePreview = null;
   state.cuePlaying = false;
@@ -863,27 +880,6 @@ function mountCaptionRail(root) {
   captionRail = {face,context,texture,text:null};
 }
 
-function warmVesselDraws() {
-  if (!act1Vessel?.status().available) return;
-  const camera = perspCamera.clone();
-  camera.position.set(4.47,1.6,-4.9);
-  camera.lookAt(4.47,1.12,-6.98);
-  // Compile prepares programs but the first clipped draw can also stall while
-  // the driver builds the draw state. Submit the actual poses behind loading.
-  try {
-    for (const second of [60.20,63.7,66,83.1]) {
-      act1Vessel.update(second);
-      scene.updateMatrixWorld(true);
-      renderer.render(scene,camera);
-    }
-    renderer.getContext().finish();
-  } finally {
-    act1Vessel.update(ACT1_VESSEL_SCORE.rear.berthSecond);
-    scene.updateMatrixWorld(true);
-    renderer.render(scene,activeCamera);
-  }
-}
-
 function updateCaptionRail(text) {
   if (!captionRail || captionRail.text === text) return;
   const {context,face,texture} = captionRail;
@@ -895,6 +891,62 @@ function updateCaptionRail(text) {
   context.fillText(text,face.width/2,face.height/2,face.width-48);
   texture.needsUpdate = true;
   captionRail.text = text;
+}
+
+const landingPhases = {
+  ready:'Intact ice · ready', 'lowering-ice':'Ice opening', approach:'Entering the ice',
+  'extend-board':'Board lowering', hold:'Berthed', 'retract-board':'Board lifting',
+  reverse:'Backing away', 'restore-ice':'Ice returning', rest:'Intact ice · ready',
+  blocked:'Show controls the ice', paused:'Holding position',
+};
+
+function tickLanding(dt) {
+  if (!landingVessel) return;
+  const showSeconds = state.followShow ? state.showTime : null;
+  const playingClip = state.scenePreview?.driven && !state.scenePreview.source.video.paused;
+  const occupied = state.showRunning || playingClip || state.cuePlaying
+    || state.isolated || state.iceOnly || Boolean(showSeconds !== null && act1WaterEntryAt(showSeconds));
+  landingPose = landing.update(dt,{showSeconds,locked:Boolean(occupied)});
+  const manual = state.loaded && landingAvailable && landingPose.available && !landingPose.showOwned;
+  landingBay.disabled = !manual || !['ready','rest'].includes(landingPose.phase);
+  landingFocus.disabled = !state.loaded || !landingAvailable;
+  landingButtons.approach.disabled = !manual || landingPose.moving || landingPose.board >= 1;
+  landingButtons.hold.disabled = !manual || !landingPose.moving;
+  landingButtons.reverse.disabled = !manual || ['ready','rest'].includes(landingPose.phase);
+  landingButtons.reset.disabled = !manual;
+  const message = landingPhases[landingPose.phase] ?? (occupied ? 'Show controls the ice' : 'Intact ice · ready');
+  if (landingStatus.textContent !== message) landingStatus.textContent = message;
+}
+
+function focusLanding() {
+  if (!state.loaded) return;
+  const route = LANDING_LAYOUT[landingPose?.showOwned ? landingPose.bay : landingBay.value];
+  if (!route) return;
+  const framing = 2*Math.atan(.25 / Math.max(.24,canvas.clientWidth / Math.max(1,canvas.clientHeight))) * 180/Math.PI;
+  CAMERA_PRESETS.landing = {label:'Boat Landing',pos:[route.x,state.eyeHeight,route.shoreZ+.81],
+    target:[route.x,.99,route.shoreZ-.016], fov:THREE.MathUtils.clamp(framing,47,92),ortho:false};
+  selectCameraPreset('landing');
+}
+
+function warmLandingDraws() {
+  if (!landingAvailable) return;
+  const bay = LANDING_SHOW.bay;
+  const route = LANDING_LAYOUT[bay];
+  const camera = perspCamera.clone();
+  camera.position.set(route.x,state.eyeHeight,route.shoreZ+.81);
+  camera.lookAt(route.x,.99,route.shoreZ-.016);
+  try {
+    for (const seconds of [5,10]) {
+      const pose = sampleBoatLanding(LANDING_LAYOUT,bay,seconds);
+      ice.update({elapsed:0,epoch:0},[],undefined,pose.offsets);
+      landingVessel.update(pose);
+      renderer.render(scene,camera);
+    }
+    renderer.getContext().finish();
+  } finally {
+    ice.update({elapsed:0,epoch:0},[]);
+    landingVessel.update({active:false});
+  }
 }
 
 function updateCoastMotion(now, force = false, playMappedSounds = false) {
@@ -916,24 +968,32 @@ function updateCoastMotion(now, force = false, playMappedSounds = false) {
         btnZoneEvent.classList.remove('on');
       }
     }
-    if (!state.isolated && age >= 0 && age < COAST_EVENT_LENGTH && zone.localEvent) {
+    if (!state.isolated && !(landingPose?.active && landingPose.bay===bay) &&
+        age >= 0 && age < COAST_EVENT_LENGTH && zone.localEvent) {
       visiting.push({ ...COAST_VISITOR_CUE, id: `visitor-${bay}`, target: bay, start: elapsed - age,
         height: COAST_BAY_TRAVEL[zone.index], pattern: zone.index % 2 ? 'shore' : 'fracture' });
     }
   }
+  const landingStamp = landingPose?.active ? `${landingPose.bay}:${landingPose.seconds}` : null;
   if (!force && elapsed === lastCoastMotion.elapsed &&
-      performanceTime === lastCoastMotion.performanceTime && !visiting.length && !lastCoastMotion.visitorActive) return;
+      performanceTime === lastCoastMotion.performanceTime && !visiting.length &&
+      !lastCoastMotion.visitorActive && landingStamp===lastCoastMotion.landingStamp) return;
   const cues = state.isolated ? [] : waterEntry ? waterEntry.cues : calving ? [...ACT1_CALVING_CUES, ...visiting] : visiting;
   const field = !state.isolated && !waterEntry && !calving && currentPerformance.active ? currentPerformance.offsetAt : undefined;
-  ice.update({ elapsed:waterEntry ? state.showTime : elapsed, epoch: 0 }, cues, field);
+  ice.update({ elapsed:waterEntry ? state.showTime : elapsed, epoch: 0 }, cues, field,
+    landingPose?.active ? landingPose.offsets : undefined);
   const driven = state.scenePreview?.driven && state.scenePreview.source.video;
   const clipAdvancing = driven && !driven.paused && !driven.seeking && performanceTime >= lastCoastMotion.performanceTime &&
     performanceTime - lastCoastMotion.performanceTime < 1;
-  const advancing = state.showRunning || state.cuePlaying || clipAdvancing || visiting.length > 0;
+  const advancing = state.showRunning || state.cuePlaying || clipAdvancing || visiting.length > 0 || landingPose?.moving;
   cellSounds?.sample({emit:playMappedSounds && state.loaded && !state.isolated && advancing});
-  const cueLights = waterEntry?.lights ?? calving?.lights ?? [];
+  const cueLights = [...(waterEntry?.lights ?? calving?.lights ?? [])];
+  for (const [id,offset] of landingPose?.offsets ?? []) {
+    const level = Math.min(1,-offset/landingLimits[id]);
+    if (level >0) cueLights.push({id,colour:'#87dfff',intensity:Math.round(level*16)/100});
+  }
   ice.setCueLights(roomLighting?.iceCueLights(cueLights) ?? cueLights);
-  lastCoastMotion = { elapsed, performanceTime, visitorActive: visiting.length > 0 };
+  lastCoastMotion = { elapsed, performanceTime, visitorActive: visiting.length > 0, landingStamp };
 
   for (const bay of BAY_LETTERS) {
     const zone = panoramaState.zones[bay];
@@ -979,12 +1039,14 @@ function applyArticulationState(playMappedSounds = false) {
   captionTc.textContent = `f=${stamp} · 30 fps`;
   sliderCueFrame.max = String(localCueEnd());
   sliderCueFrame.value = String(Math.round(state.cueFrame));
-  captionPhasePill.textContent = state.isolated ? 'INSPECT' : waterEntry ? 'BAY E' : `${chapter.index + 1} / 8`;
+  const hasLanding = landingPose?.active && (landingPose.showOwned || landingPose.phase!=='ready');
+  captionPhasePill.textContent = state.isolated ? 'INSPECT' : waterEntry ? 'BAY E' : hasLanding ? `BAY ${landingPose.bay}` : `${chapter.index + 1} / 8`;
   captionPhasePill.className = 'phase-pill ' + (state.isolated ? 'isolated' : 'intact');
-  captionText.textContent = state.isolated ? `${state.isolated} · Vertical travel` : waterEntry?.caption ?? chapter.title;
+  const landingCaption = hasLanding ? `Boat landing · ${landingPhases[landingPose.phase]}` : null;
+  captionText.textContent = state.isolated ? `${state.isolated} · Vertical travel` : waterEntry?.caption ?? landingCaption ?? chapter.title;
   byId('scene-archive-note').textContent = chapter.caption;
   const archiveRecord = state.selectedBay ? activeRecord(state.selectedBay) : null;
-  updateCaptionRail(waterEntry?.caption ?? (!state.isolated && (archiveRecord?.caption ?? panoramaState.beat?.caption) || chapter.title));
+  updateCaptionRail(waterEntry?.caption ?? landingCaption ?? (!state.isolated && (archiveRecord?.caption ?? panoramaState.beat?.caption) || chapter.title));
 
 }
 
@@ -999,6 +1061,11 @@ function openReviewTab(name) {
     panel.hidden = panel.dataset.reviewPanel !== name;
   }
   byId('control-rail').scrollTop = 0;
+  if (name==='landing' && !landingPanelOpened) {
+    landingPanelOpened = true;
+    landing.select(landingBay.value);
+    tickLanding(0);
+  }
 }
 
 function setIceOnly(value) {
@@ -1461,19 +1528,21 @@ async function loadSceneGlb() {
     }
 
     mountCaptionRail(root);
-    ice = connectAgyVerticalCells(THREE,root,{up:.065,down:.050,waterEntryCaps:true});
+    landingPocket = fitLandingPocket(THREE,{root,layout:LANDING_LAYOUT});
+    ice = connectAgyVerticalCells(THREE,root,{up:.065,down:.050,waterEntryCaps:true,landingLimits});
     scene.updateMatrixWorld(true);
     scene.attach(ice.group);
     cellSounds = createCellSoundMap({getPosition:id=>ice.focus(id)?.center,play:reviewSound.playCell});
     articulatedSea = connectArticulatedSea(THREE,root);
     wallWater = createWallWater(THREE,scene,{mounts:AGY_WATER_MOUNTS,wallRoot:root});
     westBalance = createWestLightBalance(THREE,root,sceneHandles.wallLights);
-    act1Vessel = createAct1Vessel(THREE,{root});
+    landingVessel = createBoatLandingVessel(THREE,{root,sea:articulatedSea});
+    landingAvailable = landingVessel.status().available;
     applyLightingState();
     leds = attachRoomLighting();
     applyLightingState();
     roomLighting = createRoomLightingDesk({container:byId('room-lighting-desk'),scene,roomRoot,
-      hemiLight,ambientLight,keyDirLight,wallWater,recessMaterials:sceneHandles.recessMaterials,
+      hemiLight,ambientLight,keyDirLight,wallWater,recessMaterials:sceneHandles.recessMaterials,iceAddresses:ice.addresses(BAY_LETTERS),
       onChange:()=>{ updateCoastMotion(performance.now(),true); automation?.recordChange(); }});
     automation = createAutomationConsole({container:byId('automation-console'),
       readState:readAutomationState,applyState:applyAutomationState,
@@ -1483,9 +1552,9 @@ async function loadSceneGlb() {
     updateWater(1);
     updateTrustBeat(0,0);
     await initPanoramaCompositor();
-    await act1Vessel.prepareShaders?.(renderer,perspCamera,scene);
-    warmVesselDraws();
+    warmLandingDraws();
     state.loaded = true;
+    tickLanding(0);
     applyArticulationState();
     loadingOverlay.classList.add('hidden');
     setStatus('ready', 'Room ready · ' + ice.addresses(BAY_LETTERS).length + ' ice nodes');
@@ -1715,7 +1784,6 @@ function renderPanoramaComposite(now) {
     ctx.drawImage(panoramaState.scratchCanvas, drawX, 0);
   }
 
-  act1Vessel?.drawRearPicture?.(ctx,compW,compH);
   tex.needsUpdate = true;
   panoramaState.needsRedraw = false;
   panoramaState.lastDrawMs = now;
@@ -1874,6 +1942,27 @@ sliderLightIntensity.addEventListener('input', () => {
 });
 
 document.querySelectorAll('[data-review-tab]').forEach(button => button.addEventListener('click', () => openReviewTab(button.dataset.reviewTab)));
+landingBay.addEventListener('change',()=>{
+  if (landing.select(landingBay.value)) {
+    tickLanding(0);
+    if (state.activePreset==='landing') focusLanding();
+    applyArticulationState();
+  }
+});
+landingFocus.addEventListener('click',focusLanding);
+for (const [action,button] of Object.entries(landingButtons)) {
+  button.addEventListener('click',()=>{
+    if (button.disabled) return;
+    landing[action]();
+    tickLanding(0);
+    applyArticulationState();
+  });
+}
+byId('cell-open-light').addEventListener('click',()=>{
+  if (!roomLighting || !cellPicker.value) return;
+  openReviewTab('light');
+  roomLighting.selectTarget(cellPicker.value);
+});
 document.querySelectorAll('[data-walk]').forEach(button => button.addEventListener('click', () => walkRoom(button.dataset.walk)));
 const walkingKeys = { w:'forward',a:'left',s:'back',d:'right',q:'turnLeft',e:'turnRight',ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'turnLeft',ArrowRight:'turnRight' };
 window.addEventListener('keydown', event => {
@@ -1983,6 +2072,7 @@ byId('show-run').addEventListener('click', () => {
   btnCuePlay.classList.remove('active');
   state.showRunning = !state.showRunning;
   if (state.showRunning) {
+    landing.reset();
     showAnchor = { time: state.showTime, at: now };
     showJournal.startEpochMs = performance.timeOrigin + now;
     showJournal.startCount += 1;
@@ -2172,7 +2262,7 @@ function animate(now) {
     state.showTime = showClockAt(now);
     if (state.showTime >= SHOW_LENGTH) state.showRunning = false;
     updateShowTransport(false,playMappedSounds);
-  }
+  } else tickLanding(document.hidden ? 0 : elapsed);
 
   // The local cue and rehearsal use the same 30 fps coordinate.
   if (state.cuePlaying) {
@@ -2206,16 +2296,13 @@ function animate(now) {
   }
   previousSoundShowTime = state.showRunning ? state.showTime : null;
 
-  // Refresh live 8-zone feathered rear panorama if pulsing, playing video, or dirty
-  const vesselWasVisible = act1Vessel?.status().rearPictureVisible;
-  act1Vessel?.update(state.followShow ? state.showTime : ACT1_VESSEL_SCORE.rear.berthSecond,{enabled:!state.iceOnly});
-  const vesselIsVisible = act1Vessel?.status().rearPictureVisible;
-  if (vesselWasVisible !== vesselIsVisible) panoramaState.needsRedraw = true;
+  if (landingPose) landingVessel.update({...landingPose,active:landingPose.active&&!state.iceOnly});
+  // Refresh the live eight-zone picture when a plate, local event or film changes.
   const hasLiveOverlay = mediaImporter.get('master')?.video.paused === false || BAY_LETTERS.some((id) => {
     const z = panoramaState.zones[id];
     return z.localEvent || mediaImporter.get(id)?.video.paused === false;
   });
-  if ((panoramaState.needsRedraw || hasLiveOverlay || vesselIsVisible) && now - panoramaState.lastDrawMs >= 33) {
+  if ((panoramaState.needsRedraw || hasLiveOverlay) && now - panoramaState.lastDrawMs >= 33) {
     renderPanoramaComposite(now);
   }
 
@@ -2239,7 +2326,11 @@ window.ant021Review = Object.freeze({
         launchPending:Boolean(frontLaunch),...showJournal},
       roomVisible:roomRoot?.visible, scenePosition:activeCamera.position.toArray(), cameraType:activeCamera.type,
       ice:ice?.status(), water:wallWater?.status(), led:leds?.getState?.(), westLight:westBalance?.status(),
-      vessel:act1Vessel?.status(), roomLighting:roomLighting?.status(), automation:automation?.status(),
+      vessel:landingVessel?.status(), roomLighting:roomLighting?.status(), automation:automation?.status(),
+      landing:landingPose && {active:landingPose.active,bay:landingPose.bay,position:landingPose.position,board:landingPose.board,
+        progress:landingPose.progress,phase:landingPose.phase,moving:landingPose.moving,showOwned:landingPose.showOwned,
+        available:landingPose.available,activePieces:[...landingPose.offsets.values()].filter(value=>value!==0).length,
+        vessel:landingVessel?.status(),pocket:landingPocket},
       performance:{id:currentPerformance.scene.id,sceneIndex:currentPerformance.scene.index,active:currentPerformance.active,
         wallFinish:currentPerformance.scene.wall.finish,shotTime:currentPerformance.scene.footageSecond,elapsed:currentPerformance.elapsed,
         bindings:Object.fromEntries([...clipBindings].map(([id,entries])=>[id,[...entries.values()]

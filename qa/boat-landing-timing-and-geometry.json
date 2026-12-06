@@ -1,0 +1,214 @@
+{
+  "scope": "Production landing sampler plus actual rendered vessel, brash mounts and ramp objects. Headless digital geometry and timing, no venue or hardware approval.",
+  "broadBetweenSampleEnvelope": "boat-landing-layout-exact.json",
+  "showByBay": {
+    "A": {
+      "qualifiedRestHull": true,
+      "earlyMoveM": 0.01,
+      "maxIceDropM": 0.403752,
+      "clockSamples": 3481,
+      "deckAtBerth": {
+        "toeM": [
+          3.26,
+          0.8740000000000001,
+          -7.106375
+        ],
+        "supportM": [
+          3.26,
+          0.874,
+          -7.106375
+        ],
+        "lowerEdgeGapM": -3.1199376415713687e-11,
+        "swing": {
+          "conservativeClearanceM": 0.0014039667213158191,
+          "maxHullwardZ": -7.031136808624676,
+          "lowestStockAtHullM": 0.8871239669883446,
+          "highestVesselInReachM": 0.8857200002670288
+        }
+      },
+      "otherBayCellsAddressed": 0
+    },
+    "B": {
+      "qualifiedRestHull": true,
+      "earlyMoveM": 0.01,
+      "maxIceDropM": 0.381874,
+      "clockSamples": 3481,
+      "deckAtBerth": {
+        "toeM": [
+          3.58,
+          0.8740000000000001,
+          -7.1222129999999995
+        ],
+        "supportM": [
+          3.58,
+          0.874,
+          -7.122213
+        ],
+        "lowerEdgeGapM": -3.1199376415713687e-11,
+        "swing": {
+          "conservativeClearanceM": 0.0014039667213158191,
+          "maxHullwardZ": -7.046974808624675,
+          "lowestStockAtHullM": 0.8871239669883446,
+          "highestVesselInReachM": 0.8857200002670288
+        }
+      },
+      "otherBayCellsAddressed": 0
+    },
+    "C": {
+      "qualifiedRestHull": true,
+      "earlyMoveM": 0.01,
+      "maxIceDropM": 0.426341,
+      "clockSamples": 3481,
+      "deckAtBerth": {
+        "toeM": [
+          3.9,
+          0.8740000000000001,
+          -7.115112
+        ],
+        "supportM": [
+          3.9,
+          0.874,
+          -7.115112
+        ],
+        "lowerEdgeGapM": -3.1199376415713687e-11,
+        "swing": {
+          "conservativeClearanceM": 0.0014039667213158191,
+          "maxHullwardZ": -7.039873808624676,
+          "lowestStockAtHullM": 0.8871239669883446,
+          "highestVesselInReachM": 0.8857200002670288
+        }
+      },
+      "otherBayCellsAddressed": 0
+    },
+    "D": {
+      "qualifiedRestHull": true,
+      "earlyMoveM": 0.012,
+      "maxIceDropM": 0.377036,
+      "clockSamples": 3481,
+      "deckAtBerth": {
+        "toeM": [
+          4.22,
+          0.8740000000000001,
+          -7.101847
+        ],
+        "supportM": [
+          4.22,
+          0.874,
+          -7.101847
+        ],
+        "lowerEdgeGapM": -3.131905845776828e-11,
+        "swing": {
+          "conservativeClearanceM": 0.001403966721315708,
+          "maxHullwardZ": -7.020845578379969,
+          "lowestStockAtHullM": 0.8871239669883445,
+          "highestVesselInReachM": 0.8857200002670288
+        }
+      },
+      "otherBayCellsAddressed": 0
+    },
+    "E": {
+      "qualifiedRestHull": true,
+      "earlyMoveM": 0.01,
+      "maxIceDropM": 0.385909,
+      "clockSamples": 3481,
+      "deckAtBerth": {
+        "toeM": [
+          4.54,
+          0.8850000000000001,
+          -7.174
+        ],
+        "supportM": [
+          4.54,
+          0.885,
+          -7.174
+        ],
+        "lowerEdgeGapM": -3.117273106312268e-11,
+        "swing": {
+          "conservativeClearanceM": 0.001403966721315708,
+          "maxHullwardZ": -7.153716216535506,
+          "lowestStockAtHullM": 0.8871239669883445,
+          "highestVesselInReachM": 0.8857200002670288
+        }
+      },
+      "otherBayCellsAddressed": 0
+    },
+    "F": {
+      "qualifiedRestHull": true,
+      "earlyMoveM": 0.012,
+      "maxIceDropM": 0.373546,
+      "clockSamples": 3481,
+      "deckAtBerth": {
+        "toeM": [
+          4.86,
+          0.8740000000000001,
+          -7.0944259999999995
+        ],
+        "supportM": [
+          4.86,
+          0.874,
+          -7.094426
+        ],
+        "lowerEdgeGapM": -3.1199376415713687e-11,
+        "swing": {
+          "conservativeClearanceM": 0.0014039667213158191,
+          "maxHullwardZ": -7.019187808624675,
+          "lowestStockAtHullM": 0.8871239669883446,
+          "highestVesselInReachM": 0.8857200002670288
+        }
+      },
+      "otherBayCellsAddressed": 0
+    },
+    "G": {
+      "qualifiedRestHull": true,
+      "earlyMoveM": 0.01,
+      "maxIceDropM": 0.356116,
+      "clockSamples": 3481,
+      "deckAtBerth": {
+        "toeM": [
+          5.18,
+          0.8740000000000001,
+          -7.108957
+        ],
+        "supportM": [
+          5.18,
+          0.874,
+          -7.108957
+        ],
+        "lowerEdgeGapM": -3.1199376415713687e-11,
+        "swing": {
+          "conservativeClearanceM": 0.001403966721315708,
+          "maxHullwardZ": -7.033718808624675,
+          "lowestStockAtHullM": 0.8871239669883445,
+          "highestVesselInReachM": 0.8857200002670288
+        }
+      },
+      "otherBayCellsAddressed": 0
+    },
+    "H": {
+      "qualifiedRestHull": true,
+      "earlyMoveM": 0.01,
+      "maxIceDropM": 0.407639,
+      "clockSamples": 3481,
+      "deckAtBerth": {
+        "toeM": [
+          5.5,
+          0.8740000000000001,
+          -7.114221000000001
+        ],
+        "supportM": [
+          5.5,
+          0.874,
+          -7.114221
+        ],
+        "lowerEdgeGapM": -3.108080459668372e-11,
+        "swing": {
+          "conservativeClearanceM": 0.001403966721315708,
+          "maxHullwardZ": -7.043591058432632,
+          "lowestStockAtHullM": 0.8871239669883445,
+          "highestVesselInReachM": 0.8857200002670288
+        }
+      },
+      "otherBayCellsAddressed": 0
+    }
+  }
+}

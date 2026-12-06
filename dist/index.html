@@ -66,6 +66,7 @@
     <aside id="control-rail" class="control-rail" aria-label="Review controls">
       <nav id="review-tabs" class="review-tabs" aria-label="Control panels">
         <button class="btn active" data-review-tab="view" type="button" aria-pressed="true">View</button>
+        <button class="btn" data-review-tab="landing" type="button" aria-pressed="false">Boat Landing</button>
         <button class="btn" data-review-tab="ice" type="button" aria-pressed="false">Ice</button>
         <button class="btn" data-review-tab="water" type="button" aria-pressed="false">Water</button>
         <button class="btn" data-review-tab="light" type="button" aria-pressed="false">Lighting</button>
@@ -157,6 +158,22 @@
       <section id="room-lighting-desk" class="panel-card" data-review-panel="light" aria-label="Room lighting" hidden></section>
       <section id="led-controls" class="panel-card" data-review-panel="light" aria-label="LED patch" hidden></section>
 
+      <section class="panel-card" data-review-panel="landing" hidden>
+        <div class="panel-head"><h2>Boat Landing</h2></div>
+        <div class="field-group">
+          <label class="field-label" for="landing-bay">Landing bay</label>
+          <select id="landing-bay" disabled></select>
+          <button id="landing-focus" class="btn" type="button" disabled>View landing</button>
+        </div>
+        <div class="btn-grid cols-2" role="group" aria-label="Boat movement">
+          <button id="landing-approach" class="btn btn-primary" type="button" disabled>Approach</button>
+          <button id="landing-hold" class="btn" type="button" disabled>Hold</button>
+          <button id="landing-reverse" class="btn" type="button" disabled>Back away</button>
+          <button id="landing-reset" class="btn" type="button" disabled>Reset</button>
+        </div>
+        <output id="landing-status" class="proof-banner mono" aria-live="polite">Loading the room</output>
+      </section>
+
       <section class="panel-card" data-review-panel="ice" hidden>
         <div class="panel-head"><h2>Vertical ice field</h2><span id="cue-time-label" class="chip mono">0.0 s</span></div>
         <div class="field-group">
@@ -193,6 +210,7 @@
           </div>
           <output id="cell-sound-status" class="small-val" aria-live="polite"></output>
           <button id="btn-isolate-cell" class="btn btn-toggle" type="button" aria-pressed="false">Isolate node</button>
+          <button id="cell-open-light" class="btn" type="button">Light this node</button>
           <label class="field-label" for="slider-cell-height">Vertical travel <output id="cell-height-readout">0 mm</output></label>
           <input id="slider-cell-height" type="range" min="-50" max="65" step="1" value="0">
           <label class="field-label cell-colour" for="cell-colour">Node colour <input id="cell-colour" type="color" value="#b9e5f3"></label>
